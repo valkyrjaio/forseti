@@ -1,0 +1,21 @@
+# AGENTS.md
+
+**`forseti`** — the test vectors that every Valkyrja language port runs. This is
+not a framework code repository, so only part of the canonical guide applies.
+
+## Read first
+
+- **Cross-language canonical** — <https://github.com/valkyrjaio/architecture/blob/master/AGENTS.md>.
+  Its commit, pull request, branch and documentation rules apply here.
+- **The vectors** — <https://github.com/valkyrjaio/architecture/blob/master/convention/TEST_VECTORS.md>.
+  It defines the files, the keys and the values of a vector, and the rules for
+  changing one.
+
+The structure taxonomy, the coverage rule and the per-language gates do not
+apply, because this repository holds data and no program code of a port.
+
+## Extra care
+
+- **A change to a vector changes the behavior that every port must have.**
+- **State what must be.** Never write in a file, or in the description of a pull
+  request, that a port differs or changes later. A port that differs gets a fix.

@@ -1,0 +1,38 @@
+name: Cherry-pick pull-requests to Branches
+
+on:
+  workflow_dispatch:
+    inputs:
+      destination:
+        description: 'Destination branch to cherry-pick to'
+        required: true
+        type: string
+      hash:
+        description: 'Hash to cherry-pick'
+        required: true
+  # `pull_request_target` gives the run the secrets. The job checks out no pull request code.
+  pull_request_target:
+    types: [closed]
+    branches:
+      - '[0-9][0-9].x'
+
+run-name: >-
+  ${{ github.event_name == 'workflow_dispatch'
+  && format('Cherry Pick {0} To {1}', inputs.hash, inputs.destination)
+  || format('Cherry Pick #{0} Forward', github.event.pull_request.number) }}
+
+jobs:
+  cherry-pick:
+    name: Cherry-pick
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.merged == true
+    uses: valkyrjaio/.github/.github/workflows/_cherry-pick-commits.yml@c5a0bd4edba01474c01e513f13510097f505b324
+    permissions:
+      contents: write
+    with:
+      destination: ${{ inputs.destination }}
+      hash: ${{ inputs.hash }}
+      pull-request: ${{ github.event.pull_request.number && format('{0}', github.event.pull_request.number) || '' }}
+      valid-branch-pattern: '^2([6-9]).x$'
+    secrets:
+      VALKYRJA_GHA_APP_ID: ${{ secrets.VALKYRJA_GHA_APP_ID }}
+      VALKYRJA_GHA_PRIVATE_KEY: ${{ secrets.VALKYRJA_GHA_PRIVATE_KEY }}
