@@ -35,4 +35,4 @@ The other input names the same command and has the caller `replaced`.
 | `throws`  | has the same route, and its handler throws a throwable                                                     |
 | `missing` | has no route                                                                                               |
 
-The middleware of every later stage records the input that it receives, and passes its arguments on. The result names each stage that ran. The value is `replaced` for the other input, and `arrived` for the input that arrived. A stage that did not run is not in the result.
+The middleware of every later stage records the input that it receives, and passes its arguments on. The result names each stage that ran. The value is `replaced` for the other input, and `arrived` for the input that arrived. The test tells the two apart by the caller, because a port can copy the input on its way. A stage that did not run is not in the result.
