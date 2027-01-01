@@ -1,7 +1,10 @@
 {
   "operation": "http.server.middleware.cache-response-middleware.response-sent",
+  "compare": "subset",
   "returns": {
-    "nextRan": "boolean (the next response-sent middleware ran)"
+    "nextRan": "boolean (the next response-sent middleware ran)",
+    "stored": "boolean (the cache holds an entry after the call)",
+    "entryBody": "string (the body that the read half then serves for the same request)"
   },
   "cases": [
     {
@@ -28,6 +31,567 @@
       },
       "expect": {
         "nextRan": true
+      }
+    },
+    {
+      "id": "an-ok-response-is-stored",
+      "input": {
+        "request": {
+          "method": "GET",
+          "scheme": "https",
+          "host": "example.com",
+          "path": "/a"
+        },
+        "status": 200
+      },
+      "expect": {
+        "stored": true
+      }
+    },
+    {
+      "id": "a-no-content-response-is-stored",
+      "input": {
+        "request": {
+          "method": "GET",
+          "scheme": "https",
+          "host": "example.com",
+          "path": "/a"
+        },
+        "status": 204
+      },
+      "expect": {
+        "stored": true
+      }
+    },
+    {
+      "id": "a-permanent-redirect-is-stored",
+      "input": {
+        "request": {
+          "method": "GET",
+          "scheme": "https",
+          "host": "example.com",
+          "path": "/a"
+        },
+        "status": 301,
+        "headers": {
+          "Location": "/b"
+        }
+      },
+      "expect": {
+        "stored": true
+      }
+    },
+    {
+      "id": "a-partial-content-response-is-not-stored",
+      "input": {
+        "request": {
+          "method": "GET",
+          "scheme": "https",
+          "host": "example.com",
+          "path": "/a"
+        },
+        "status": 206
+      },
+      "expect": {
+        "stored": false
+      }
+    },
+    {
+      "id": "a-not-modified-response-is-not-stored",
+      "input": {
+        "request": {
+          "method": "GET",
+          "scheme": "https",
+          "host": "example.com",
+          "path": "/a"
+        },
+        "status": 304
+      },
+      "expect": {
+        "stored": false
+      }
+    },
+    {
+      "id": "a-bad-request-response-is-not-stored",
+      "input": {
+        "request": {
+          "method": "GET",
+          "scheme": "https",
+          "host": "example.com",
+          "path": "/a"
+        },
+        "status": 400
+      },
+      "expect": {
+        "stored": false
+      }
+    },
+    {
+      "id": "a-not-found-response-is-not-stored",
+      "input": {
+        "request": {
+          "method": "GET",
+          "scheme": "https",
+          "host": "example.com",
+          "path": "/a"
+        },
+        "status": 404
+      },
+      "expect": {
+        "stored": false
+      }
+    },
+    {
+      "id": "a-server-error-response-is-not-stored",
+      "input": {
+        "request": {
+          "method": "GET",
+          "scheme": "https",
+          "host": "example.com",
+          "path": "/a"
+        },
+        "status": 500
+      },
+      "expect": {
+        "stored": false
+      }
+    },
+    {
+      "id": "a-service-unavailable-response-is-not-stored",
+      "input": {
+        "request": {
+          "method": "GET",
+          "scheme": "https",
+          "host": "example.com",
+          "path": "/a"
+        },
+        "status": 503
+      },
+      "expect": {
+        "stored": false
+      }
+    },
+    {
+      "id": "a-response-that-sets-a-cookie-is-not-stored",
+      "input": {
+        "request": {
+          "method": "GET",
+          "scheme": "https",
+          "host": "example.com",
+          "path": "/a"
+        },
+        "status": 200,
+        "headers": {
+          "Set-Cookie": "session=a1b2c3"
+        }
+      },
+      "expect": {
+        "stored": false
+      }
+    },
+    {
+      "id": "a-response-with-a-vary-header-is-not-stored",
+      "input": {
+        "request": {
+          "method": "GET",
+          "scheme": "https",
+          "host": "example.com",
+          "path": "/a"
+        },
+        "status": 200,
+        "headers": {
+          "Vary": "Accept-Language"
+        }
+      },
+      "expect": {
+        "stored": false
+      }
+    },
+    {
+      "id": "a-response-with-no-store-is-not-stored",
+      "input": {
+        "request": {
+          "method": "GET",
+          "scheme": "https",
+          "host": "example.com",
+          "path": "/a"
+        },
+        "status": 200,
+        "headers": {
+          "Cache-Control": "no-store"
+        }
+      },
+      "expect": {
+        "stored": false
+      }
+    },
+    {
+      "id": "a-response-with-no-cache-is-not-stored",
+      "input": {
+        "request": {
+          "method": "GET",
+          "scheme": "https",
+          "host": "example.com",
+          "path": "/a"
+        },
+        "status": 200,
+        "headers": {
+          "Cache-Control": "no-cache"
+        }
+      },
+      "expect": {
+        "stored": false
+      }
+    },
+    {
+      "id": "a-response-with-private-is-not-stored",
+      "input": {
+        "request": {
+          "method": "GET",
+          "scheme": "https",
+          "host": "example.com",
+          "path": "/a"
+        },
+        "status": 200,
+        "headers": {
+          "Cache-Control": "private"
+        }
+      },
+      "expect": {
+        "stored": false
+      }
+    },
+    {
+      "id": "a-directive-in-capital-letters-counts",
+      "input": {
+        "request": {
+          "method": "GET",
+          "scheme": "https",
+          "host": "example.com",
+          "path": "/a"
+        },
+        "status": 200,
+        "headers": {
+          "Cache-Control": "NO-STORE"
+        }
+      },
+      "expect": {
+        "stored": false
+      }
+    },
+    {
+      "id": "a-private-directive-with-a-field-name-counts",
+      "input": {
+        "request": {
+          "method": "GET",
+          "scheme": "https",
+          "host": "example.com",
+          "path": "/a"
+        },
+        "status": 200,
+        "headers": {
+          "Cache-Control": "private=\"X-Name\""
+        }
+      },
+      "expect": {
+        "stored": false
+      }
+    },
+    {
+      "id": "a-directive-after-another-one-counts",
+      "input": {
+        "request": {
+          "method": "GET",
+          "scheme": "https",
+          "host": "example.com",
+          "path": "/a"
+        },
+        "status": 200,
+        "headers": {
+          "Cache-Control": "max-age=60, no-store"
+        }
+      },
+      "expect": {
+        "stored": false
+      }
+    },
+    {
+      "id": "a-response-with-max-age-is-stored",
+      "input": {
+        "request": {
+          "method": "GET",
+          "scheme": "https",
+          "host": "example.com",
+          "path": "/a"
+        },
+        "status": 200,
+        "headers": {
+          "Cache-Control": "max-age=60"
+        }
+      },
+      "expect": {
+        "stored": true
+      }
+    },
+    {
+      "id": "a-response-with-public-is-stored",
+      "input": {
+        "request": {
+          "method": "GET",
+          "scheme": "https",
+          "host": "example.com",
+          "path": "/a"
+        },
+        "status": 200,
+        "headers": {
+          "Cache-Control": "public"
+        }
+      },
+      "expect": {
+        "stored": true
+      }
+    },
+    {
+      "id": "a-response-with-a-body-that-is-not-utf-8-is-not-stored",
+      "input": {
+        "request": {
+          "method": "GET",
+          "scheme": "https",
+          "host": "example.com",
+          "path": "/a"
+        },
+        "status": 200,
+        "headers": {
+          "Content-Type": "image/png"
+        },
+        "body": {
+          "hex": "89504e470d0a1a0a"
+        }
+      },
+      "expect": {
+        "nextRan": true,
+        "stored": false
+      }
+    },
+    {
+      "id": "the-response-to-a-head-request-is-stored",
+      "input": {
+        "request": {
+          "method": "HEAD",
+          "scheme": "https",
+          "host": "example.com",
+          "path": "/a"
+        },
+        "status": 200
+      },
+      "expect": {
+        "stored": true
+      }
+    },
+    {
+      "id": "the-response-to-a-post-request-is-not-stored",
+      "input": {
+        "request": {
+          "method": "POST",
+          "scheme": "https",
+          "host": "example.com",
+          "path": "/a"
+        },
+        "status": 200
+      },
+      "expect": {
+        "stored": false
+      }
+    },
+    {
+      "id": "the-response-to-a-put-request-is-not-stored",
+      "input": {
+        "request": {
+          "method": "PUT",
+          "scheme": "https",
+          "host": "example.com",
+          "path": "/a"
+        },
+        "status": 200
+      },
+      "expect": {
+        "stored": false
+      }
+    },
+    {
+      "id": "the-response-to-a-patch-request-is-not-stored",
+      "input": {
+        "request": {
+          "method": "PATCH",
+          "scheme": "https",
+          "host": "example.com",
+          "path": "/a"
+        },
+        "status": 200
+      },
+      "expect": {
+        "stored": false
+      }
+    },
+    {
+      "id": "the-response-to-a-delete-request-is-not-stored",
+      "input": {
+        "request": {
+          "method": "DELETE",
+          "scheme": "https",
+          "host": "example.com",
+          "path": "/a"
+        },
+        "status": 200
+      },
+      "expect": {
+        "stored": false
+      }
+    },
+    {
+      "id": "the-response-to-an-options-request-is-not-stored",
+      "input": {
+        "request": {
+          "method": "OPTIONS",
+          "scheme": "https",
+          "host": "example.com",
+          "path": "/a"
+        },
+        "status": 200
+      },
+      "expect": {
+        "stored": false
+      }
+    },
+    {
+      "id": "the-response-to-a-request-with-an-authorization-header-is-not-stored",
+      "input": {
+        "request": {
+          "method": "GET",
+          "scheme": "https",
+          "host": "example.com",
+          "path": "/a",
+          "headers": {
+            "Authorization": "Bearer a1b2c3"
+          }
+        },
+        "status": 200
+      },
+      "expect": {
+        "stored": false
+      }
+    },
+    {
+      "id": "the-response-to-a-request-with-a-cookie-is-not-stored",
+      "input": {
+        "request": {
+          "method": "GET",
+          "scheme": "https",
+          "host": "example.com",
+          "path": "/a",
+          "cookies": {
+            "session": "a1b2c3"
+          }
+        },
+        "status": 200
+      },
+      "expect": {
+        "stored": false
+      }
+    },
+    {
+      "id": "the-response-to-a-request-without-the-key-is-not-stored",
+      "input": {
+        "request": {
+          "method": "GET",
+          "scheme": "https",
+          "host": "example.com",
+          "path": "/a"
+        },
+        "readHalf": false,
+        "status": 200
+      },
+      "expect": {
+        "stored": false
+      }
+    },
+    {
+      "id": "the-response-is-not-stored-when-a-later-middleware-changes-the-host",
+      "input": {
+        "request": {
+          "method": "GET",
+          "scheme": "https",
+          "host": "example.com",
+          "path": "/a"
+        },
+        "changes": {
+          "host": "shop.example.com"
+        },
+        "status": 200
+      },
+      "expect": {
+        "stored": false
+      }
+    },
+    {
+      "id": "the-response-is-not-stored-when-a-later-middleware-changes-the-path",
+      "input": {
+        "request": {
+          "method": "GET",
+          "scheme": "https",
+          "host": "example.com",
+          "path": "/a"
+        },
+        "changes": {
+          "path": "/shop/a"
+        },
+        "status": 200
+      },
+      "expect": {
+        "stored": false
+      }
+    },
+    {
+      "id": "debug-mode-stores-the-response",
+      "input": {
+        "request": {
+          "method": "GET",
+          "scheme": "https",
+          "host": "example.com",
+          "path": "/a"
+        },
+        "debug": true,
+        "status": 200
+      },
+      "expect": {
+        "stored": true
+      }
+    },
+    {
+      "id": "an-entry-that-exists-is-not-rewritten",
+      "input": {
+        "request": {
+          "method": "GET",
+          "scheme": "https",
+          "host": "example.com",
+          "path": "/a"
+        },
+        "cached": {
+          "request": {
+            "method": "GET",
+            "scheme": "https",
+            "host": "example.com",
+            "path": "/a"
+          },
+          "status": 200,
+          "body": "first"
+        },
+        "status": 200,
+        "body": "second"
+      },
+      "expect": {
+        "stored": true,
+        "entryBody": "first"
       }
     }
   ]

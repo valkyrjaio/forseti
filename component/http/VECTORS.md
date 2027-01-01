@@ -113,6 +113,54 @@ The input of `http.server.middleware.request-received.redirect-trailing-slash-mi
 
 ---
 
+## The response cache
+
+The two operations of `http.server.middleware.cache-response-middleware` test the two halves of the response cache. [`HTTP.md`](https://github.com/valkyrjaio/architecture/blob/master/component/http/HTTP.md) defines its rules, and the Http [`README.md`](https://github.com/valkyrjaio/architecture/blob/master/component/http/README.md#cache-a-whole-response) adds the rules for debug mode and for an entry that exists already. `request-received` is the read half, and `response-sent` is the write half. Each case starts with an empty cache and uses the middleware with no override. Only the middleware that stores `cached` has one.
+
+A request has these keys. Each key except `method` can be absent, and the request then has the default of the port:
+
+| Key                                       | Is                                                                     |
+| ----------------------------------------- | ---------------------------------------------------------------------- |
+| `method`                                  | the method                                                             |
+| `scheme`, `host`, `port`, `path`, `query` | the argument of the `Uri` constructor with that name                   |
+| `headers`                                 | a map from the name of a header to its value                           |
+| `cookies`                                 | the cookie parameters, as a map from the name of a cookie to its value |
+| `attributes`                              | the attributes, as a map from the name of an attribute to its value    |
+
+`cached` is an entry that the cache holds, or `null` for no entry:
+
+| Key                         | Is                                                                                                           |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `request`                   | the request that the entry belongs to                                                                        |
+| `status`, `headers`, `body` | the stored response. An absent key gives a response with no such header, or with an empty body               |
+| `text`                      | the whole content of the entry, in place of a response. The test stores a 200 response and replaces the file |
+
+The test stores the entry with both halves of a middleware whose `isCacheableResponse` accepts every response. An entry can therefore hold a response that the default rules refuse.
+
+`debug` is `true` when the middleware of the case runs in debug mode.
+
+A `body` is a text, or a map with the key `hex` for bytes. The value of `hex` holds two lowercase hexadecimal characters for each byte, so `{"hex": "8950"}` is the bytes `89` and `50`. No case gives a header value as bytes, because the text of some languages holds characters and not bytes. A port whose text holds any byte tests such a header in its own suite.
+
+The input of `response-sent` also has these keys:
+
+| Key                         | Is                                                                                                                   |
+| --------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `request`                   | the request that the read half receives. The write half receives the request that the read half passes on            |
+| `readHalf`                  | `false` when the read half does not run. The write half then receives `request` itself                               |
+| `changes`                   | the keys of the request that a middleware between the two halves replaces                                            |
+| `cached`                    | an entry that another request stores after the read half ran and before the write half runs                          |
+| `status`, `headers`, `body` | the response that the write half receives. An absent key gives a response with no such header, or with an empty body |
+
+```json
+{
+  "request": { "method": "GET", "host": "example.com", "path": "/a" },
+  "changes": { "host": "shop.example.com" },
+  "status": 200
+}
+```
+
+---
+
 ## The request that a stage receives
 
 The operation `http.server.handler.request-handler.run` runs one request through every step of the server handler. Its cases check which request each stage after `RequestReceived` receives, as [`LIFECYCLE.md`](https://github.com/valkyrjaio/architecture/blob/master/convention/LIFECYCLE.md#what-each-stage-guarantees) defines it.
