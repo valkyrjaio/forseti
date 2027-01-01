@@ -42,6 +42,18 @@
       }
     },
     {
+      "id": "a-broken-manifest-is-a-defect-of-the-component-check",
+      "input": {
+        "check": "known-components",
+        "checkout": "valid",
+        "manifest": "not-json"
+      },
+      "expect": {
+        "status": "defect",
+        "messageContains": []
+      }
+    },
+    {
       "id": "known-adapters-pass",
       "input": {
         "check": "known-adapters",
@@ -65,6 +77,18 @@
         "messageContains": [
           "No vectors exist for the adapters: other.disk, sample.absent"
         ]
+      }
+    },
+    {
+      "id": "a-broken-vector-file-is-a-defect-of-the-adapter-check",
+      "input": {
+        "check": "known-adapters",
+        "checkout": "broken",
+        "manifest": "declared"
+      },
+      "expect": {
+        "status": "defect",
+        "messageContains": []
       }
     },
     {
