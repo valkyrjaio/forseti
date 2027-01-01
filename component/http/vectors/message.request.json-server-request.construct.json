@@ -85,6 +85,17 @@
       }
     },
     {
+      "id": "json-patch-content-type-leaves-parsed-json-empty",
+      "input": {
+        "contentType": "application/json-patch+json",
+        "body": "[{\"op\":\"remove\",\"path\":\"/name\"}]"
+      },
+      "expect": {
+        "parsedJson": {},
+        "parsedBody": {}
+      }
+    },
+    {
       "id": "parsed-body-stays-beside-parsed-json",
       "input": {
         "contentType": "application/json",
