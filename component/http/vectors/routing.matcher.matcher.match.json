@@ -1573,6 +1573,86 @@
           "user_id": "42"
         }
       }
+    },
+    {
+      "id": "the-declared-path-of-a-dynamic-route-matches-nothing",
+      "input": {
+        "routes": [
+          {
+            "path": "/users/{id}",
+            "name": "user",
+            "methods": ["GET"],
+            "parameters": [
+              {
+                "name": "id",
+                "regex": "NUM"
+              }
+            ]
+          }
+        ],
+        "path": "/users/{id}",
+        "method": "GET"
+      },
+      "expect": null
+    },
+    {
+      "id": "the-declared-path-of-a-dynamic-route-matches-nothing-for-any",
+      "input": {
+        "routes": [
+          {
+            "path": "/users/{id}",
+            "name": "user",
+            "methods": ["GET"],
+            "parameters": [
+              {
+                "name": "id",
+                "regex": "NUM"
+              }
+            ]
+          }
+        ],
+        "path": "/users/{id}",
+        "method": "ANY"
+      },
+      "expect": null
+    },
+    {
+      "id": "a-dynamic-route-without-a-placeholder-matches-its-path",
+      "input": {
+        "routes": [
+          {
+            "path": "/reports",
+            "name": "reports",
+            "methods": ["GET"],
+            "parameters": [],
+            "regex": ""
+          }
+        ],
+        "path": "/reports",
+        "method": "GET"
+      },
+      "expect": {
+        "name": "reports",
+        "parameters": {}
+      }
+    },
+    {
+      "id": "a-static-route-with-a-brace-matches-its-path",
+      "input": {
+        "routes": [
+          {
+            "path": "/{static}",
+            "name": "brace",
+            "methods": ["GET"]
+          }
+        ],
+        "path": "/{static}",
+        "method": "GET"
+      },
+      "expect": {
+        "name": "brace",
+        "parameters": {}
+      }
     }
   ]
 }
