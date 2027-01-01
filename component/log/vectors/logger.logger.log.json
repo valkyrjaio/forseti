@@ -1,0 +1,153 @@
+{
+  "operation": "log.logger.logger.log",
+  "returns": {
+    "content": "string|null — see \"The projection of a record\" in VECTORS.md"
+  },
+  "cases": [
+    {
+      "id": "log-at-debug-writes-the-same-record-as-debug",
+      "input": {
+        "adapter": "file",
+        "time": "2026-10-12T03:15:22.644+00:00",
+        "severity": "DEBUG",
+        "message": "orders: Payment declined",
+        "context": { "orderId": 4821 }
+      },
+      "expect": {
+        "content": "[2026-10-12T03:15:22.644+00:00] DEBUG orders: Payment declined {\"orderId\":4821}\n"
+      }
+    },
+    {
+      "id": "log-at-info-writes-the-same-record-as-info",
+      "input": {
+        "adapter": "file",
+        "time": "2026-10-12T03:15:22.644+00:00",
+        "severity": "INFO",
+        "message": "orders: Payment declined",
+        "context": { "orderId": 4821 }
+      },
+      "expect": {
+        "content": "[2026-10-12T03:15:22.644+00:00] INFO orders: Payment declined {\"orderId\":4821}\n"
+      }
+    },
+    {
+      "id": "log-at-notice-writes-the-same-record-as-notice",
+      "input": {
+        "adapter": "file",
+        "time": "2026-10-12T03:15:22.644+00:00",
+        "severity": "NOTICE",
+        "message": "orders: Payment declined",
+        "context": { "orderId": 4821 }
+      },
+      "expect": {
+        "content": "[2026-10-12T03:15:22.644+00:00] NOTICE orders: Payment declined {\"orderId\":4821}\n"
+      }
+    },
+    {
+      "id": "log-at-warning-writes-the-same-record-as-warning",
+      "input": {
+        "adapter": "file",
+        "time": "2026-10-12T03:15:22.644+00:00",
+        "severity": "WARNING",
+        "message": "orders: Payment declined",
+        "context": { "orderId": 4821 }
+      },
+      "expect": {
+        "content": "[2026-10-12T03:15:22.644+00:00] WARNING orders: Payment declined {\"orderId\":4821}\n"
+      }
+    },
+    {
+      "id": "log-at-error-writes-the-same-record-as-error",
+      "input": {
+        "adapter": "file",
+        "time": "2026-10-12T03:15:22.644+00:00",
+        "severity": "ERROR",
+        "message": "orders: Payment declined",
+        "context": { "orderId": 4821 }
+      },
+      "expect": {
+        "content": "[2026-10-12T03:15:22.644+00:00] ERROR orders: Payment declined {\"orderId\":4821}\n"
+      }
+    },
+    {
+      "id": "log-at-critical-writes-the-same-record-as-critical",
+      "input": {
+        "adapter": "file",
+        "time": "2026-10-12T03:15:22.644+00:00",
+        "severity": "CRITICAL",
+        "message": "orders: Payment declined",
+        "context": { "orderId": 4821 }
+      },
+      "expect": {
+        "content": "[2026-10-12T03:15:22.644+00:00] CRITICAL orders: Payment declined {\"orderId\":4821}\n"
+      }
+    },
+    {
+      "id": "log-at-alert-writes-the-same-record-as-alert",
+      "input": {
+        "adapter": "file",
+        "time": "2026-10-12T03:15:22.644+00:00",
+        "severity": "ALERT",
+        "message": "orders: Payment declined",
+        "context": { "orderId": 4821 }
+      },
+      "expect": {
+        "content": "[2026-10-12T03:15:22.644+00:00] ALERT orders: Payment declined {\"orderId\":4821}\n"
+      }
+    },
+    {
+      "id": "log-at-emergency-writes-the-same-record-as-emergency",
+      "input": {
+        "adapter": "file",
+        "time": "2026-10-12T03:15:22.644+00:00",
+        "severity": "EMERGENCY",
+        "message": "orders: Payment declined",
+        "context": { "orderId": 4821 }
+      },
+      "expect": {
+        "content": "[2026-10-12T03:15:22.644+00:00] EMERGENCY orders: Payment declined {\"orderId\":4821}\n"
+      }
+    },
+    {
+      "id": "log-on-the-null-adapter-writes-nothing",
+      "input": {
+        "adapter": "null",
+        "severity": "ERROR",
+        "message": "Payment declined"
+      },
+      "expect": { "content": null }
+    },
+    {
+      "id": "log-below-the-minimum-level-is-dropped",
+      "input": {
+        "adapter": "file",
+        "time": "2026-10-12T03:15:22.644+00:00",
+        "lowestSeverity": "ERROR",
+        "severity": "WARNING",
+        "message": "orders: Payment declined"
+      },
+      "expect": { "content": "" }
+    },
+    {
+      "id": "log-with-a-severity-outside-the-closed-set-fails-on-the-file-adapter",
+      "input": {
+        "adapter": "file",
+        "time": "2026-10-12T03:15:22.644+00:00",
+        "severity": "TRACE",
+        "message": "orders: Payment declined"
+      },
+      "throws": "LogInvalidLogLevelException",
+      "message": "The severity must be one of the eight log levels."
+    },
+    {
+      "id": "log-with-a-severity-outside-the-closed-set-fails-on-the-null-adapter",
+      "input": {
+        "adapter": "null",
+        "severity": "TRACE",
+        "message": "Payment declined"
+      },
+      "throws": "LogInvalidLogLevelException",
+      "message": "The severity must be one of the eight log levels."
+    }
+  ]
+}

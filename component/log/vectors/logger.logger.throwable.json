@@ -1,0 +1,79 @@
+{
+  "operation": "log.logger.logger.throwable",
+  "returns": {
+    "content": "string|null — see \"The projection of a throwable\" in VECTORS.md"
+  },
+  "cases": [
+    {
+      "id": "throwable-records-at-the-error-severity-with-each-part-below-the-line",
+      "input": {
+        "adapter": "file",
+        "time": "2026-10-12T03:15:22.644+00:00",
+        "throwable": { "type": "first", "message": "Card expired" },
+        "message": "orders: Charge failed"
+      },
+      "expect": {
+        "content": "[2026-10-12T03:15:22.644+00:00] ERROR orders: Charge failed\nTrace Code: {traceCode}\nType: {type}\nException Message: Card expired\nStack Trace:\n==================================\n{trace}\n==================================\n"
+      }
+    },
+    {
+      "id": "the-context-of-a-throwable-follows-the-message",
+      "input": {
+        "adapter": "file",
+        "time": "2026-10-12T03:15:22.644+00:00",
+        "throwable": { "type": "first", "message": "Card expired" },
+        "message": "orders: Charge failed",
+        "context": { "orderId": 4821 }
+      },
+      "expect": {
+        "content": "[2026-10-12T03:15:22.644+00:00] ERROR orders: Charge failed {\"orderId\":4821}\nTrace Code: {traceCode}\nType: {type}\nException Message: Card expired\nStack Trace:\n==================================\n{trace}\n==================================\n"
+      }
+    },
+    {
+      "id": "throwable-on-the-null-adapter-writes-nothing",
+      "input": {
+        "adapter": "null",
+        "throwable": { "type": "first", "message": "Card expired" },
+        "message": "Charge failed",
+        "context": { "orderId": 4821 }
+      },
+      "expect": { "content": null }
+    },
+    {
+      "id": "throwable-at-the-error-minimum-level-is-written",
+      "input": {
+        "adapter": "file",
+        "time": "2026-10-12T03:15:22.644+00:00",
+        "lowestSeverity": "ERROR",
+        "throwable": { "type": "first", "message": "Card expired" },
+        "message": "orders: Charge failed"
+      },
+      "expect": {
+        "content": "[2026-10-12T03:15:22.644+00:00] ERROR orders: Charge failed\nTrace Code: {traceCode}\nType: {type}\nException Message: Card expired\nStack Trace:\n==================================\n{trace}\n==================================\n"
+      }
+    },
+    {
+      "id": "throwable-below-the-minimum-level-is-dropped",
+      "input": {
+        "adapter": "file",
+        "time": "2026-10-12T03:15:22.644+00:00",
+        "lowestSeverity": "CRITICAL",
+        "throwable": { "type": "first", "message": "Card expired" },
+        "message": "orders: Charge failed"
+      },
+      "expect": { "content": "" }
+    },
+    {
+      "id": "the-in-memory-adapter-keeps-the-same-text-of-a-throwable",
+      "input": {
+        "adapter": "in-memory",
+        "time": "2026-10-12T03:15:22.644+00:00",
+        "throwable": { "type": "first", "message": "Card expired" },
+        "message": "orders: Charge failed"
+      },
+      "expect": {
+        "content": "[2026-10-12T03:15:22.644+00:00] ERROR orders: Charge failed\nTrace Code: {traceCode}\nType: {type}\nException Message: Card expired\nStack Trace:\n==================================\n{trace}\n==================================\n"
+      }
+    }
+  ]
+}

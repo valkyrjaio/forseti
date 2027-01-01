@@ -1,0 +1,40 @@
+{
+  "operation": "log.logger.logger.notice",
+  "returns": {
+    "content": "string|null — see \"The projection of a record\" in VECTORS.md"
+  },
+  "cases": [
+    {
+      "id": "notice-writes-one-record-at-the-notice-severity",
+      "input": {
+        "adapter": "file",
+        "time": "2026-10-12T03:15:22.644+00:00",
+        "message": "orders: Payment declined"
+      },
+      "expect": {
+        "content": "[2026-10-12T03:15:22.644+00:00] NOTICE orders: Payment declined\n"
+      }
+    },
+    {
+      "id": "notice-writes-the-context-as-json-after-the-message",
+      "input": {
+        "adapter": "file",
+        "time": "2026-10-12T03:15:22.644+00:00",
+        "message": "orders: Payment declined",
+        "context": { "orderId": 4821 }
+      },
+      "expect": {
+        "content": "[2026-10-12T03:15:22.644+00:00] NOTICE orders: Payment declined {\"orderId\":4821}\n"
+      }
+    },
+    {
+      "id": "notice-on-the-null-adapter-writes-nothing",
+      "input": {
+        "adapter": "null",
+        "message": "Payment declined",
+        "context": { "orderId": 4821 }
+      },
+      "expect": { "content": null }
+    }
+  ]
+}
