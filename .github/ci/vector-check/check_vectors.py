@@ -149,28 +149,10 @@ def case_errors(case: dict[str, Any], returns: Any, subset: bool, fixtures: Path
     yield from value_errors(case)
 
 
-def file_errors(path: Path, component: str) -> Iterator[str]:
-    if path.suffix != ".json" or not path.is_file():
-        yield "vectors holds only .json files"
-        return
-
-    try:
-        data = json.loads(
-            path.read_text(encoding="utf-8"),
-            object_pairs_hook=unique_keys,
-            parse_constant=reject_constant,
-        )
-    except ValueError as error:
-        yield f"the file is not valid JSON: {error}"
-        return
-
-    if not isinstance(data, dict):
-        yield "the file is not a map"
-        return
+def header_errors(data: dict[str, Any], operation: str) -> Iterator[str]:
+    """Check every key of a file except the cases."""
     if unknown := sorted(set(data) - FILE_KEYS):
         yield f"unknown keys: {', '.join(unknown)}"
-
-    operation = f"{component}.{path.stem}"
     if data.get("operation") != operation:
         yield f"operation is {data.get('operation')!r}, and the file name says {operation!r}"
     if not OPERATION.fullmatch(operation):
@@ -183,6 +165,8 @@ def file_errors(path: Path, component: str) -> Iterator[str]:
     if not isinstance(adapter, str) or not KEBAB_CASE.fullmatch(adapter):
         yield "adapter is not a name in kebab case"
 
+
+def cases_errors(data: dict[str, Any], fixtures: Path) -> Iterator[str]:
     cases = data.get("cases")
     if not isinstance(cases, list) or not cases:
         yield "cases is not a list with at least one case"
@@ -200,9 +184,32 @@ def file_errors(path: Path, component: str) -> Iterator[str]:
         elif name in seen:
             yield f"case {name}: the id occurs twice in the file"
         seen.add(name)
-        fixtures = path.parent.parent / "fixtures"
         for message in case_errors(case, data.get("returns"), data.get("compare") == "subset", fixtures):
             yield f"case {name}: {message}"
+
+
+def file_errors(path: Path) -> Iterator[str]:
+    if path.suffix != ".json" or not path.is_file():
+        yield "vectors holds only .json files"
+        return
+
+    try:
+        data = json.loads(
+            path.read_text(encoding="utf-8"),
+            object_pairs_hook=unique_keys,
+            parse_constant=reject_constant,
+        )
+    except ValueError as error:
+        yield f"the file is not valid JSON: {error}"
+        return
+
+    if not isinstance(data, dict):
+        yield "the file is not a map"
+        return
+
+    component = path.parent.parent
+    yield from header_errors(data, f"{component.name}.{path.stem}")
+    yield from cases_errors(data, component / "fixtures")
 
 
 def main(root: Path) -> int:
@@ -210,7 +217,7 @@ def main(root: Path) -> int:
     files = sorted(path for path in root.glob("component/*/vectors/*") if path.name != ".DS_Store")
     failures = 0
     for path in files:
-        for message in file_errors(path, path.parent.parent.name):
+        for message in file_errors(path):
             print(f"{path.relative_to(root)}: {message}")
             failures += 1
     print(f"{len(files)} vector files, {failures} errors")
