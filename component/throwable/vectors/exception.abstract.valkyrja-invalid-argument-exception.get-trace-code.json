@@ -1,0 +1,15 @@
+{
+  "operation": "throwable.exception.abstract.valkyrja-invalid-argument-exception.get-trace-code",
+  "returns": {
+    "sameAsFactory": "bool — see \"The projection\" in VECTORS.md"
+  },
+  "cases": [
+    {
+      "id": "gives-the-same-code-as-the-factory",
+      "input": {
+        "throwables": [{ "type": "first", "message": "Failure", "site": "one" }]
+      },
+      "expect": { "sameAsFactory": true }
+    }
+  ]
+}
