@@ -178,8 +178,8 @@
       "expect": 412
     },
     {
-      "id": "the-payload-too-large-case-is-413",
-      "input": "PAYLOAD_TOO_LARGE",
+      "id": "the-content-too-large-case-is-413",
+      "input": "CONTENT_TOO_LARGE",
       "expect": 413
     },
     {
@@ -203,8 +203,8 @@
       "expect": 417
     },
     {
-      "id": "the-i-am-a-teapot-case-is-418",
-      "input": "I_AM_A_TEAPOT",
+      "id": "the-im-a-teapot-case-is-418",
+      "input": "IM_A_TEAPOT",
       "expect": 418
     },
     {
@@ -213,8 +213,8 @@
       "expect": 421
     },
     {
-      "id": "the-unprocessable-entity-case-is-422",
-      "input": "UNPROCESSABLE_ENTITY",
+      "id": "the-unprocessable-content-case-is-422",
+      "input": "UNPROCESSABLE_CONTENT",
       "expect": 422
     },
     {
