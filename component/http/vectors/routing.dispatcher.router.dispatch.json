@@ -278,6 +278,102 @@
         "status": 200,
         "route": "plus"
       }
+    },
+    {
+      "id": "the-declared-path-of-a-dynamic-route-returns-not-found",
+      "input": {
+        "routes": [
+          {
+            "path": "/users/{id}",
+            "name": "user",
+            "methods": ["GET"],
+            "parameters": [
+              {
+                "name": "id",
+                "regex": "NUM"
+              }
+            ]
+          }
+        ],
+        "method": "GET",
+        "path": "/users/{id}"
+      },
+      "expect": {
+        "status": 404,
+        "route": null
+      }
+    },
+    {
+      "id": "the-encoded-declared-path-of-a-dynamic-route-returns-not-found",
+      "input": {
+        "routes": [
+          {
+            "path": "/users/{id}",
+            "name": "user",
+            "methods": ["GET"],
+            "parameters": [
+              {
+                "name": "id",
+                "regex": "NUM"
+              }
+            ]
+          }
+        ],
+        "method": "GET",
+        "path": "/users/%7Bid%7D"
+      },
+      "expect": {
+        "status": 404,
+        "route": null
+      }
+    },
+    {
+      "id": "the-declared-path-of-a-dynamic-route-returns-not-found-for-another-method",
+      "input": {
+        "routes": [
+          {
+            "path": "/users/{id}",
+            "name": "user",
+            "methods": ["GET"],
+            "parameters": [
+              {
+                "name": "id",
+                "regex": "NUM"
+              }
+            ]
+          }
+        ],
+        "method": "POST",
+        "path": "/users/{id}"
+      },
+      "expect": {
+        "status": 404,
+        "route": null
+      }
+    },
+    {
+      "id": "the-encoded-declared-path-of-a-dynamic-route-returns-not-found-for-another-method",
+      "input": {
+        "routes": [
+          {
+            "path": "/users/{id}",
+            "name": "user",
+            "methods": ["GET"],
+            "parameters": [
+              {
+                "name": "id",
+                "regex": "NUM"
+              }
+            ]
+          }
+        ],
+        "method": "POST",
+        "path": "/users/%7Bid%7D"
+      },
+      "expect": {
+        "status": 404,
+        "route": null
+      }
     }
   ]
 }

@@ -79,6 +79,48 @@
         "method": "ANY"
       },
       "expect": null
+    },
+    {
+      "id": "the-declared-path-of-a-dynamic-route-does-not-match-statically",
+      "input": {
+        "routes": [
+          {
+            "path": "/users/{id}",
+            "name": "user",
+            "methods": ["GET"],
+            "parameters": [
+              {
+                "name": "id",
+                "regex": "NUM"
+              }
+            ]
+          }
+        ],
+        "path": "/users/{id}",
+        "method": "GET"
+      },
+      "expect": null
+    },
+    {
+      "id": "the-declared-path-of-a-dynamic-route-does-not-match-statically-for-any",
+      "input": {
+        "routes": [
+          {
+            "path": "/users/{id}",
+            "name": "user",
+            "methods": ["GET"],
+            "parameters": [
+              {
+                "name": "id",
+                "regex": "NUM"
+              }
+            ]
+          }
+        ],
+        "path": "/users/{id}",
+        "method": "ANY"
+      },
+      "expect": null
     }
   ]
 }

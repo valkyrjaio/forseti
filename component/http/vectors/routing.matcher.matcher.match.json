@@ -1573,6 +1573,48 @@
           "user_id": "42"
         }
       }
+    },
+    {
+      "id": "the-declared-path-of-a-dynamic-route-matches-nothing",
+      "input": {
+        "routes": [
+          {
+            "path": "/users/{id}",
+            "name": "user",
+            "methods": ["GET"],
+            "parameters": [
+              {
+                "name": "id",
+                "regex": "NUM"
+              }
+            ]
+          }
+        ],
+        "path": "/users/{id}",
+        "method": "GET"
+      },
+      "expect": null
+    },
+    {
+      "id": "the-declared-path-of-a-dynamic-route-matches-nothing-for-any",
+      "input": {
+        "routes": [
+          {
+            "path": "/users/{id}",
+            "name": "user",
+            "methods": ["GET"],
+            "parameters": [
+              {
+                "name": "id",
+                "regex": "NUM"
+              }
+            ]
+          }
+        ],
+        "path": "/users/{id}",
+        "method": "ANY"
+      },
+      "expect": null
     }
   ]
 }
