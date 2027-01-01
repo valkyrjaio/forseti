@@ -216,6 +216,24 @@
       "throws": "HttpUriInvalidFromStringException"
     },
     {
+      "id": "a-scheme-with-one-slash-has-no-host",
+      "input": "https:/example.com",
+      "throws": "HttpUriInvalidFromStringException",
+      "message": "Invalid uri `https:/example.com` provided"
+    },
+    {
+      "id": "a-scheme-with-no-slash-has-no-host",
+      "input": "https:example.com",
+      "throws": "HttpUriInvalidFromStringException",
+      "message": "Invalid uri `https:example.com` provided"
+    },
+    {
+      "id": "a-scheme-with-three-slashes-has-no-host",
+      "input": "https:///example.com",
+      "throws": "HttpUriInvalidFromStringException",
+      "message": "Invalid uri `https:///example.com` provided"
+    },
+    {
       "id": "https-url-with-its-default-port-hides-the-port",
       "input": "https://example.com:443",
       "expect": {
