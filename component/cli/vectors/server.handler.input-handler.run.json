@@ -3,7 +3,7 @@
   "returns": "map<string, string>: the name of each stage after InputReceived that ran, and arrived or replaced (see VECTORS.md, \"The input that a stage receives\")",
   "cases": [
     {
-      "id": "the-input-that-arrived-reaches-every-later-stage",
+      "id": "the-input-that-arrived-reaches-the-later-stages",
       "input": {
         "arrival": "passes",
         "route": "answers"
@@ -15,7 +15,7 @@
       }
     },
     {
-      "id": "a-replaced-input-reaches-every-later-stage",
+      "id": "a-replaced-input-reaches-the-later-stages",
       "input": {
         "arrival": "replaces",
         "route": "answers"
@@ -27,7 +27,7 @@
       }
     },
     {
-      "id": "a-replaced-input-with-no-route-reaches-every-later-stage",
+      "id": "a-replaced-input-with-no-route-reaches-the-later-stages",
       "input": {
         "arrival": "replaces",
         "route": "missing"
