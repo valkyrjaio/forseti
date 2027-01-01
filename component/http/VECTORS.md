@@ -139,7 +139,7 @@ The test stores the entry with both halves of a middleware whose `isCacheableRes
 
 `debug` is `true` when the middleware of the case runs in debug mode.
 
-A `body` is a text, or a map with the key `hex` for bytes. The value of `hex` holds two hexadecimal digits for each byte, so `{"hex": "8950"}` is the bytes `89` and `50`.
+A `body` is a text, or a map with the key `hex` for bytes. The value of `hex` holds two lowercase hexadecimal characters for each byte, so `{"hex": "8950"}` is the bytes `89` and `50`.
 
 The input of `response-sent` also has these keys:
 
