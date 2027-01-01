@@ -1,6 +1,6 @@
 {
   "operation": "http.routing.collection.route-collection.get-all",
-  "returns": "list<string> (the route names, compared as a set)",
+  "returns": "list<string> (the keys of the result, which are the route names, compared as a set)",
   "cases": [
     {
       "id": "all-routes-of-a-method",
@@ -76,6 +76,70 @@
         "method": "DELETE"
       },
       "expect": []
+    },
+    {
+      "id": "two-routes-on-one-path-are-both-returned-for-any",
+      "input": {
+        "routes": [
+          {
+            "path": "/users",
+            "name": "users.index",
+            "methods": ["GET"]
+          },
+          {
+            "path": "/users",
+            "name": "users.create",
+            "methods": ["POST"]
+          }
+        ],
+        "method": "ANY"
+      },
+      "expect": ["users.index", "users.create"]
+    },
+    {
+      "id": "a-route-with-two-methods-is-returned-once-for-any",
+      "input": {
+        "routes": [
+          {
+            "path": "/users",
+            "name": "users.index",
+            "methods": ["GET", "HEAD"]
+          }
+        ],
+        "method": "ANY"
+      },
+      "expect": ["users.index"]
+    },
+    {
+      "id": "two-dynamic-routes-on-one-path-are-both-returned-for-any",
+      "input": {
+        "routes": [
+          {
+            "path": "/users/{id}",
+            "name": "users.show",
+            "methods": ["GET"],
+            "parameters": [
+              {
+                "name": "id",
+                "regex": "NUM"
+              }
+            ]
+          },
+          {
+            "path": "/users/{id}",
+            "name": "users.delete",
+            "methods": ["DELETE"],
+            "parameters": [
+              {
+                "name": "id",
+                "regex": "NUM"
+              }
+            ]
+          }
+        ],
+        "method": "ANY"
+      },
+      "expect": ["users.show", "users.delete"]
     }
   ]
 }
