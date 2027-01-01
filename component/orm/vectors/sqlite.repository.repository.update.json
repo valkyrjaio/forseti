@@ -534,6 +534,56 @@
       }
     },
     {
+      "id": "a-dated-record-with-no-change-after-a-create-writes-the-modified-date-alone",
+      "input": {
+        "entity": {
+          "fixture": "entity/dated-post.json"
+        },
+        "registry": {
+          "dated-post": {
+            "table": "dated_posts",
+            "idField": "id",
+            "repository": "repository",
+            "dated": {
+              "format": "DEFAULT",
+              "dateCreatedField": "created_at",
+              "dateModifiedField": "updated_at"
+            }
+          }
+        },
+        "rows": {
+          "dated_posts": []
+        },
+        "create": {
+          "title": "Intro"
+        },
+        "replace": {
+          "dated_posts": [
+            {
+              "id": 1,
+              "title": "Replaced",
+              "created_at": "2026-01-01 00:00:00",
+              "updated_at": null
+            }
+          ]
+        }
+      },
+      "expect": {
+        "rows": {
+          "dated_posts": [
+            {
+              "id": 1,
+              "title": "Replaced",
+              "created_at": "2026-01-01 00:00:00",
+              "updated_at": {
+                "isSet": true
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
       "id": "writes-back-a-value-after-a-later-update-of-another-property",
       "input": {
         "entity": {
