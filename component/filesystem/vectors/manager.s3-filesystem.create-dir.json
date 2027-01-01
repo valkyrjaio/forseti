@@ -232,6 +232,18 @@
         ]
       },
       "expect": [true, true, true, true]
+    },
+    {
+      "id": "an-empty-path-reports-false",
+      "input": {
+        "steps": [
+          {
+            "call": "createDir",
+            "args": [""]
+          }
+        ]
+      },
+      "expect": [false]
     }
   ]
 }

@@ -199,6 +199,46 @@
         ]
       },
       "expect": [true, "new\n"]
+    },
+    {
+      "id": "a-path-with-a-leading-slash-names-the-same-file",
+      "input": {
+        "steps": [
+          {
+            "call": "write",
+            "args": ["/dir/a.txt", "new\n"]
+          },
+          {
+            "call": "read",
+            "args": ["dir/a.txt"]
+          },
+          {
+            "call": "listContents",
+            "args": ["/dir"]
+          },
+          {
+            "call": "write",
+            "args": ["dir/a.txt", "other\n"]
+          }
+        ]
+      },
+      "expect": [true, "new\n", ["dir/a.txt"], false]
+    },
+    {
+      "id": "an-empty-path-reports-false-and-creates-nothing",
+      "input": {
+        "steps": [
+          {
+            "call": "write",
+            "args": ["", "new\n"]
+          },
+          {
+            "call": "listContents",
+            "args": ["", true]
+          }
+        ]
+      },
+      "expect": [false, []]
     }
   ]
 }

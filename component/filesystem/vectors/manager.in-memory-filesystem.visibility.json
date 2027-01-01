@@ -63,6 +63,26 @@
         ]
       },
       "expect": [true, "PUBLIC"]
+    },
+    {
+      "id": "a-directory-reports-its-own-visibility",
+      "input": {
+        "steps": [
+          {
+            "call": "createDir",
+            "args": ["dir"]
+          },
+          {
+            "call": "setVisibility",
+            "args": ["dir", "PRIVATE"]
+          },
+          {
+            "call": "visibility",
+            "args": ["dir"]
+          }
+        ]
+      },
+      "expect": [true, true, "PRIVATE"]
     }
   ]
 }

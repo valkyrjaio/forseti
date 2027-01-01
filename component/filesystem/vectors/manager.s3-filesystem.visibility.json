@@ -1,0 +1,23 @@
+{
+  "operation": "filesystem.manager.s3-filesystem.visibility",
+  "adapter": "s3",
+  "returns": "list: one result for each step, projected as VECTORS.md, Projections, states.",
+  "cases": [
+    {
+      "id": "a-directory-fails",
+      "input": {
+        "steps": [
+          {
+            "call": "createDir",
+            "args": ["dir"]
+          },
+          {
+            "call": "visibility",
+            "args": ["dir"]
+          }
+        ]
+      },
+      "fails": true
+    }
+  ]
+}
