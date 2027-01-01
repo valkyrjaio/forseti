@@ -16,7 +16,7 @@ Each case has a container of its own and a request that carries no cookie. The t
 | `collection` | when the test puts a new collection on the container. An absent key puts it there before the test builds the session. `late` puts it there after that, and before the first step. `replaced` is as an absent key, and the test also puts a second new collection in its place before the last step |
 | `steps`      | the calls on the session, in order                                                                                                                                                                                                                                                                 |
 
-`cookies` in the result holds each cookie that `getAll` returns for the collection that the container holds at the end. `name` is the name of the cookie. `values` is what `all` returns for a second session with the same id, on a request that carries the cookie. The value of the cookie itself is a text that each port writes in its own form, so the test does not compare it.
+`cookies` in the result holds each cookie that `getAll` returns for the collection that the container holds at the end. `name` is the name of the cookie. `values` is what `all` returns for a second session with the same id, on a request that carries the cookie. The test starts that session the same way. The value of the cookie itself is a text that each port writes in its own form, so the test does not compare it.
 
 ```json
 {
