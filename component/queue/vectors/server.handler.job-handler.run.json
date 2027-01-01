@@ -1,0 +1,80 @@
+{
+  "operation": "queue.server.handler.job-handler.run",
+  "returns": "map<string, string>: the name of each stage after JobReceived that ran, and arrived or replaced (see VECTORS.md, \"The job that a stage receives\")",
+  "cases": [
+    {
+      "id": "the-job-that-arrived-reaches-every-later-stage",
+      "input": {
+        "arrival": "passes",
+        "route": "answers"
+      },
+      "expect": {
+        "RouteMatched": "arrived",
+        "RouteDispatched": "arrived",
+        "SettlingResult": "arrived",
+        "ResultSettled": "arrived"
+      }
+    },
+    {
+      "id": "a-replaced-job-reaches-every-later-stage",
+      "input": {
+        "arrival": "replaces",
+        "route": "answers"
+      },
+      "expect": {
+        "RouteMatched": "replaced",
+        "RouteDispatched": "replaced",
+        "SettlingResult": "replaced",
+        "ResultSettled": "replaced"
+      }
+    },
+    {
+      "id": "a-replaced-job-with-no-route-reaches-every-later-stage",
+      "input": {
+        "arrival": "replaces",
+        "route": "missing"
+      },
+      "expect": {
+        "RouteNotMatched": "replaced",
+        "SettlingResult": "replaced",
+        "ResultSettled": "replaced"
+      }
+    },
+    {
+      "id": "a-replaced-job-reaches-the-stages-after-a-throwable",
+      "input": {
+        "arrival": "replaces",
+        "route": "throws"
+      },
+      "expect": {
+        "RouteMatched": "replaced",
+        "ThrowableCaught": "replaced",
+        "SettlingResult": "replaced",
+        "ResultSettled": "replaced"
+      }
+    },
+    {
+      "id": "the-job-that-arrived-reaches-the-stages-after-a-result-from-the-first-stage",
+      "input": {
+        "arrival": "answers",
+        "route": "answers"
+      },
+      "expect": {
+        "SettlingResult": "arrived",
+        "ResultSettled": "arrived"
+      }
+    },
+    {
+      "id": "the-job-that-arrived-reaches-the-stages-after-a-throwable-from-the-first-stage",
+      "input": {
+        "arrival": "throws",
+        "route": "answers"
+      },
+      "expect": {
+        "ThrowableCaught": "arrived",
+        "SettlingResult": "arrived",
+        "ResultSettled": "arrived"
+      }
+    }
+  ]
+}
