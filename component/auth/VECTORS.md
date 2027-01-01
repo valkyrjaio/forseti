@@ -80,7 +80,7 @@ The `all` field is a set. A test compares it without regard to order.
 An authenticator vector runs on a fixture that the test builds from the input:
 
 - A session authenticator.
-- An in-memory session.
+- An in-memory session, unless the input holds `session`.
 - An in-memory store that holds the users in `users`.
 - The port's own hasher.
 - The component's own user class.
@@ -127,14 +127,15 @@ and the projection use the new authenticator.
 - `values` holds the values that the test sets before the first step.
   Without `session`, `sessionValues` is an empty map.
 - `headersSent` is true when the response headers count as sent from the first step on.
-  The test sets the values before that.
+  The test sets the values before that. Without it, the headers are not sent.
 
 `sessionIdChanged` compares the identifier before the first step with the one after
 the last step. A test never compares a new identifier with a fixed value, because it
 is random.
 
-`setStoredUnderNewId` needs a session that records its identifier at each write of the
-session item. The field is true when every recorded identifier differs from the one
+For `setStoredUnderNewId`, the test records the identifier of the session each time that
+the authenticator writes the session item. It does so for every session, such as with a
+subclass or a wrapper. The field is true when every recorded identifier differs from the one
 before the first step. It is false when the session recorded none.
 
 ### The adapter scope
