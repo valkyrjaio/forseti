@@ -118,17 +118,6 @@
       }
     },
     {
-      "id": "request-method-any-maps-from-the-server",
-      "input": {
-        "server": {
-          "REQUEST_METHOD": "ANY"
-        }
-      },
-      "expect": {
-        "method": "ANY"
-      }
-    },
-    {
       "id": "missing-request-method-defaults-to-get",
       "input": {
         "server": {}
@@ -151,6 +140,15 @@
       "input": {
         "server": {
           "REQUEST_METHOD": "FOO"
+        }
+      },
+      "throws": "HttpRequestInvalidMethodException"
+    },
+    {
+      "id": "request-method-any-is-rejected",
+      "input": {
+        "server": {
+          "REQUEST_METHOD": "ANY"
         }
       },
       "throws": "HttpRequestInvalidMethodException"
@@ -209,6 +207,28 @@
       }
     },
     {
+      "id": "protocol-bare-2-0-maps-to-2",
+      "input": {
+        "server": {
+          "SERVER_PROTOCOL": "2.0"
+        }
+      },
+      "expect": {
+        "protocol": "2"
+      }
+    },
+    {
+      "id": "protocol-bare-3-0-maps-to-3",
+      "input": {
+        "server": {
+          "SERVER_PROTOCOL": "3.0"
+        }
+      },
+      "expect": {
+        "protocol": "3"
+      }
+    },
+    {
       "id": "protocol-prefixed-1-0-maps-from-the-server",
       "input": {
         "server": {
@@ -251,6 +271,37 @@
       "expect": {
         "protocol": "3"
       }
+    },
+    {
+      "id": "protocol-prefixed-2-0-maps-to-2",
+      "input": {
+        "server": {
+          "SERVER_PROTOCOL": "HTTP/2.0"
+        }
+      },
+      "expect": {
+        "protocol": "2"
+      }
+    },
+    {
+      "id": "protocol-prefixed-3-0-maps-to-3",
+      "input": {
+        "server": {
+          "SERVER_PROTOCOL": "HTTP/3.0"
+        }
+      },
+      "expect": {
+        "protocol": "3"
+      }
+    },
+    {
+      "id": "a-protocol-version-that-does-not-exist-is-rejected",
+      "input": {
+        "server": {
+          "SERVER_PROTOCOL": "HTTP/2.1"
+        }
+      },
+      "throws": "HttpMessageInvalidProtocolVersionException"
     },
     {
       "id": "a-plain-path-is-the-request-target",
