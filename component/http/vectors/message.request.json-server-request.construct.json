@@ -41,6 +41,28 @@
       }
     },
     {
+      "id": "json-content-type-parses-an-empty-object",
+      "input": {
+        "contentType": "application/json",
+        "body": "{}"
+      },
+      "expect": {
+        "parsedJson": {},
+        "parsedBody": {}
+      }
+    },
+    {
+      "id": "json-content-type-parses-an-empty-array",
+      "input": {
+        "contentType": "application/json",
+        "body": "[]"
+      },
+      "expect": {
+        "parsedJson": {},
+        "parsedBody": {}
+      }
+    },
+    {
       "id": "non-json-content-type-leaves-parsed-json-empty",
       "input": {
         "contentType": "text/plain",
@@ -156,6 +178,15 @@
       "input": {
         "contentType": "application/json",
         "body": "true"
+      },
+      "throws": "HttpRequestInvalidJsonBodyException",
+      "message": "The JSON body must be an object or an array"
+    },
+    {
+      "id": "a-body-that-is-the-json-boolean-false-is-rejected",
+      "input": {
+        "contentType": "application/json",
+        "body": "false"
       },
       "throws": "HttpRequestInvalidJsonBodyException",
       "message": "The JSON body must be an object or an array"
