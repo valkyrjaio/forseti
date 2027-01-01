@@ -304,7 +304,7 @@
     },
     {
       "id": "the-not-extended-obsoleted-case-is-510",
-      "input": "NOT_EXTENDED_OBSOLETED",
+      "input": "NOT_EXTENDED",
       "expect": 510
     },
     {
