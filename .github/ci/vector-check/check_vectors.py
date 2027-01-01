@@ -60,7 +60,7 @@ def value_errors(value: Any) -> Iterator[str]:
 
 def fixture_errors(value: Any, fixtures: Path) -> Iterator[str]:
     for item in values_in(value):
-        if not isinstance(item, dict) or set(item) != {"fixture"}:
+        if not isinstance(item, dict) or "fixture" not in item:
             continue
         name = item["fixture"]
         if not isinstance(name, str):

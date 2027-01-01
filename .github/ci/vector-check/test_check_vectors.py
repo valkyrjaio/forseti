@@ -67,6 +67,9 @@ class CheckVectorsTest(unittest.TestCase):
             "a subset": self.file({"id": "a-case", "expect": {"size": 1}}, returns=FIELDS, compare="subset"),
             "no result for a map": self.file({"id": "a-case", "expect": None}, returns=FIELDS),
             "a fixture": self.file({"id": "a-case", "input": {"fixture": "letters/greeting.txt"}, "expect": 1}),
+            "a fixture beside other keys": self.file(
+                {"id": "a-case", "input": [{"path": "a.txt", "fixture": "letters/greeting.txt"}], "expect": 1}
+            ),
             "one result for each step": self.file({"id": "a-case", "input": {"steps": steps}, "expect": [1, 2]}),
             "the state after the steps": self.file(
                 {"id": "a-case", "input": {"steps": steps}, "expect": {"name": "a", "size": 1}}, returns=FIELDS
@@ -161,6 +164,10 @@ class CheckVectorsTest(unittest.TestCase):
             "message has no throws beside it": {"fails": True, "message": "No."},
             "a fixture is not a string": {"input": {"fixture": 1}, "expect": 1},
             "the fixture 'letters' does not exist": {"input": [{"fixture": "letters"}], "expect": 1},
+            "the fixture 'letters/gone.txt' does not exist": {
+                "input": [{"path": "a.txt", "fixture": "letters/gone.txt"}],
+                "expect": 1,
+            },
             "the fixture '../vectors/greeter.greet.json' is outside the fixtures directory": {
                 "input": {"fixture": "../vectors/greeter.greet.json"},
                 "expect": 1,
