@@ -352,6 +352,27 @@
       }
     },
     {
+      "id": "a-response-with-a-body-that-is-not-utf-8-is-not-stored",
+      "input": {
+        "request": {
+          "method": "GET",
+          "scheme": "https",
+          "host": "example.com",
+          "path": "/a"
+        },
+        "status": 200,
+        "headers": {
+          "Content-Type": "image/png"
+        },
+        "body": {
+          "hex": "89504e470d0a1a0a"
+        }
+      },
+      "expect": {
+        "stored": false
+      }
+    },
+    {
       "id": "the-response-to-a-head-request-is-stored",
       "input": {
         "request": {

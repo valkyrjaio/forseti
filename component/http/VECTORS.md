@@ -115,7 +115,7 @@ The input of `http.server.middleware.request-received.redirect-trailing-slash-mi
 
 ## The response cache
 
-The two operations of `http.server.middleware.cache-response-middleware` test the two halves of the response cache, which [`HTTP.md`](https://github.com/valkyrjaio/architecture/blob/master/component/http/HTTP.md) defines. `request-received` is the read half, and `response-sent` is the write half. Each case starts with an empty cache and uses the middleware with no override, except where the table of `cached` says something else.
+The two operations of `http.server.middleware.cache-response-middleware` test the two halves of the response cache. [`HTTP.md`](https://github.com/valkyrjaio/architecture/blob/master/component/http/HTTP.md) defines its rules, and the Http [`README.md`](https://github.com/valkyrjaio/architecture/blob/master/component/http/README.md#cache-a-whole-response) adds the rules for debug mode and for an entry that exists already. `request-received` is the read half, and `response-sent` is the write half. Each case starts with an empty cache and uses the middleware with no override, except where the table of `cached` says something else.
 
 A request has these keys. Each key except `method` can be absent, and the request then has the default of the port:
 
@@ -138,6 +138,8 @@ A request has these keys. Each key except `method` can be absent, and the reques
 The test stores the entry with both halves of a middleware whose `isCacheableResponse` accepts every response. An entry can therefore hold a response that the default rules refuse.
 
 `debug` is `true` when the middleware of the case runs in debug mode.
+
+A `body` is a text, or a map with the key `hex` for bytes. The value of `hex` holds two hexadecimal digits for each byte, so `{"hex": "8950"}` is the bytes `89` and `50`.
 
 The input of `response-sent` also has these keys:
 
