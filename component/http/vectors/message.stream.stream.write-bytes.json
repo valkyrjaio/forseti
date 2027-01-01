@@ -38,6 +38,25 @@
       "expect": [0]
     },
     {
+      "id": "write-bytes-advances-the-position-to-the-end-of-the-written-bytes",
+      "input": {
+        "steps": [
+          {
+            "call": "writeBytes",
+            "args": [
+              {
+                "hex": "8950ff000a"
+              }
+            ]
+          },
+          {
+            "call": "tell"
+          }
+        ]
+      },
+      "expect": [5, 5]
+    },
+    {
       "id": "write-bytes-replaces-the-bytes-at-the-position",
       "input": {
         "steps": [
