@@ -9,7 +9,10 @@
     "authenticated": "string|null: getAuthenticated().getUsernameValue(), null when hasCurrent() is false",
     "impersonatedUser": "string|null: getImpersonated().getUsernameValue(), null when isImpersonating() is false",
     "sessionHoldsTheSet": "bool: the session has the item that the session item id names",
-    "result": "the result of the last step: a user gives its username, a bool stays a bool, and any other result gives null"
+    "result": "the result of the last step: a user gives its username, a bool stays a bool, and any other result gives null",
+    "sessionIdChanged": "bool: the session has another identifier after the last step than before the first step",
+    "sessionValues": "map<string, string>: the values that the session now holds under the keys of input.session.values",
+    "setStoredUnderNewId": "bool: the session already had its new identifier each time that the authenticator stored the set"
   },
   "cases": [
     {
@@ -344,6 +347,160 @@
         ]
       },
       "fails": true
+    },
+    {
+      "id": "a-sign-in-gives-the-session-a-new-identifier",
+      "input": {
+        "users": [
+          {
+            "id": "u1",
+            "username": "alice",
+            "passwordHashOf": "secret"
+          }
+        ],
+        "session": {
+          "adapter": "cache-session",
+          "id": "captured-id",
+          "values": {
+            "cart": "book"
+          }
+        },
+        "steps": [
+          {
+            "call": "authenticate",
+            "args": [
+              {
+                "retrieval": {
+                  "by": "username",
+                  "username": "alice"
+                },
+                "password": "secret"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "result": "alice",
+        "sessionIdChanged": true
+      }
+    },
+    {
+      "id": "a-sign-in-keeps-the-values-of-the-session",
+      "input": {
+        "users": [
+          {
+            "id": "u1",
+            "username": "alice",
+            "passwordHashOf": "secret"
+          }
+        ],
+        "session": {
+          "adapter": "cache-session",
+          "id": "captured-id",
+          "values": {
+            "cart": "book"
+          }
+        },
+        "steps": [
+          {
+            "call": "authenticate",
+            "args": [
+              {
+                "retrieval": {
+                  "by": "username",
+                  "username": "alice"
+                },
+                "password": "secret"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "sessionValues": {
+          "cart": "book"
+        },
+        "sessionHoldsTheSet": true
+      }
+    },
+    {
+      "id": "the-identifier-changes-before-the-authenticator-stores-the-user",
+      "input": {
+        "users": [
+          {
+            "id": "u1",
+            "username": "alice",
+            "passwordHashOf": "secret"
+          }
+        ],
+        "session": {
+          "adapter": "cache-session",
+          "id": "captured-id",
+          "values": {
+            "cart": "book"
+          }
+        },
+        "steps": [
+          {
+            "call": "authenticate",
+            "args": [
+              {
+                "retrieval": {
+                  "by": "username",
+                  "username": "alice"
+                },
+                "password": "secret"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "setStoredUnderNewId": true
+      }
+    },
+    {
+      "id": "a-cookie-session-keeps-its-identifier",
+      "input": {
+        "users": [
+          {
+            "id": "u1",
+            "username": "alice",
+            "passwordHashOf": "secret"
+          }
+        ],
+        "session": {
+          "adapter": "cookie-session",
+          "id": "orders-session",
+          "values": {
+            "cart": "book"
+          }
+        },
+        "steps": [
+          {
+            "call": "authenticate",
+            "args": [
+              {
+                "retrieval": {
+                  "by": "username",
+                  "username": "alice"
+                },
+                "password": "secret"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "result": "alice",
+        "isAuthenticated": true,
+        "sessionIdChanged": false,
+        "sessionValues": {
+          "cart": "book"
+        },
+        "sessionHoldsTheSet": true
+      }
     }
   ]
 }

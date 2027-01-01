@@ -106,6 +106,46 @@ and the projection use the new authenticator.
 { "call": "reload" }
 ```
 
+### The session of an authenticator
+
+`session` in the input replaces the in-memory session with one that the case describes:
+
+```json
+{ "adapter": "cache-session", "id": "captured-id", "values": { "cart": "book" } }
+```
+
+- `adapter` names the session:
+
+  | `adapter`         | Session                                                 |
+  | ----------------- | ------------------------------------------------------- |
+  | `cache-session`   | the cache session, over an in-memory cache              |
+  | `cookie-session`  | the cookie session, on a request that carries no cookie |
+  | `runtime-session` | the session that the runtime of the language owns       |
+
+- `id` is the identifier that the test gives the session. Without it, the session
+  starts with an identifier of its own.
+- `values` holds the values that the test sets before the first step.
+  Without `session`, `sessionValues` is an empty map.
+- `headersSent` is true when the response headers count as sent from the first step on.
+  The test sets the values before that.
+
+`sessionIdChanged` compares the identifier before the first step with the one after
+the last step. A test never compares a new identifier with a fixed value, because it
+is random.
+
+`setStoredUnderNewId` needs a session that records its identifier at each write of the
+session item. The field is true when every recorded identifier differs from the one
+before the first step. It is false when the session recorded none.
+
+### The adapter scope
+
+A file with the top-level key `adapter` applies only to a port that lists that adapter
+for Auth in its manifest. The name is `runtime-session`, which stands for the adapter
+that [`README.md`](https://github.com/valkyrjaio/architecture/blob/master/component/session/README.md)
+of Session calls `<Runtime>Session`. Its operation id starts with `auth.runtime-session`.
+
+### The projection
+
 The projection reads the fields that `returns` lists, after the last step. The
 test reads every field, also under `compare: subset`. Each case stores the user
 that the current id and the impersonated id name after the last step, so every
