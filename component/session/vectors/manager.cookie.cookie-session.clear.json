@@ -1,0 +1,32 @@
+{
+  "operation": "session.manager.cookie.cookie-session.clear",
+  "adapter": "cookie",
+  "returns": {
+    "cookies": "list<map>: each cookie of the collection after the last step, with its name and its values (see VECTORS.md, \"The cookie of a session\")"
+  },
+  "cases": [
+    {
+      "id": "the-cookie-holds-no-value-after-clear",
+      "input": {
+        "id": "session",
+        "steps": [
+          {
+            "call": "set",
+            "args": ["user", "1"]
+          },
+          {
+            "call": "clear"
+          }
+        ]
+      },
+      "expect": {
+        "cookies": [
+          {
+            "name": "session",
+            "values": {}
+          }
+        ]
+      }
+    }
+  ]
+}

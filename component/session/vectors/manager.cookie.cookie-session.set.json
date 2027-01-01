@@ -1,0 +1,135 @@
+{
+  "operation": "session.manager.cookie.cookie-session.set",
+  "adapter": "cookie",
+  "returns": {
+    "cookies": "list<map>: each cookie of the collection after the last step, with its name and its values (see VECTORS.md, \"The cookie of a session\")"
+  },
+  "cases": [
+    {
+      "id": "a-write-adds-the-cookie-of-the-session",
+      "input": {
+        "id": "session",
+        "steps": [
+          {
+            "call": "set",
+            "args": ["user", "1"]
+          }
+        ]
+      },
+      "expect": {
+        "cookies": [
+          {
+            "name": "session",
+            "values": {
+              "user": "1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "a-second-write-replaces-the-cookie",
+      "input": {
+        "id": "session",
+        "steps": [
+          {
+            "call": "set",
+            "args": ["user", "1"]
+          },
+          {
+            "call": "set",
+            "args": ["user", "2"]
+          }
+        ]
+      },
+      "expect": {
+        "cookies": [
+          {
+            "name": "session",
+            "values": {
+              "user": "2"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "the-cookie-holds-every-value-of-the-session",
+      "input": {
+        "id": "session",
+        "steps": [
+          {
+            "call": "set",
+            "args": ["user", "1"]
+          },
+          {
+            "call": "set",
+            "args": ["theme", "dark"]
+          }
+        ]
+      },
+      "expect": {
+        "cookies": [
+          {
+            "name": "session",
+            "values": {
+              "user": "1",
+              "theme": "dark"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "a-collection-that-comes-after-the-session-gets-the-cookie",
+      "input": {
+        "id": "session",
+        "collection": "late",
+        "steps": [
+          {
+            "call": "set",
+            "args": ["user", "1"]
+          }
+        ]
+      },
+      "expect": {
+        "cookies": [
+          {
+            "name": "session",
+            "values": {
+              "user": "1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "a-collection-that-replaces-another-one-gets-the-cookie",
+      "input": {
+        "id": "session",
+        "collection": "replaced",
+        "steps": [
+          {
+            "call": "set",
+            "args": ["user", "1"]
+          },
+          {
+            "call": "set",
+            "args": ["theme", "dark"]
+          }
+        ]
+      },
+      "expect": {
+        "cookies": [
+          {
+            "name": "session",
+            "values": {
+              "user": "1",
+              "theme": "dark"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
