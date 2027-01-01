@@ -1,0 +1,80 @@
+{
+  "operation": "grpc.server.handler.service-handler.run",
+  "returns": "map<string, string>: the name of each stage after CallReceived that ran, and arrived or replaced (see VECTORS.md, \"The call that a stage receives\")",
+  "cases": [
+    {
+      "id": "the-call-that-arrived-reaches-the-later-stages",
+      "input": {
+        "arrival": "passes",
+        "route": "answers"
+      },
+      "expect": {
+        "RouteMatched": "arrived",
+        "RouteDispatched": "arrived",
+        "SendingResponse": "arrived",
+        "ResponseSent": "arrived"
+      }
+    },
+    {
+      "id": "a-replaced-call-reaches-the-later-stages",
+      "input": {
+        "arrival": "replaces",
+        "route": "answers"
+      },
+      "expect": {
+        "RouteMatched": "replaced",
+        "RouteDispatched": "replaced",
+        "SendingResponse": "replaced",
+        "ResponseSent": "replaced"
+      }
+    },
+    {
+      "id": "a-replaced-call-with-no-route-reaches-the-later-stages",
+      "input": {
+        "arrival": "replaces",
+        "route": "missing"
+      },
+      "expect": {
+        "RouteNotMatched": "replaced",
+        "SendingResponse": "replaced",
+        "ResponseSent": "replaced"
+      }
+    },
+    {
+      "id": "a-replaced-call-reaches-the-stages-after-a-throwable",
+      "input": {
+        "arrival": "replaces",
+        "route": "throws"
+      },
+      "expect": {
+        "RouteMatched": "replaced",
+        "ThrowableCaught": "replaced",
+        "SendingResponse": "replaced",
+        "ResponseSent": "replaced"
+      }
+    },
+    {
+      "id": "the-call-that-arrived-reaches-the-stages-after-a-response-from-the-first-stage",
+      "input": {
+        "arrival": "answers",
+        "route": "answers"
+      },
+      "expect": {
+        "SendingResponse": "arrived",
+        "ResponseSent": "arrived"
+      }
+    },
+    {
+      "id": "the-call-that-arrived-reaches-the-stages-after-a-throwable-from-the-first-stage",
+      "input": {
+        "arrival": "throws",
+        "route": "answers"
+      },
+      "expect": {
+        "ThrowableCaught": "arrived",
+        "SendingResponse": "arrived",
+        "ResponseSent": "arrived"
+      }
+    }
+  ]
+}
