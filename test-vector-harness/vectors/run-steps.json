@@ -542,7 +542,7 @@
           "input": {
             "steps": [
               {
-                "add": [1]
+                "args": [1]
               }
             ]
           },
@@ -679,13 +679,13 @@
           "input": {
             "steps": [
               {
-                "call": "throw",
-                "args": ["SampleFirstException"],
+                "call": "object",
+                "args": ["a"],
                 "catches": true
               },
               {
-                "call": "add",
-                "args": [1]
+                "call": "object",
+                "args": ["a"]
               },
               {
                 "call": "same",
@@ -693,7 +693,7 @@
               }
             ]
           },
-          "expect": ["SampleFirstException", null, true]
+          "expect": [null, "a", false]
         }
       },
       "expect": {
