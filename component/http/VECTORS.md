@@ -103,6 +103,18 @@ operation. An absent key leaves the stream at its start.
 
 ---
 
+## Bytes
+
+A map whose only key is `hex` is bytes, as an argument, as a result and as the content of a stream. The value holds two lowercase hexadecimal characters for each byte, and empty text is no bytes. Plain text stays text.
+
+```json
+{ "steps": [{ "call": "writeBytes", "args": [{ "hex": "8950ff000a" }] }] }
+```
+
+`writeBytes` and `getBytes` are the byte methods of the stream. A port whose `read`, `getContents` and `write` keep every byte has neither method, so its test calls `write` and `getContents` for them, and it compares the result as bytes. Where these three methods take and return bytes, the test passes a text as its UTF-8 bytes, and reads returned bytes as UTF-8 when the case expects a text.
+
+---
+
 ## The application
 
 The `http.application.*` vectors use the inputs, the fixture and the test doubles that the Application component defines ([`VECTORS.md`](../application/VECTORS.md)).
@@ -147,7 +159,7 @@ The test stores the entry with both halves of a middleware whose `isCacheableRes
 
 `debug` is `true` when the middleware of the case runs in debug mode.
 
-A `body` is a text, or a map with the key `hex` for bytes. The value of `hex` holds two lowercase hexadecimal characters for each byte, so `{"hex": "8950"}` is the bytes `89` and `50`. No case gives a header value as bytes, because the text of some languages holds characters and not bytes. A port whose text holds any byte tests such a header in its own suite.
+A `body` is a text, or bytes as the section [Bytes](#bytes) defines them. No case gives a header value as bytes, because the text of some languages holds characters and not bytes. A port whose text holds any byte tests such a header in its own suite.
 
 The input of `response-sent` also has these keys:
 
