@@ -14,6 +14,21 @@ not a framework code repository, so only part of the canonical guide applies.
 The structure taxonomy, the coverage rule and the per-language gates do not
 apply, because this repository holds data and no program code of a port.
 
+## Check the vectors
+
+Run the check before you push. It reads the form of each vector file, and it
+cannot tell whether an expected value is right:
+
+```bash
+python3 .github/ci/vector-check/check_vectors.py .
+```
+
+Run its tests when you change it:
+
+```bash
+python3 -m unittest discover --start-directory .github/ci/vector-check
+```
+
 ## Extra care
 
 - **A change to a vector changes the behavior that every port must have.**
