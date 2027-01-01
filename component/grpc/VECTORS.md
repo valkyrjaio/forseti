@@ -35,4 +35,4 @@ The other call has the same method and the metadata `x-replaced: yes`.
 | `throws`  | has the same route, and its handler throws a throwable                                                  |
 | `missing` | has no route                                                                                            |
 
-The middleware of every later stage records the call that it receives, and passes its arguments on. The result names each stage that ran. The value is `replaced` for the other call, and `arrived` for the call that arrived. A stage that did not run is not in the result.
+The middleware of every later stage records the call that it receives, and passes its arguments on. The result names each stage that ran. The value is `replaced` for the other call, and `arrived` for the call that arrived. The test tells the two apart by the metadata, because a port can copy the call on its way. A stage that did not run is not in the result.
