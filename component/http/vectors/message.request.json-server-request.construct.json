@@ -41,10 +41,54 @@
       }
     },
     {
+      "id": "json-content-type-parses-an-empty-object",
+      "input": {
+        "contentType": "application/json",
+        "body": "{}"
+      },
+      "expect": {
+        "parsedJson": {},
+        "parsedBody": {}
+      }
+    },
+    {
+      "id": "json-content-type-parses-an-empty-array",
+      "input": {
+        "contentType": "application/json",
+        "body": "[]"
+      },
+      "expect": {
+        "parsedJson": {},
+        "parsedBody": {}
+      }
+    },
+    {
       "id": "non-json-content-type-leaves-parsed-json-empty",
       "input": {
         "contentType": "text/plain",
         "body": "{\"name\":\"bob\"}"
+      },
+      "expect": {
+        "parsedJson": {},
+        "parsedBody": {}
+      }
+    },
+    {
+      "id": "non-json-content-type-with-a-body-that-is-not-json-leaves-parsed-json-empty",
+      "input": {
+        "contentType": "text/plain",
+        "body": "not json"
+      },
+      "expect": {
+        "parsedJson": {},
+        "parsedBody": {}
+      }
+    },
+    {
+      "id": "json-patch-content-type-leaves-parsed-json-empty",
+      "input": {
+        "contentType": "application/json-patch+json",
+        "body": "[{\"op\":\"remove\",\"path\":\"/name\"}]"
       },
       "expect": {
         "parsedJson": {},
@@ -94,6 +138,78 @@
         },
         "parsedBody": {}
       }
+    },
+    {
+      "id": "a-body-that-is-not-json-is-rejected",
+      "input": {
+        "contentType": "application/json",
+        "body": "not json"
+      },
+      "throws": "HttpRequestInvalidJsonBodyException",
+      "message": "The body is not valid JSON"
+    },
+    {
+      "id": "a-body-with-text-after-the-json-is-rejected",
+      "input": {
+        "contentType": "application/json",
+        "body": "{\"a\":1} x"
+      },
+      "throws": "HttpRequestInvalidJsonBodyException",
+      "message": "The body is not valid JSON"
+    },
+    {
+      "id": "a-body-that-is-a-json-string-is-rejected",
+      "input": {
+        "contentType": "application/json",
+        "body": "\"text\""
+      },
+      "throws": "HttpRequestInvalidJsonBodyException",
+      "message": "The JSON body must be an object or an array"
+    },
+    {
+      "id": "a-body-that-is-a-json-number-is-rejected",
+      "input": {
+        "contentType": "application/json",
+        "body": "5"
+      },
+      "throws": "HttpRequestInvalidJsonBodyException",
+      "message": "The JSON body must be an object or an array"
+    },
+    {
+      "id": "a-body-that-is-the-json-number-zero-is-rejected",
+      "input": {
+        "contentType": "application/json",
+        "body": "0"
+      },
+      "throws": "HttpRequestInvalidJsonBodyException",
+      "message": "The JSON body must be an object or an array"
+    },
+    {
+      "id": "a-body-that-is-a-json-boolean-is-rejected",
+      "input": {
+        "contentType": "application/json",
+        "body": "true"
+      },
+      "throws": "HttpRequestInvalidJsonBodyException",
+      "message": "The JSON body must be an object or an array"
+    },
+    {
+      "id": "a-body-that-is-the-json-boolean-false-is-rejected",
+      "input": {
+        "contentType": "application/json",
+        "body": "false"
+      },
+      "throws": "HttpRequestInvalidJsonBodyException",
+      "message": "The JSON body must be an object or an array"
+    },
+    {
+      "id": "a-body-that-is-a-json-null-is-rejected",
+      "input": {
+        "contentType": "application/json",
+        "body": "null"
+      },
+      "throws": "HttpRequestInvalidJsonBodyException",
+      "message": "The JSON body must be an object or an array"
     }
   ]
 }
