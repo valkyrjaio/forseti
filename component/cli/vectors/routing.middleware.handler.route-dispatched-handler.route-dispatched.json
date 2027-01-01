@@ -1,5 +1,5 @@
 {
-  "operation": "cli.middleware.handler.route-dispatched-handler.route-dispatched",
+  "operation": "cli.routing.middleware.handler.route-dispatched-handler.route-dispatched",
   "returns": "list<string>: the label of each middleware fixture that ran, in order",
   "cases": [
     {
