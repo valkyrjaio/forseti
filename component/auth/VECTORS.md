@@ -1,7 +1,7 @@
 # Auth test vectors
 
 This document defines the test machinery that the Auth vectors use beyond
-[`TEST_VECTORS.md`](../../convention/TEST_VECTORS.md).
+[`TEST_VECTORS.md`](https://github.com/valkyrjaio/architecture/blob/master/convention/TEST_VECTORS.md).
 
 ## Operation ids
 

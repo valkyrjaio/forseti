@@ -1,12 +1,12 @@
 # Application test vectors
 
-This document defines the inputs that the Application vectors use in addition to [`TEST_VECTORS.md`](../../convention/TEST_VECTORS.md). The `application.*` vectors of the Http, Cli, Grpc and Queue components use the same inputs.
+This document defines the inputs that the Application vectors use in addition to [`TEST_VECTORS.md`](https://github.com/valkyrjaio/architecture/blob/master/convention/TEST_VECTORS.md). The `application.*` vectors of the Http, Cli, Grpc and Queue components use the same inputs.
 
 ---
 
 ## The class that a vector tests
 
-The `<Framework>` classes of [`APPLICATION.md`](APPLICATION.md#structure) have a neutral name in an operation id. The id writes `valkyrja` for `<Framework>` and `config` for `<Framework>Config`.
+The `<Framework>` classes of [`APPLICATION.md`](https://github.com/valkyrjaio/architecture/blob/master/component/application/APPLICATION.md#structure) have a neutral name in an operation id. The id writes `valkyrja` for `<Framework>` and `config` for `<Framework>Config`.
 
 **An `abstract` segment names an abstract class.** The test extends that class with a test double that adds nothing. A port that composes tests the shared value itself. A port that writes the forwarding out in each child runs the `kernel.abstract.child-application` cases on each child that it has.
 
@@ -18,14 +18,14 @@ The `<Framework>` classes of [`APPLICATION.md`](APPLICATION.md#structure) have a
 
 The input of a config vector or a `kernel` vector is a map from a config setting to its value. A setting that the input leaves out keeps the default of the config. A `kernel` vector builds its application with the shared `<Framework>Config`, in the component of a protocol too, because a kernel reads only the shared settings.
 
-| Key                          | Holds                                                                                                                          |
-| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| `tree`                       | the fixture that defines the provider ids. It is not a setting                                                                 |
-| `steps`                      | the calls on the built application, as [`TEST_VECTORS.md`](../../convention/TEST_VECTORS.md) defines them. It is not a setting |
-| `providers`                  | a list of provider ids                                                                                                         |
-| `callbacks`                  | the number of callbacks. Each one records its call and the value it receives                                                   |
-| a key that ends `Middleware` | a list of middleware ids. `first-middleware` is a middleware test double                                                       |
-| any other key                | the setting of that name, as it is                                                                                             |
+| Key                          | Holds                                                                                                                                                                           |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `tree`                       | the fixture that defines the provider ids. It is not a setting                                                                                                                  |
+| `steps`                      | the calls on the built application, as [`TEST_VECTORS.md`](https://github.com/valkyrjaio/architecture/blob/master/convention/TEST_VECTORS.md) defines them. It is not a setting |
+| `providers`                  | a list of provider ids                                                                                                                                                          |
+| `callbacks`                  | the number of callbacks. Each one records its call and the value it receives                                                                                                    |
+| a key that ends `Middleware` | a list of middleware ids. `first-middleware` is a middleware test double                                                                                                        |
+| any other key                | the setting of that name, as it is                                                                                                                                              |
 
 ```json
 {
@@ -35,7 +35,7 @@ The input of a config vector or a `kernel` vector is a map from a config setting
 }
 ```
 
-The id of a framework component provider is its neutral name, as [`PROVIDERS.md`](../../convention/PROVIDERS.md#the-neutral-name) defines it. The id of a framework middleware is its class name in kebab case, without the `Middleware` suffix.
+The id of a framework component provider is its neutral name, as [`PROVIDERS.md`](https://github.com/valkyrjaio/architecture/blob/master/convention/PROVIDERS.md#the-neutral-name) defines it. The id of a framework middleware is its class name in kebab case, without the `Middleware` suffix.
 
 The input of a `child-application` vector holds `parent`, which is the config input of the parent application. An empty input gives the parent the default config.
 
@@ -112,7 +112,7 @@ The input of a `directory` vector is one call of a path operation:
 
 The operation `application.provider.component-provider.provider-lists` holds one row for each component provider of the framework. A row is a case:
 
-- `input.component` is the neutral name of the component provider. [`PROVIDERS.md`](../../convention/PROVIDERS.md) defines the name.
+- `input.component` is the neutral name of the component provider. [`PROVIDERS.md`](https://github.com/valkyrjaio/architecture/blob/master/convention/PROVIDERS.md) defines the name.
 - `expect` holds the neutral names in each list, in order.
 - `null` states that the component provider does not implement the contract of that protocol. The test then checks that the class does not implement the contract. An empty list never stands for `null`.
 

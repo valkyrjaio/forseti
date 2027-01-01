@@ -1,7 +1,7 @@
 # Filesystem test vectors
 
 This file defines the test machinery that the Filesystem vectors use and that
-[`TEST_VECTORS.md`](../../convention/TEST_VECTORS.md) does not define.
+[`TEST_VECTORS.md`](https://github.com/valkyrjaio/architecture/blob/master/convention/TEST_VECTORS.md) does not define.
 
 ---
 

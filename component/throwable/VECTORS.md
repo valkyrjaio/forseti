@@ -1,7 +1,7 @@
 # Throwable test vectors
 
 This document defines the input shapes and the projection that the Throwable vectors use beyond
-[`TEST_VECTORS.md`](../../convention/TEST_VECTORS.md).
+[`TEST_VECTORS.md`](https://github.com/valkyrjaio/architecture/blob/master/convention/TEST_VECTORS.md).
 
 ## Throwables
 

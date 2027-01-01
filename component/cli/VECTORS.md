@@ -1,6 +1,6 @@
 # Cli test vectors
 
-This document defines the inputs that the Cli vectors use in addition to [`TEST_VECTORS.md`](../../convention/TEST_VECTORS.md).
+This document defines the inputs that the Cli vectors use in addition to [`TEST_VECTORS.md`](https://github.com/valkyrjaio/architecture/blob/master/convention/TEST_VECTORS.md).
 
 ---
 

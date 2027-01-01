@@ -1,7 +1,7 @@
 # Mail test vectors
 
 This document defines the input shapes, the test doubles and the projections that the Mail vectors
-use beyond [`TEST_VECTORS.md`](../../convention/TEST_VECTORS.md).
+use beyond [`TEST_VECTORS.md`](https://github.com/valkyrjaio/architecture/blob/master/convention/TEST_VECTORS.md).
 
 ## Recipient and attachment
 
@@ -78,14 +78,14 @@ values as before the call.
 
 ## Class names in a config
 
-A config value that names an adapter is the short name that [`README.md`](README.md) uses, such as
+A config value that names an adapter is the short name that [`README.md`](https://github.com/valkyrjaio/architecture/blob/master/component/mail/README.md) uses, such as
 `LogMailer`. A value that names the default logger is `LoggerContract`, the short name that
-[`LOG.md`](../log/LOG.md) uses. The test maps the short name to the port's own class or binding key, in
+[`LOG.md`](https://github.com/valkyrjaio/architecture/blob/master/component/log/LOG.md) uses. The test maps the short name to the port's own class or binding key, in
 the input and in the result.
 
 ## Probes
 
-A log adapter case writes to the in-memory logger that [`LOG.md`](../log/LOG.md) defines. The
+A log adapter case writes to the in-memory logger that [`LOG.md`](https://github.com/valkyrjaio/architecture/blob/master/component/log/LOG.md) defines. The
 input holds the message and a list of probe strings:
 
 ```json

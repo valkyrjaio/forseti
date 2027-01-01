@@ -1,7 +1,7 @@
 # Sms test vectors
 
 This document defines the input shapes, the test doubles and the projections that the Sms vectors
-use beyond [`TEST_VECTORS.md`](../../convention/TEST_VECTORS.md).
+use beyond [`TEST_VECTORS.md`](https://github.com/valkyrjaio/architecture/blob/master/convention/TEST_VECTORS.md).
 
 ## Message
 
@@ -35,7 +35,7 @@ the result.
 
 ## Probes
 
-A log adapter case writes to the in-memory logger that [`LOG.md`](../log/LOG.md) defines. The
+A log adapter case writes to the in-memory logger that [`LOG.md`](https://github.com/valkyrjaio/architecture/blob/master/component/log/LOG.md) defines. The
 input holds the message and a list of probe strings:
 
 ```json
