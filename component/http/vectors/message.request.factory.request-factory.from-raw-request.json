@@ -320,7 +320,7 @@
       }
     },
     {
-      "id": "a-protocol-version-that-does-not-exist-fails",
+      "id": "a-protocol-version-that-does-not-exist-is-rejected",
       "input": {
         "method": "GET",
         "target": "/",
@@ -333,7 +333,7 @@
           ]
         ]
       },
-      "fails": true
+      "throws": "HttpMessageInvalidProtocolVersionException"
     },
     {
       "id": "a-path-is-the-request-target",

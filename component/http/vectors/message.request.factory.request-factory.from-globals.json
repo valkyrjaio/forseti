@@ -275,13 +275,13 @@
       }
     },
     {
-      "id": "a-protocol-version-that-does-not-exist-fails",
+      "id": "a-protocol-version-that-does-not-exist-is-rejected",
       "input": {
         "server": {
           "SERVER_PROTOCOL": "HTTP/2.1"
         }
       },
-      "fails": true
+      "throws": "HttpMessageInvalidProtocolVersionException"
     },
     {
       "id": "a-plain-path-is-the-request-target",
