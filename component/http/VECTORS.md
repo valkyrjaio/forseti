@@ -111,7 +111,7 @@ A map whose only key is `hex` is bytes, as an argument, as a result and as the c
 { "steps": [{ "call": "writeBytes", "args": [{ "hex": "8950ff000a" }] }] }
 ```
 
-`writeBytes` and `getBytes` are the byte methods of the stream. A port whose text holds any byte has neither method, so its test calls `write` and `getContents` for them, and it compares the result as bytes.
+`writeBytes` and `getBytes` are the byte methods of the stream. A port whose `write` and `getContents` keep every byte has neither method, so its test calls `write` and `getContents` for them, and it compares the result as bytes. Where `write` takes bytes and `getContents` returns them, the test passes the UTF-8 bytes of a text, and compares a text with the bytes that it reads as UTF-8.
 
 ---
 
@@ -159,7 +159,7 @@ The test stores the entry with both halves of a middleware whose `isCacheableRes
 
 `debug` is `true` when the middleware of the case runs in debug mode.
 
-A `body` is a text, or a map with the key `hex` for bytes. The value of `hex` holds two lowercase hexadecimal characters for each byte, so `{"hex": "8950"}` is the bytes `89` and `50`. No case gives a header value as bytes, because the text of some languages holds characters and not bytes. A port whose text holds any byte tests such a header in its own suite.
+A `body` is a text, or bytes as the section [Bytes](#bytes) defines them. No case gives a header value as bytes, because the text of some languages holds characters and not bytes. A port whose text holds any byte tests such a header in its own suite.
 
 The input of `response-sent` also has these keys:
 
