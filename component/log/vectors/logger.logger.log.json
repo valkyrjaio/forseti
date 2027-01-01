@@ -118,7 +118,7 @@
       "expect": { "content": null }
     },
     {
-      "id": "log-below-the-minimum-level-is-dropped",
+      "id": "log-below-the-lowest-severity-is-dropped",
       "input": {
         "adapter": "file",
         "time": "2026-10-12T03:15:22.644+00:00",

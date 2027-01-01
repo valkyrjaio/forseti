@@ -103,7 +103,7 @@
       }
     },
     {
-      "id": "a-record-below-the-minimum-level-is-dropped",
+      "id": "a-record-below-the-lowest-severity-is-dropped",
       "input": {
         "adapter": "file",
         "time": "2026-10-12T03:15:22.644+00:00",
@@ -183,7 +183,7 @@
       }
     },
     {
-      "id": "the-in-memory-adapter-drops-a-record-below-the-minimum-level",
+      "id": "the-in-memory-adapter-drops-a-record-below-the-lowest-severity",
       "input": {
         "adapter": "in-memory",
         "time": "2026-10-12T03:15:22.644+00:00",

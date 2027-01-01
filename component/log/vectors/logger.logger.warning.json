@@ -37,7 +37,7 @@
       "expect": { "content": null }
     },
     {
-      "id": "a-record-at-the-minimum-level-is-written",
+      "id": "a-record-at-the-lowest-severity-is-written",
       "input": {
         "adapter": "file",
         "time": "2026-10-12T03:15:22.644+00:00",
