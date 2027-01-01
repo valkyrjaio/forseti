@@ -102,6 +102,34 @@
           }
         ]
       }
+    },
+    {
+      "id": "a-collection-that-replaces-another-one-gets-the-cookie",
+      "input": {
+        "id": "session",
+        "collection": "replaced",
+        "steps": [
+          {
+            "call": "set",
+            "args": ["user", "1"]
+          },
+          {
+            "call": "set",
+            "args": ["theme", "dark"]
+          }
+        ]
+      },
+      "expect": {
+        "cookies": [
+          {
+            "name": "session",
+            "values": {
+              "user": "1",
+              "theme": "dark"
+            }
+          }
+        ]
+      }
     }
   ]
 }
