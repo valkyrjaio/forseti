@@ -29,10 +29,10 @@ The other input names the same command and has the caller `replaced`.
 
 `route` says what the application has for the input:
 
-| Value     | The application                                                                                            |
-| --------- | ---------------------------------------------------------------------------------------------------------- |
-| `answers` | has the command `run`. The route handler returns an output with no message and the exit code of a success. |
-| `throws`  | has the same route, and its handler throws a throwable                                                     |
-| `missing` | has no route                                                                                               |
+| Value     | The application                                                                                                            |
+| --------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `answers` | has the command `run`. The route handler returns an output with no message and the exit code of a success.                 |
+| `throws`  | has the same route, and its handler throws a throwable. `RouteDispatched` does not run, because the handler gave no output |
+| `missing` | has no route                                                                                                               |
 
 The middleware of every later stage records the input that it receives, and passes its arguments on. The result names each stage that ran. The value is `replaced` for the other input, and `arrived` for the input that arrived. The test tells the two apart by the caller, because a port can copy the input on its way. A stage that did not run is not in the result.
