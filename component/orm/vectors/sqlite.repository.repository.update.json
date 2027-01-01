@@ -1211,7 +1211,7 @@
       "fails": true
     },
     {
-      "id": "an-unset-identifier-with-no-default-to-write-fails",
+      "id": "an-unset-identifier-with-nothing-to-write-fails",
       "input": {
         "entity": {
           "fixture": "entity/article.json"
@@ -1230,9 +1230,6 @@
               "title": "Other"
             }
           ]
-        },
-        "set": {
-          "title": "Intro"
         }
       },
       "fails": true
