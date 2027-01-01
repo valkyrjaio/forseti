@@ -158,7 +158,7 @@ A request has these keys. Each key except `method` can be absent, and the reques
 
 The test stores the entry with both halves of a middleware whose `isCacheableResponse` accepts every response. An entry can therefore hold a response that the default rules refuse.
 
-For `age`, the test moves the time of the stored entry back, or the clock of the port forward. The clock goes on while a test runs, so the `Age` header can be some seconds larger than `age`. The result therefore gives the header rounded down to a whole minute: a header from 60 to 119 gives 60.
+For `age`, the test moves the time of the stored entry back by that many seconds, or sets the clock of the port to the time of the entry plus `age`. The clock can go on while a test runs, so the `Age` header can be some seconds larger than `age`. The result therefore gives `age` and `entryAge` rounded down to a whole minute: 60 to 119 seconds give 60. `entryAge` shows that a replay does not renew the entry.
 
 `debug` is `true` when the middleware of the case runs in debug mode.
 

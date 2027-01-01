@@ -7,6 +7,7 @@
     "hasAge": "boolean (the served response has an Age header)",
     "age": "int|null (the Age header of the served response in seconds, rounded down to a whole minute)",
     "entryExists": "boolean (the cache holds an entry after the call)",
+    "entryAge": "int|null (the seconds since the cache stored the entry, read after the call and rounded down to a whole minute)",
     "hasKey": "boolean (the request that goes on has the attribute valkyrja.http.responseCacheKey)",
     "attributes": "map<string, string> (every other attribute of the request that goes on)"
   },
@@ -291,7 +292,8 @@
       "expect": {
         "served": true,
         "status": 200,
-        "age": 60
+        "age": 60,
+        "entryAge": 60
       }
     },
     {
