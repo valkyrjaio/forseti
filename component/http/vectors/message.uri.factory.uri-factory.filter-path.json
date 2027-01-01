@@ -68,6 +68,11 @@
       "expect": "/a%5Bb%5Dc"
     },
     {
+      "id": "encodes-a-backslash",
+      "input": "/foo\\bar",
+      "expect": "/foo%5Cbar"
+    },
+    {
       "id": "collapses-two-leading-slashes",
       "input": "//normalized",
       "expect": "/normalized"
