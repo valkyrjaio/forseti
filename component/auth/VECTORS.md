@@ -80,7 +80,7 @@ The `all` field is a set. A test compares it without regard to order.
 An authenticator vector runs on a fixture that the test builds from the input:
 
 - A session authenticator.
-- An in-memory session.
+- An in-memory session, unless the input holds `session`.
 - An in-memory store that holds the users in `users`.
 - The port's own hasher.
 - The component's own user class.
@@ -105,6 +105,47 @@ and the projection use the new authenticator.
 ```json
 { "call": "reload" }
 ```
+
+### The session of an authenticator
+
+`session` in the input replaces the in-memory session with one that the case describes:
+
+```json
+{ "adapter": "cache-session", "id": "captured-id", "values": { "cart": "book" } }
+```
+
+- `adapter` names the session:
+
+  | `adapter`         | Session                                                 |
+  | ----------------- | ------------------------------------------------------- |
+  | `cache-session`   | the cache session, over an in-memory cache              |
+  | `cookie-session`  | the cookie session, on a request that carries no cookie |
+  | `runtime-session` | the session that the runtime of the language owns       |
+
+- `id` is the identifier that the test gives the session. Without it, the session
+  starts with an identifier of its own.
+- `values` holds the values that the test sets before the first step.
+- `headersSent` is true when the response headers count as sent from the first step on.
+  The test sets the values before that. Without it, the headers are not sent.
+
+`sessionIdChanged` compares the identifier before the first step with the one after
+the last step. A test never compares a new identifier with a fixed value, because it
+is random.
+
+For `setStoredUnderNewId`, the test records the identifier of the session each time that
+the authenticator writes the session item. It does so for every session. The field is true
+when every recorded identifier differs from the one before the first step. It is false
+when the test recorded none.
+
+### The adapter scope
+
+A file with the top-level key `adapter` applies only to a port that lists that adapter
+for Auth in its manifest. Each name is the `adapter` of the session in the table above,
+and it is the first segment of the operation id after `auth`. `runtime-session` stands
+for the adapter that [`README.md`](https://github.com/valkyrjaio/architecture/blob/master/component/session/README.md)
+of Session calls `<Runtime>Session`.
+
+### The projection
 
 The projection reads the fields that `returns` lists, after the last step. The
 test reads every field, also under `compare: subset`. Each case stores the user
