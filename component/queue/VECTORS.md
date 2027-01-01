@@ -14,7 +14,7 @@ The `queue.application.*` vectors use the inputs, the fixture and the test doubl
 
 The operation `queue.server.handler.job-handler.run` runs one job through every step of the server handler. Its cases check which job each stage after `JobReceived` receives, as [`LIFECYCLE.md`](https://github.com/valkyrjaio/architecture/blob/master/convention/LIFECYCLE.md#what-each-stage-guarantees) defines it.
 
-The job that arrives has the name `run`, an empty payload and no attribute. It is its first attempt of three. The application has debug mode off. The test adds one middleware to each stage, and no other middleware. The object that settles the result does nothing.
+The job that arrives has the name `run`, an empty payload and no attribute. It is its first attempt of three. The application has debug mode off. Its config schedules one middleware of the test at each stage, and no other middleware. The route schedules none, because a case with no route still runs later stages. The object that settles the result does nothing.
 
 `arrival` says what the middleware at `JobReceived` does:
 
