@@ -59,6 +59,20 @@
       }
     },
     {
+      "id": "a-new-vector-file-in-a-new-directory-fails",
+      "input": {
+        "state": "new-directory",
+        "continuousIntegration": false
+      },
+      "expect": {
+        "status": "failure",
+        "messageContains": [
+          "The Forseti checkout has local changes",
+          "component/added/vectors/greeter.greet.json"
+        ]
+      }
+    },
+    {
       "id": "a-checkout-with-no-commit-fails",
       "input": {
         "state": "no-commit",

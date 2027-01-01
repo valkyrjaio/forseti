@@ -1175,6 +1175,25 @@
       }
     },
     {
+      "id": "the-message-of-a-wrapped-error-is-the-text-of-the-named-error",
+      "input": {
+        "declared": true,
+        "case": {
+          "throws": "SampleFirstException",
+          "message": "The name is unknown."
+        },
+        "consumer": {
+          "wrapsThrowable": "SampleFirstException",
+          "message": "The name is unknown."
+        },
+        "requires": "returned-errors"
+      },
+      "expect": {
+        "status": "pass",
+        "messageContains": []
+      }
+    },
+    {
       "id": "a-native-error-of-the-test-is-a-defect",
       "input": {
         "declared": true,
