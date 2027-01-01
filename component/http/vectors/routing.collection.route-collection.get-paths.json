@@ -3,7 +3,7 @@
   "returns": "map<string, string> (path to route name)",
   "cases": [
     {
-      "id": "the-static-paths-of-a-method",
+      "id": "the-static-and-the-dynamic-paths-of-a-method",
       "input": {
         "routes": [
           {
@@ -26,11 +26,12 @@
         "method": "GET"
       },
       "expect": {
-        "/": "home"
+        "/": "home",
+        "/users/{id}": "user"
       }
     },
     {
-      "id": "a-method-with-no-static-path-has-none",
+      "id": "a-method-with-only-a-dynamic-path-has-that-path",
       "input": {
         "routes": [
           {
@@ -51,6 +52,33 @@
           }
         ],
         "method": "POST"
+      },
+      "expect": {
+        "/users/{id}": "user"
+      }
+    },
+    {
+      "id": "a-method-with-no-route-has-no-paths",
+      "input": {
+        "routes": [
+          {
+            "path": "/",
+            "name": "home",
+            "methods": ["GET"]
+          },
+          {
+            "path": "/users/{id}",
+            "name": "user",
+            "methods": ["GET", "POST"],
+            "parameters": [
+              {
+                "name": "id",
+                "regex": "NUM"
+              }
+            ]
+          }
+        ],
+        "method": "DELETE"
       },
       "expect": {}
     },

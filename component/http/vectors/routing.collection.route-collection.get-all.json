@@ -25,7 +25,43 @@
         ],
         "method": "GET"
       },
-      "expect": ["home"]
+      "expect": ["home", "user"]
+    },
+    {
+      "id": "the-static-and-the-dynamic-route-of-a-method-without-the-route-of-another",
+      "input": {
+        "routes": [
+          {
+            "path": "/users",
+            "name": "users.index",
+            "methods": ["GET"]
+          },
+          {
+            "path": "/users/{id}",
+            "name": "users.show",
+            "methods": ["GET"],
+            "parameters": [
+              {
+                "name": "id",
+                "regex": "NUM"
+              }
+            ]
+          },
+          {
+            "path": "/users/{id}",
+            "name": "users.delete",
+            "methods": ["DELETE"],
+            "parameters": [
+              {
+                "name": "id",
+                "regex": "NUM"
+              }
+            ]
+          }
+        ],
+        "method": "GET"
+      },
+      "expect": ["users.index", "users.show"]
     },
     {
       "id": "all-routes-for-any",
