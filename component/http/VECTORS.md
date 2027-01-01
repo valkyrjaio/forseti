@@ -120,10 +120,10 @@ The other request has the same method and path, and one header more, `x-replaced
 
 `route` says what the application has for the request:
 
-| Value     | The application                                                         |
-| --------- | ----------------------------------------------------------------------- |
-| `answers` | has the route for `GET /`. The route handler returns an empty response. |
-| `throws`  | has the same route, and its handler throws a throwable                  |
-| `missing` | has no route                                                            |
+| Value     | The application                                                                                                              |
+| --------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `answers` | has the route for `GET /`. The route handler returns an empty response.                                                      |
+| `throws`  | has the same route, and its handler throws a throwable. `RouteDispatched` does not run, because the handler gave no response |
+| `missing` | has no route                                                                                                                 |
 
 The middleware of every later stage records the request that it receives, and passes its arguments on. The result names each stage that ran. The value is `replaced` for the other request, and `arrived` for the request that arrived. The test tells the two apart by the header, because a port can copy the request on its way. A stage that did not run is not in the result.
