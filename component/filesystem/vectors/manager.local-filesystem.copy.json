@@ -403,6 +403,28 @@
         ]
       },
       "expect": [true, true, true]
+    },
+    {
+      "id": "a-directory-that-a-copy-makes-is-private",
+      "input": {
+        "seed": [
+          {
+            "path": "a.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "copy",
+            "args": ["a.txt", "dir/a.txt"]
+          },
+          {
+            "call": "visibility",
+            "args": ["dir"]
+          }
+        ]
+      },
+      "expect": [true, "PRIVATE"]
     }
   ]
 }

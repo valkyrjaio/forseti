@@ -243,6 +243,30 @@
         ]
       },
       "expect": [false]
+    },
+    {
+      "id": "a-directory-that-exists-keeps-its-visibility",
+      "input": {
+        "steps": [
+          {
+            "call": "createDir",
+            "args": ["dir"]
+          },
+          {
+            "call": "setVisibilityPublic",
+            "args": ["dir"]
+          },
+          {
+            "call": "createDir",
+            "args": ["dir"]
+          },
+          {
+            "call": "visibility",
+            "args": ["dir"]
+          }
+        ]
+      },
+      "expect": [true, true, true, "PUBLIC"]
     }
   ]
 }

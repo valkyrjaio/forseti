@@ -74,6 +74,14 @@
           },
           {
             "call": "setVisibility",
+            "args": ["dir", "PUBLIC"]
+          },
+          {
+            "call": "visibility",
+            "args": ["dir"]
+          },
+          {
+            "call": "setVisibility",
             "args": ["dir", "PRIVATE"]
           },
           {
@@ -82,7 +90,75 @@
           }
         ]
       },
-      "expect": [true, true, "PRIVATE"]
+      "expect": [true, true, "PUBLIC", true, "PRIVATE"]
+    },
+    {
+      "id": "a-directory-that-create-dir-makes-is-private",
+      "input": {
+        "steps": [
+          {
+            "call": "createDir",
+            "args": ["dir/sub"]
+          },
+          {
+            "call": "visibility",
+            "args": ["dir"]
+          },
+          {
+            "call": "visibility",
+            "args": ["dir/sub"]
+          }
+        ]
+      },
+      "expect": [true, "PRIVATE", "PRIVATE"]
+    },
+    {
+      "id": "a-directory-that-a-write-makes-is-private",
+      "input": {
+        "steps": [
+          {
+            "call": "write",
+            "args": ["dir/sub/a.txt", "a"]
+          },
+          {
+            "call": "visibility",
+            "args": ["dir"]
+          },
+          {
+            "call": "visibility",
+            "args": ["dir/sub"]
+          }
+        ]
+      },
+      "expect": [true, "PRIVATE", "PRIVATE"]
+    },
+    {
+      "id": "a-new-directory-in-a-public-directory-is-private",
+      "input": {
+        "steps": [
+          {
+            "call": "createDir",
+            "args": ["dir"]
+          },
+          {
+            "call": "setVisibilityPublic",
+            "args": ["dir"]
+          },
+          {
+            "call": "write",
+            "args": ["dir/sub/a.txt", "a"]
+          },
+          {
+            "call": "visibility",
+            "args": ["dir"]
+          },
+          {
+            "call": "visibility",
+            "args": ["dir/sub"]
+          }
+        ]
+      },
+      "expect": [true, true, true, "PUBLIC", "PRIVATE"]
     }
   ]
 }

@@ -793,6 +793,52 @@
         ]
       },
       "expect": [true, true, true]
+    },
+    {
+      "id": "a-directory-that-a-rename-makes-is-private",
+      "input": {
+        "seed": [
+          {
+            "path": "a.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "rename",
+            "args": ["a.txt", "dir/a.txt"]
+          },
+          {
+            "call": "visibility",
+            "args": ["dir"]
+          }
+        ]
+      },
+      "expect": [true, "PRIVATE"]
+    },
+    {
+      "id": "a-directory-keeps-its-visibility",
+      "input": {
+        "steps": [
+          {
+            "call": "createDir",
+            "args": ["dir"]
+          },
+          {
+            "call": "setVisibilityPublic",
+            "args": ["dir"]
+          },
+          {
+            "call": "rename",
+            "args": ["dir", "moved"]
+          },
+          {
+            "call": "visibility",
+            "args": ["moved"]
+          }
+        ]
+      },
+      "expect": [true, true, true, "PUBLIC"]
     }
   ]
 }
