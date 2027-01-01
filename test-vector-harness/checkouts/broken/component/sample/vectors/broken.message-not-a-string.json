@@ -1,0 +1,12 @@
+{
+  "operation": "sample.broken.message-not-a-string",
+  "returns": "int",
+  "cases": [
+    {
+      "id": "a-case",
+      "input": null,
+      "throws": "SampleFirstException",
+      "message": true
+    }
+  ]
+}

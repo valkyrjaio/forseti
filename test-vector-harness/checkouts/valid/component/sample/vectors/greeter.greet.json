@@ -1,0 +1,32 @@
+{
+  "operation": "sample.greeter.greet",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "a-name-gives-a-greeting",
+      "input": "Ada",
+      "expect": "Hello, Ada"
+    },
+    {
+      "id": "a-null-result-is-an-outcome",
+      "input": "",
+      "expect": null
+    },
+    {
+      "id": "an-unknown-name-throws",
+      "input": "nobody",
+      "throws": "SampleFirstException"
+    },
+    {
+      "id": "a-refused-name-fails",
+      "input": "refused",
+      "fails": true
+    },
+    {
+      "id": "an-empty-name-throws-with-a-message",
+      "input": " ",
+      "throws": "SampleFirstException",
+      "message": "The name is unknown."
+    }
+  ]
+}

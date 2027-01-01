@@ -1,0 +1,12 @@
+{
+  "operation": "sample.broken.message-without-throws",
+  "returns": "int",
+  "cases": [
+    {
+      "id": "a-case",
+      "input": null,
+      "expect": 1,
+      "message": "The name is unknown."
+    }
+  ]
+}
