@@ -93,6 +93,18 @@
         ]
       },
       "expect": [true, true, true, true, "PRIVATE"]
+    },
+    {
+      "id": "the-root-reports-false",
+      "input": {
+        "steps": [
+          {
+            "call": "setVisibility",
+            "args": ["", "PRIVATE"]
+          }
+        ]
+      },
+      "expect": [false]
     }
   ]
 }

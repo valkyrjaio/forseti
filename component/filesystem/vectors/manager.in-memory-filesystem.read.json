@@ -83,6 +83,18 @@
         ]
       },
       "fails": true
+    },
+    {
+      "id": "an-empty-path-fails",
+      "input": {
+        "steps": [
+          {
+            "call": "read",
+            "args": [""]
+          }
+        ]
+      },
+      "fails": true
     }
   ]
 }

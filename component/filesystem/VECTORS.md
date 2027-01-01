@@ -26,7 +26,7 @@ A file with the `adapter` key applies only to a port that lists that adapter in
 ## The root of a case
 
 Every path in a case is relative to the root of the adapter. A path uses `/` as
-the separator, and it has no leading `/`.
+the separator. It has a leading `/` only in a case about the leading `/`.
 
 - **The local adapter** gets a new, empty temporary directory as its root. The
   test deletes the directory after the case.
@@ -80,8 +80,8 @@ The double answers each request as S3 does:
   `input.pageSize` is the number of keys in a page. An absent `pageSize` is 1000.
 - A key that ends in `/` is an object like any other. The double holds no directory
   of its own, so `createDir` of `dir/sub` stores two empty objects, with the keys `dir/` and `dir/sub/`.
-- A copy, a read or a visibility change of a missing key fails. A removal of a missing
-  key succeeds.
+- A copy, a read, a visibility read or a visibility change of a missing key fails. A
+  removal of a missing key succeeds.
 
 `input.copyFails` names one key. The double then fails each request that copies that
 key:
