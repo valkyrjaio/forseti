@@ -78,8 +78,9 @@ def nested_steps(value: Any) -> Iterator[tuple[str, Any]]:
             continue
         if "runs" in item:
             yield "runs", item["runs"]
-        if isinstance(item.get("publishers"), dict):
-            yield from (("publishers", steps) for steps in item["publishers"].values() if steps is not None)
+        for key in ("publishers", "callbacks"):
+            if isinstance(item.get(key), dict):
+                yield from ((key, steps) for steps in item[key].values() if steps is not None)
 
 
 def step_errors(steps: Any, key: str) -> Iterator[str]:

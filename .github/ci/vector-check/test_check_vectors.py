@@ -89,6 +89,7 @@ class CheckVectorsTest(unittest.TestCase):
                     "expect": [None, None],
                 }
             ),
+            "callbacks that are no steps": self.file({"id": "a-case", "input": {"callbacks": 2}, "expect": 1}),
             "the largest integers": self.file({"id": "a-case", "input": -(2**53 - 1), "expect": 2**53 - 1}),
             "a map with the keys of no list": self.file({"id": "a-case", "input": {"1": "a"}, "expect": {}}),
         }
@@ -194,6 +195,7 @@ class CheckVectorsTest(unittest.TestCase):
             "step 0 of publishers has no call": steps(
                 [{"call": "register", "args": [{"publishers": {"a": [{"cal": "get"}]}}]}]
             ),
+            "step 0 of callbacks has no call": {"input": {"callbacks": {"a": [{"cal": "get"}]}}, "expect": 1},
             "expect has 1 results for 2 steps": steps([{"call": "read"}, {"call": "read"}], [1]),
             "expect has 2 results for 1 steps": steps([{"call": "read"}], [1, 2]),
         }
