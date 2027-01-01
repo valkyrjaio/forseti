@@ -1,0 +1,39 @@
+{
+  "operation": "session.manager.cookie.cookie-session.remove",
+  "adapter": "cookie",
+  "returns": {
+    "cookies": "list<map>: each cookie of the collection after the last step, with its name and its values (see VECTORS.md, \"The cookie of a session\")"
+  },
+  "cases": [
+    {
+      "id": "the-cookie-loses-the-removed-value",
+      "input": {
+        "id": "session",
+        "steps": [
+          {
+            "call": "set",
+            "args": ["user", "1"]
+          },
+          {
+            "call": "set",
+            "args": ["theme", "dark"]
+          },
+          {
+            "call": "remove",
+            "args": ["user"]
+          }
+        ]
+      },
+      "expect": {
+        "cookies": [
+          {
+            "name": "session",
+            "values": {
+              "theme": "dark"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
