@@ -12,7 +12,8 @@ This document defines the input shapes and the projection that the Throwable vec
 ```
 
 - **`type`** is `first` or `second`. Each one is a concrete throwable class in the fixtures of the
-  port. In an `exception.abstract.*` file, the class extends the base that the operation names.
+  port. In an `exception.abstract.*` file, the class extends the base that the operation names, so
+  each of these files has its own class for `first`.
 - **`message`** is the message of the throwable.
 - **`site`** is `one` or `two`. Each one is a named function in the fixtures of the port. The
   function creates a throwable and returns it. Some languages record a trace only when a throwable
