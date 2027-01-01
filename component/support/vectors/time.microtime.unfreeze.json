@@ -1,0 +1,21 @@
+{
+  "operation": "support.time.microtime.unfreeze",
+  "returns": { "readsHost": "bool — see \"A read of the host\" in VECTORS.md" },
+  "cases": [
+    {
+      "id": "an-unfrozen-clock-reads-the-host-wall-clock",
+      "input": {
+        "steps": [
+          { "call": "freeze", "args": [1760000000250] },
+          { "call": "unfreeze" }
+        ]
+      },
+      "expect": { "readsHost": true }
+    },
+    {
+      "id": "a-clock-that-was-never-frozen-reads-the-host-wall-clock",
+      "input": { "steps": [{ "call": "unfreeze" }] },
+      "expect": { "readsHost": true }
+    }
+  ]
+}
