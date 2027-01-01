@@ -1,0 +1,280 @@
+{
+  "operation": "http.server.handler.request-handler.terminate",
+  "returns": {
+    "cookies": "list<string>: the Set-Cookie headers of the response that the ResponseSent middleware receives, compared in any order (see VECTORS.md, \"The collected cookies\")",
+    "body": "string: the body of that response",
+    "stored": "bool: whether the response cache holds an entry after the call",
+    "throws": "bool: whether a throwable left run"
+  },
+  "cases": [
+    {
+      "id": "a-response-with-no-cookie-is-stored",
+      "input": {},
+      "expect": {
+        "cookies": [],
+        "body": "page",
+        "stored": true,
+        "throws": false
+      }
+    },
+    {
+      "id": "a-response-with-a-collected-cookie-is-not-stored",
+      "input": {
+        "add": {
+          "handler": [
+            {
+              "name": "a",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "expect": {
+        "cookies": ["a=1; path=/; httponly; samesite=lax"],
+        "body": "page",
+        "stored": false,
+        "throws": false
+      }
+    },
+    {
+      "id": "every-collected-cookie-reaches-the-last-stage",
+      "input": {
+        "response": [
+          {
+            "name": "r",
+            "value": "1"
+          }
+        ],
+        "add": {
+          "handler": [
+            {
+              "name": "a",
+              "value": "1"
+            },
+            {
+              "name": "b",
+              "value": "2"
+            }
+          ]
+        }
+      },
+      "expect": {
+        "cookies": [
+          "r=1; path=/; httponly; samesite=lax",
+          "a=1; path=/; httponly; samesite=lax",
+          "b=2; path=/; httponly; samesite=lax"
+        ],
+        "body": "page",
+        "stored": false,
+        "throws": false
+      }
+    },
+    {
+      "id": "a-cookie-of-the-sending-stage-reaches-the-last-stage",
+      "input": {
+        "add": {
+          "SendingResponse": [
+            {
+              "name": "a",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "expect": {
+        "cookies": ["a=1; path=/; httponly; samesite=lax"],
+        "body": "page",
+        "stored": false,
+        "throws": false
+      }
+    },
+    {
+      "id": "a-cookie-of-the-last-stage-reaches-nobody",
+      "input": {
+        "add": {
+          "ResponseSent": [
+            {
+              "name": "a",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "expect": {
+        "cookies": [],
+        "body": "page",
+        "stored": true,
+        "throws": false
+      }
+    },
+    {
+      "id": "a-page-with-no-cookie-is-stored-after-a-failed-sending-stage",
+      "input": {
+        "sending": "throws"
+      },
+      "expect": {
+        "cookies": [],
+        "body": "page",
+        "stored": true,
+        "throws": true
+      }
+    },
+    {
+      "id": "every-cookie-reaches-the-last-stage-once-after-a-failed-sending-stage",
+      "input": {
+        "sending": "throws",
+        "response": [
+          {
+            "name": "r",
+            "value": "1"
+          }
+        ],
+        "add": {
+          "handler": [
+            {
+              "name": "a",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "expect": {
+        "cookies": [
+          "r=1; path=/; httponly; samesite=lax",
+          "a=1; path=/; httponly; samesite=lax"
+        ],
+        "body": "page",
+        "stored": false,
+        "throws": true
+      }
+    },
+    {
+      "id": "a-page-with-a-collected-cookie-is-not-stored-after-a-failed-sending-stage",
+      "input": {
+        "sending": "throws",
+        "add": {
+          "handler": [
+            {
+              "name": "a",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "expect": {
+        "cookies": ["a=1; path=/; httponly; samesite=lax"],
+        "body": "page",
+        "stored": false,
+        "throws": true
+      }
+    },
+    {
+      "id": "a-page-with-no-cookie-is-stored-after-a-failed-sender",
+      "input": {
+        "sender": "throws"
+      },
+      "expect": {
+        "cookies": [],
+        "body": "page",
+        "stored": true,
+        "throws": true
+      }
+    },
+    {
+      "id": "every-cookie-reaches-the-last-stage-once-after-a-failed-sender",
+      "input": {
+        "sender": "throws",
+        "response": [
+          {
+            "name": "r",
+            "value": "1"
+          }
+        ],
+        "add": {
+          "handler": [
+            {
+              "name": "a",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "expect": {
+        "cookies": [
+          "r=1; path=/; httponly; samesite=lax",
+          "a=1; path=/; httponly; samesite=lax"
+        ],
+        "body": "page",
+        "stored": false,
+        "throws": true
+      }
+    },
+    {
+      "id": "a-page-with-a-collected-cookie-is-not-stored-after-a-failed-sender",
+      "input": {
+        "sender": "throws",
+        "add": {
+          "handler": [
+            {
+              "name": "a",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "expect": {
+        "cookies": ["a=1; path=/; httponly; samesite=lax"],
+        "body": "page",
+        "stored": false,
+        "throws": true
+      }
+    },
+    {
+      "id": "a-failed-sender-gives-the-response-of-the-sending-stage-to-the-last-stage",
+      "input": {
+        "sending": "replaces",
+        "sender": "throws",
+        "response": [
+          {
+            "name": "r",
+            "value": "1"
+          }
+        ],
+        "add": {
+          "handler": [
+            {
+              "name": "a",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "expect": {
+        "cookies": ["a=1; path=/; httponly; samesite=lax"],
+        "body": "replaced",
+        "stored": false,
+        "throws": true
+      }
+    },
+    {
+      "id": "a-replay-carries-the-cookie-of-its-own-visitor-and-the-entry-stays",
+      "input": {
+        "cached": true,
+        "add": {
+          "RequestReceived": [
+            {
+              "name": "a",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "expect": {
+        "cookies": ["a=1; path=/; httponly; samesite=lax"],
+        "body": "entry",
+        "stored": true,
+        "throws": false
+      }
+    }
+  ]
+}

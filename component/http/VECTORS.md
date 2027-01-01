@@ -207,3 +207,41 @@ The other request has the same method and path, and one header more, `x-replaced
 | `missing` | has no route                                                                                                                 |
 
 The middleware of every later stage records the request that it receives, and passes its arguments on. The result names each stage that ran. The value is `replaced` for the other request, and `arrived` for the request that arrived. The test tells the two apart by the header, because a port can copy the request on its way. A stage that did not run is not in the result.
+
+---
+
+## The collected cookies
+
+Three operations test the response cookie collection, as [`HTTP.md`](https://github.com/valkyrjaio/architecture/blob/master/component/http/HTTP.md#the-response-cookie-collection) defines it. A cookie in an input is a map of the arguments of the `Cookie` constructor. An absent key leaves the argument at its default.
+
+`http.server.collection.response-cookie-collection.add` adds `cookies` to a new collection, in order.
+
+`http.server.handler.request-handler.send` and `http.server.handler.request-handler.terminate` test a step of the server handler with a whole request. The test of `send` calls `handle`, and passes the response to `send`. The test of `terminate` calls `run`, because `run` decides which response `terminate` receives.
+
+The request is a `GET` of `/` with no cookie, and it has a child container of its own. Debug mode is off. The config schedules one middleware of the test at each stage, and the route schedules none. The route handler returns a 200 response with the body `page`.
+
+Each key of the input can be absent:
+
+| Key        | Is                                                                                                                                                                             | Absent             |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------ |
+| `add`      | a map from a place to the cookies that the code there adds to the collection, in order. A place is a stage, or `handler` for the route handler                                 | no cookie          |
+| `response` | the cookies that the route handler sets on its response with `withCookie`                                                                                                      | no cookie          |
+| `arrival`  | what the middleware at `RequestReceived` does after it added its cookies, as in [The request that a stage receives](#the-request-that-a-stage-receives)                        | `passes`           |
+| `route`    | what the application has for the request, as in the same section. The route handler adds its cookies before it throws                                                          | `answers`          |
+| `sending`  | what the middleware at `SendingResponse` does after it added its cookies: `passes`, `throws`, or `replaces` for a new 200 response with the body `replaced` and with no cookie | `passes`           |
+| `sender`   | what the object that sends the response does: `sends`, or `throws`                                                                                                             | `sends`            |
+| `before`   | the cookies of a collection that the child container holds before the call                                                                                                     | no collection      |
+| `earlier`  | the cookies that the route handler adds in an earlier request. That request has another child of the same parent container                                                     | no earlier request |
+| `handle`   | `false` when the test calls `send` and not `handle`. The test then passes a response with the cookies of `response`                                                            | `true`             |
+
+The config for `terminate` also schedules `CacheResponseMiddleware`, with no override, at `RequestReceived` after the middleware of the test, and at `ResponseSent`. The cache starts empty. When `cached` is `true`, it holds a 200 response for the same request instead, with the body `entry` and with no cookie. The test stores that entry as the section [The response cache](#the-response-cache) says.
+
+The response that the middleware at `RequestReceived` returns for `answers` has no cookie.
+
+```json
+{
+  "sending": "throws",
+  "response": [{ "name": "r", "value": "1" }],
+  "add": { "handler": [{ "name": "a", "value": "1" }] }
+}
+```
