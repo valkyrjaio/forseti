@@ -14,8 +14,8 @@ clock. The clock is the class that the operation names:
 
 - **An instant is a number in the unit of the clock:** whole seconds, or milliseconds. The test
   passes the number as it is, and converts nothing.
-- **Only the `getMilliseconds` cases freeze a fraction.** A port whose clock holds no fraction cuts
-  off the fraction before it calls `freeze`.
+- **Only the `getMilliseconds` cases freeze a fraction.** For a clock that holds no fraction, the
+  test cuts off the fraction before it calls `freeze`.
 - **Each case starts with a clock that is not frozen, and ends with `unfreeze`.** The test also
   calls `unfreeze` when a case fails, so no case changes the next one.
 - **The cases run in sequence.** The whole process can share a frozen instant, so no other test that
