@@ -35,4 +35,4 @@ The other job has the same name and the attribute `x-replaced: yes`.
 | `throws`  | has the same route, and its handler throws a throwable    |
 | `missing` | has no route                                              |
 
-The middleware of every later stage records the job that it receives, and passes its arguments on. The result names each stage that ran. The value is `replaced` for the other job, and `arrived` for the job that arrived. A stage that did not run is not in the result.
+The middleware of every later stage records the job that it receives, and passes its arguments on. The result names each stage that ran. The value is `replaced` for the other job, and `arrived` for the job that arrived. The test tells the two apart by the attribute, because a port can copy the job on its way. A stage that did not run is not in the result.
