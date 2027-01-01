@@ -12,7 +12,8 @@ This document defines the input shapes and the projection that the Throwable vec
 ```
 
 - **`type`** is `first` or `second`. Each one is a concrete throwable class in the fixtures of the
-  port.
+  port. In an `exception.abstract.*` file, the class extends the base that the operation names, so
+  each of these files has its own class for `first`.
 - **`message`** is the message of the throwable.
 - **`site`** is `one` or `two`. Each one is a named function in the fixtures of the port. The
   function creates a throwable and returns it. Some languages record a trace only when a throwable
@@ -38,5 +39,7 @@ The test calls the operation once for each entry of the list, and it projects th
 - **`length`** is the number of characters in the first code.
 - **`lowercaseHex`** is `true` when every code holds only the characters `0` to `9` and `a` to `f`.
 - **`sameCode`** is `true` when every code of the case is equal.
+- **`sameAsFactory`** is `true` when the code that each throwable gives is the code that
+  `ThrowableFactory` gives for it.
 
 No case states a code, because a code is comparable within one port only.
