@@ -118,7 +118,7 @@
             "repository": "repository",
             "softDelete": {
               "format": "DEFAULT",
-              "dateDeletedField": "deleted_at"
+              "deletedAtField": "deleted_at"
             }
           }
         },
@@ -183,7 +183,7 @@
             "repository": "repository",
             "softDelete": {
               "format": "DEFAULT",
-              "dateDeletedField": "deleted_at"
+              "deletedAtField": "deleted_at"
             }
           }
         },
@@ -282,7 +282,7 @@
             "repository": "repository",
             "softDelete": {
               "format": "DEFAULT",
-              "dateDeletedField": "deleted_at"
+              "deletedAtField": "deleted_at"
             }
           }
         },

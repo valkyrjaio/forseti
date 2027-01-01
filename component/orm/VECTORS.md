@@ -63,7 +63,7 @@ A result compares in these ways:
   part. The test marks every other list of rows, and each list that a table holds, with
   `anyOrder`.
 - **`{ "isSet": true }` stands for a value that the clock gives.** The projection writes
-  it in a column that `dateCreatedField`, `dateModifiedField` or `dateDeletedField` of the
+  it in a column that `createdAtField`, `updatedAtField` or `deletedAtField` of the
   case names. It does so when the value is not null, is not empty, and stands nowhere in
   the input. The harness then compares it like any other value.
 - **`rows` in `expect` lists the rows of a table after the call.** The test reads
@@ -137,8 +137,8 @@ A metadata input is a map of the constructor arguments:
   "repository": "repository",
   "relationships": ["author"],
   "unstored": ["editorNote"],
-  "dated": { "format": "DEFAULT", "dateCreatedField": "created_at", "dateModifiedField": "updated_at" },
-  "softDelete": { "format": "DEFAULT", "dateDeletedField": "deleted_at" }
+  "dated": { "format": "DEFAULT", "createdAtField": "created_at", "updatedAtField": "updated_at" },
+  "softDelete": { "format": "DEFAULT", "deletedAtField": "deleted_at" }
 }
 ```
 

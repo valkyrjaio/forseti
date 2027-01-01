@@ -497,8 +497,8 @@
             "repository": "repository",
             "dated": {
               "format": "DEFAULT",
-              "dateCreatedField": "created_at",
-              "dateModifiedField": "updated_at"
+              "createdAtField": "created_at",
+              "updatedAtField": "updated_at"
             }
           }
         },
@@ -547,8 +547,8 @@
             "repository": "repository",
             "dated": {
               "format": "DEFAULT",
-              "dateCreatedField": "created_at",
-              "dateModifiedField": "updated_at"
+              "createdAtField": "created_at",
+              "updatedAtField": "updated_at"
             }
           }
         },
@@ -947,8 +947,8 @@
             "repository": "repository",
             "dated": {
               "format": "DEFAULT",
-              "dateCreatedField": "created_at",
-              "dateModifiedField": "updated_at"
+              "createdAtField": "created_at",
+              "updatedAtField": "updated_at"
             }
           }
         },
@@ -1008,7 +1008,7 @@
             "repository": "repository",
             "softDelete": {
               "format": "DEFAULT",
-              "dateDeletedField": "deleted_at"
+              "deletedAtField": "deleted_at"
             }
           }
         },
@@ -1124,8 +1124,8 @@
             "repository": "repository",
             "dated": {
               "format": "DEFAULT",
-              "dateCreatedField": "created_at",
-              "dateModifiedField": "updated_at"
+              "createdAtField": "created_at",
+              "updatedAtField": "updated_at"
             }
           }
         },

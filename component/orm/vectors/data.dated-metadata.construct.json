@@ -2,21 +2,30 @@
   "operation": "orm.data.dated-metadata.construct",
   "returns": {
     "format": "string: the DateFormat case name",
-    "dateCreatedField": "string",
-    "dateModifiedField": "string"
+    "createdAtField": "string",
+    "updatedAtField": "string"
   },
   "cases": [
     {
       "id": "every-part-is-kept",
       "input": {
         "format": "MICROSECOND",
-        "dateCreatedField": "date_created",
-        "dateModifiedField": "date_modified"
+        "createdAtField": "date_created",
+        "updatedAtField": "date_modified"
       },
       "expect": {
         "format": "MICROSECOND",
-        "dateCreatedField": "date_created",
-        "dateModifiedField": "date_modified"
+        "createdAtField": "date_created",
+        "updatedAtField": "date_modified"
+      }
+    },
+    {
+      "id": "an-absent-part-takes-its-default",
+      "input": {},
+      "expect": {
+        "format": "DEFAULT",
+        "createdAtField": "created_at",
+        "updatedAtField": "updated_at"
       }
     }
   ]

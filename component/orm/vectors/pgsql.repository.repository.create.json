@@ -461,8 +461,8 @@
             "repository": "repository",
             "dated": {
               "format": "DEFAULT",
-              "dateCreatedField": "created_at",
-              "dateModifiedField": "updated_at"
+              "createdAtField": "created_at",
+              "updatedAtField": "updated_at"
             }
           }
         },
@@ -513,8 +513,8 @@
             "repository": "repository",
             "dated": {
               "format": "DEFAULT",
-              "dateCreatedField": "created_at",
-              "dateModifiedField": "updated_at"
+              "createdAtField": "created_at",
+              "updatedAtField": "updated_at"
             }
           }
         },
@@ -638,8 +638,8 @@
             "repository": "repository",
             "dated": {
               "format": "DEFAULT",
-              "dateCreatedField": "created_at",
-              "dateModifiedField": "updated_at"
+              "createdAtField": "created_at",
+              "updatedAtField": "updated_at"
             }
           }
         },
