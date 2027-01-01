@@ -98,3 +98,32 @@ An absent `mode` leaves the stream at the default mode of the port. That mode re
 ## The application
 
 The `http.application.*` vectors use the inputs, the fixture and the test doubles that the Application component defines ([`VECTORS.md`](../application/VECTORS.md)).
+
+---
+
+## The request that a stage receives
+
+The operation `http.server.handler.request-handler.run` runs one request through every step of the server handler. Its cases check which request each stage after `RequestReceived` receives, as [`LIFECYCLE.md`](https://github.com/valkyrjaio/architecture/blob/master/convention/LIFECYCLE.md#what-each-stage-guarantees) defines it.
+
+The request that arrives is a `GET` of `/`. The application has debug mode off. Its config schedules one middleware of the test at each stage, and no other middleware. The route schedules none, because a case with no route still runs later stages. The object that sends the response does nothing.
+
+`arrival` says what the middleware at `RequestReceived` does:
+
+| Value      | The middleware                       |
+| ---------- | ------------------------------------ |
+| `passes`   | returns the request that it received |
+| `replaces` | returns another request              |
+| `answers`  | returns a response                   |
+| `throws`   | throws a throwable                   |
+
+The other request has the same method and path, and one header more, `x-replaced: yes`.
+
+`route` says what the application has for the request:
+
+| Value     | The application                                                                                                              |
+| --------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `answers` | has the route for `GET /`. The route handler returns an empty response.                                                      |
+| `throws`  | has the same route, and its handler throws a throwable. `RouteDispatched` does not run, because the handler gave no response |
+| `missing` | has no route                                                                                                                 |
+
+The middleware of every later stage records the request that it receives, and passes its arguments on. The result names each stage that ran. The value is `replaced` for the other request, and `arrived` for the request that arrived. The test tells the two apart by the header, because a port can copy the request on its way. A stage that did not run is not in the result.
