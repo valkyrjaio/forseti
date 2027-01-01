@@ -1,0 +1,214 @@
+{
+  "operation": "http.server.collection.response-cookie-collection.add",
+  "returns": "list<map>: what getAll returns after the test added every cookie, each one with name, value, domain, path and expire, compared in any order",
+  "cases": [
+    {
+      "id": "a-new-collection-is-empty",
+      "input": {
+        "cookies": []
+      },
+      "expect": []
+    },
+    {
+      "id": "a-cookie-is-added",
+      "input": {
+        "cookies": [
+          {
+            "name": "a",
+            "value": "1"
+          }
+        ]
+      },
+      "expect": [
+        {
+          "name": "a",
+          "value": "1",
+          "domain": "",
+          "path": "/",
+          "expire": 0
+        }
+      ]
+    },
+    {
+      "id": "two-names-stay-beside-each-other",
+      "input": {
+        "cookies": [
+          {
+            "name": "a",
+            "value": "1"
+          },
+          {
+            "name": "b",
+            "value": "2"
+          }
+        ]
+      },
+      "expect": [
+        {
+          "name": "a",
+          "value": "1",
+          "domain": "",
+          "path": "/",
+          "expire": 0
+        },
+        {
+          "name": "b",
+          "value": "2",
+          "domain": "",
+          "path": "/",
+          "expire": 0
+        }
+      ]
+    },
+    {
+      "id": "the-same-name-domain-and-path-replaces-the-cookie",
+      "input": {
+        "cookies": [
+          {
+            "name": "a",
+            "value": "1"
+          },
+          {
+            "name": "a",
+            "value": "2"
+          }
+        ]
+      },
+      "expect": [
+        {
+          "name": "a",
+          "value": "2",
+          "domain": "",
+          "path": "/",
+          "expire": 0
+        }
+      ]
+    },
+    {
+      "id": "another-path-is-another-cookie",
+      "input": {
+        "cookies": [
+          {
+            "name": "a",
+            "value": "1",
+            "path": "/"
+          },
+          {
+            "name": "a",
+            "value": "2",
+            "path": "/shop"
+          }
+        ]
+      },
+      "expect": [
+        {
+          "name": "a",
+          "value": "1",
+          "domain": "",
+          "path": "/",
+          "expire": 0
+        },
+        {
+          "name": "a",
+          "value": "2",
+          "domain": "",
+          "path": "/shop",
+          "expire": 0
+        }
+      ]
+    },
+    {
+      "id": "another-domain-is-another-cookie",
+      "input": {
+        "cookies": [
+          {
+            "name": "a",
+            "value": "1",
+            "domain": "example.com"
+          },
+          {
+            "name": "a",
+            "value": "2",
+            "domain": "shop.example.com"
+          }
+        ]
+      },
+      "expect": [
+        {
+          "name": "a",
+          "value": "1",
+          "domain": "example.com",
+          "path": "/",
+          "expire": 0
+        },
+        {
+          "name": "a",
+          "value": "2",
+          "domain": "shop.example.com",
+          "path": "/",
+          "expire": 0
+        }
+      ]
+    },
+    {
+      "id": "a-replaced-cookie-leaves-the-others",
+      "input": {
+        "cookies": [
+          {
+            "name": "a",
+            "value": "1"
+          },
+          {
+            "name": "b",
+            "value": "2"
+          },
+          {
+            "name": "a",
+            "value": "3"
+          }
+        ]
+      },
+      "expect": [
+        {
+          "name": "a",
+          "value": "3",
+          "domain": "",
+          "path": "/",
+          "expire": 0
+        },
+        {
+          "name": "b",
+          "value": "2",
+          "domain": "",
+          "path": "/",
+          "expire": 0
+        }
+      ]
+    },
+    {
+      "id": "an-expired-cookie-replaces-the-cookie",
+      "input": {
+        "cookies": [
+          {
+            "name": "a",
+            "value": "1"
+          },
+          {
+            "name": "a",
+            "value": "",
+            "expire": 1
+          }
+        ]
+      },
+      "expect": [
+        {
+          "name": "a",
+          "value": "",
+          "domain": "",
+          "path": "/",
+          "expire": 1
+        }
+      ]
+    }
+  ]
+}

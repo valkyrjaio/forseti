@@ -1,0 +1,400 @@
+{
+  "operation": "http.server.handler.request-handler.send",
+  "returns": {
+    "seen": "list<string>: the Set-Cookie headers of the response that the SendingResponse middleware receives (see VECTORS.md, \"The collected cookies\")",
+    "collected": "list<string> | null: the cookies that getAll returns to that middleware, each one as its header line, or null when the container holds no collection",
+    "sent": "list<string>: the Set-Cookie headers of the response that the sender receives, in order",
+    "returned": "list<string>: the Set-Cookie headers of the response that send returns, in order",
+    "container": "list<string>: the Set-Cookie headers of the response on the container after send, in order",
+    "shared": "bool: whether the parent container can resolve a collection after the call"
+  },
+  "cases": [
+    {
+      "id": "no-collected-cookie-changes-nothing",
+      "input": {
+        "response": [
+          {
+            "name": "r",
+            "value": "1"
+          }
+        ]
+      },
+      "expect": {
+        "seen": ["r=1; path=/; httponly; samesite=lax"],
+        "collected": [],
+        "sent": ["r=1; path=/; httponly; samesite=lax"],
+        "returned": ["r=1; path=/; httponly; samesite=lax"],
+        "container": ["r=1; path=/; httponly; samesite=lax"],
+        "shared": false
+      }
+    },
+    {
+      "id": "a-cookie-of-the-route-handler-is-sent",
+      "input": {
+        "add": {
+          "handler": [
+            {
+              "name": "a",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "expect": {
+        "seen": [],
+        "collected": ["a=1; path=/; httponly; samesite=lax"],
+        "sent": ["a=1; path=/; httponly; samesite=lax"],
+        "returned": ["a=1; path=/; httponly; samesite=lax"],
+        "container": ["a=1; path=/; httponly; samesite=lax"],
+        "shared": false
+      }
+    },
+    {
+      "id": "a-cookie-of-the-first-stage-is-sent",
+      "input": {
+        "add": {
+          "RequestReceived": [
+            {
+              "name": "a",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "expect": {
+        "seen": [],
+        "collected": ["a=1; path=/; httponly; samesite=lax"],
+        "sent": ["a=1; path=/; httponly; samesite=lax"],
+        "returned": ["a=1; path=/; httponly; samesite=lax"],
+        "container": ["a=1; path=/; httponly; samesite=lax"],
+        "shared": false
+      }
+    },
+    {
+      "id": "a-cookie-of-the-sending-stage-is-sent",
+      "input": {
+        "add": {
+          "SendingResponse": [
+            {
+              "name": "a",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "expect": {
+        "seen": [],
+        "collected": [],
+        "sent": ["a=1; path=/; httponly; samesite=lax"],
+        "returned": ["a=1; path=/; httponly; samesite=lax"],
+        "container": ["a=1; path=/; httponly; samesite=lax"],
+        "shared": false
+      }
+    },
+    {
+      "id": "a-cookie-reaches-a-response-of-the-first-stage",
+      "input": {
+        "arrival": "answers",
+        "add": {
+          "RequestReceived": [
+            {
+              "name": "a",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "expect": {
+        "seen": [],
+        "collected": ["a=1; path=/; httponly; samesite=lax"],
+        "sent": ["a=1; path=/; httponly; samesite=lax"],
+        "returned": ["a=1; path=/; httponly; samesite=lax"],
+        "container": ["a=1; path=/; httponly; samesite=lax"],
+        "shared": false
+      }
+    },
+    {
+      "id": "a-cookie-reaches-the-response-after-a-throwable-of-the-first-stage",
+      "input": {
+        "arrival": "throws",
+        "add": {
+          "RequestReceived": [
+            {
+              "name": "a",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "expect": {
+        "seen": [],
+        "collected": ["a=1; path=/; httponly; samesite=lax"],
+        "sent": ["a=1; path=/; httponly; samesite=lax"],
+        "returned": ["a=1; path=/; httponly; samesite=lax"],
+        "container": ["a=1; path=/; httponly; samesite=lax"],
+        "shared": false
+      }
+    },
+    {
+      "id": "a-cookie-reaches-the-response-after-a-throwable-of-the-route",
+      "input": {
+        "route": "throws",
+        "add": {
+          "handler": [
+            {
+              "name": "a",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "expect": {
+        "seen": [],
+        "collected": ["a=1; path=/; httponly; samesite=lax"],
+        "sent": ["a=1; path=/; httponly; samesite=lax"],
+        "returned": ["a=1; path=/; httponly; samesite=lax"],
+        "container": ["a=1; path=/; httponly; samesite=lax"],
+        "shared": false
+      }
+    },
+    {
+      "id": "a-cookie-reaches-the-response-of-a-missing-route",
+      "input": {
+        "route": "missing",
+        "add": {
+          "RequestReceived": [
+            {
+              "name": "a",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "expect": {
+        "seen": [],
+        "collected": ["a=1; path=/; httponly; samesite=lax"],
+        "sent": ["a=1; path=/; httponly; samesite=lax"],
+        "returned": ["a=1; path=/; httponly; samesite=lax"],
+        "container": ["a=1; path=/; httponly; samesite=lax"],
+        "shared": false
+      }
+    },
+    {
+      "id": "a-cookie-reaches-a-response-that-the-sending-stage-made",
+      "input": {
+        "sending": "replaces",
+        "response": [
+          {
+            "name": "r",
+            "value": "1"
+          }
+        ],
+        "add": {
+          "handler": [
+            {
+              "name": "a",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "expect": {
+        "seen": ["r=1; path=/; httponly; samesite=lax"],
+        "collected": ["a=1; path=/; httponly; samesite=lax"],
+        "sent": ["a=1; path=/; httponly; samesite=lax"],
+        "returned": ["a=1; path=/; httponly; samesite=lax"],
+        "container": ["a=1; path=/; httponly; samesite=lax"],
+        "shared": false
+      }
+    },
+    {
+      "id": "a-collected-cookie-comes-after-a-cookie-of-the-response",
+      "input": {
+        "response": [
+          {
+            "name": "r",
+            "value": "1"
+          }
+        ],
+        "add": {
+          "handler": [
+            {
+              "name": "a",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "expect": {
+        "seen": ["r=1; path=/; httponly; samesite=lax"],
+        "collected": ["a=1; path=/; httponly; samesite=lax"],
+        "sent": [
+          "r=1; path=/; httponly; samesite=lax",
+          "a=1; path=/; httponly; samesite=lax"
+        ],
+        "returned": [
+          "r=1; path=/; httponly; samesite=lax",
+          "a=1; path=/; httponly; samesite=lax"
+        ],
+        "container": [
+          "r=1; path=/; httponly; samesite=lax",
+          "a=1; path=/; httponly; samesite=lax"
+        ],
+        "shared": false
+      }
+    },
+    {
+      "id": "a-collected-cookie-comes-after-the-same-cookie-of-the-response",
+      "input": {
+        "response": [
+          {
+            "name": "a",
+            "value": "1"
+          }
+        ],
+        "add": {
+          "handler": [
+            {
+              "name": "a",
+              "value": "2"
+            }
+          ]
+        }
+      },
+      "expect": {
+        "seen": ["a=1; path=/; httponly; samesite=lax"],
+        "collected": ["a=2; path=/; httponly; samesite=lax"],
+        "sent": [
+          "a=1; path=/; httponly; samesite=lax",
+          "a=2; path=/; httponly; samesite=lax"
+        ],
+        "returned": [
+          "a=1; path=/; httponly; samesite=lax",
+          "a=2; path=/; httponly; samesite=lax"
+        ],
+        "container": [
+          "a=1; path=/; httponly; samesite=lax",
+          "a=2; path=/; httponly; samesite=lax"
+        ],
+        "shared": false
+      }
+    },
+    {
+      "id": "a-cookie-that-two-places-add-is-sent-once",
+      "input": {
+        "add": {
+          "RequestReceived": [
+            {
+              "name": "a",
+              "value": "1"
+            }
+          ],
+          "handler": [
+            {
+              "name": "a",
+              "value": "2"
+            }
+          ]
+        }
+      },
+      "expect": {
+        "seen": [],
+        "collected": ["a=2; path=/; httponly; samesite=lax"],
+        "sent": ["a=2; path=/; httponly; samesite=lax"],
+        "returned": ["a=2; path=/; httponly; samesite=lax"],
+        "container": ["a=2; path=/; httponly; samesite=lax"],
+        "shared": false
+      }
+    },
+    {
+      "id": "a-collected-cookie-keeps-its-attributes",
+      "input": {
+        "add": {
+          "handler": [
+            {
+              "name": "a",
+              "value": "1",
+              "domain": "example.com",
+              "path": "/shop",
+              "sameSite": "strict"
+            }
+          ]
+        }
+      },
+      "expect": {
+        "seen": [],
+        "collected": [
+          "a=1; path=/shop; domain=example.com; httponly; samesite=strict"
+        ],
+        "sent": [
+          "a=1; path=/shop; domain=example.com; httponly; samesite=strict"
+        ],
+        "returned": [
+          "a=1; path=/shop; domain=example.com; httponly; samesite=strict"
+        ],
+        "container": [
+          "a=1; path=/shop; domain=example.com; httponly; samesite=strict"
+        ],
+        "shared": false
+      }
+    },
+    {
+      "id": "handle-replaces-a-collection-that-exists",
+      "input": {
+        "before": [
+          {
+            "name": "old",
+            "value": "1"
+          }
+        ]
+      },
+      "expect": {
+        "seen": [],
+        "collected": [],
+        "sent": [],
+        "returned": [],
+        "container": [],
+        "shared": false
+      }
+    },
+    {
+      "id": "a-cookie-of-an-earlier-request-is-not-sent",
+      "input": {
+        "earlier": [
+          {
+            "name": "a",
+            "value": "1"
+          }
+        ]
+      },
+      "expect": {
+        "seen": [],
+        "collected": [],
+        "sent": [],
+        "returned": [],
+        "container": [],
+        "shared": false
+      }
+    },
+    {
+      "id": "send-without-handle-adds-nothing",
+      "input": {
+        "handle": false,
+        "response": [
+          {
+            "name": "r",
+            "value": "1"
+          }
+        ]
+      },
+      "expect": {
+        "seen": ["r=1; path=/; httponly; samesite=lax"],
+        "collected": null,
+        "sent": ["r=1; path=/; httponly; samesite=lax"],
+        "returned": ["r=1; path=/; httponly; samesite=lax"],
+        "container": ["r=1; path=/; httponly; samesite=lax"],
+        "shared": false
+      }
+    }
+  ]
+}
