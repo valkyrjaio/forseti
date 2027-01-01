@@ -1615,6 +1615,26 @@
         "method": "ANY"
       },
       "expect": null
+    },
+    {
+      "id": "a-dynamic-route-without-a-placeholder-matches-its-path",
+      "input": {
+        "routes": [
+          {
+            "path": "/reports",
+            "name": "reports",
+            "methods": ["GET"],
+            "parameters": [],
+            "regex": ""
+          }
+        ],
+        "path": "/reports",
+        "method": "GET"
+      },
+      "expect": {
+        "name": "reports",
+        "parameters": {}
+      }
     }
   ]
 }

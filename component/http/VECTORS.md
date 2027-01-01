@@ -101,6 +101,12 @@ The `http.application.*` vectors use the inputs, the fixture and the test double
 
 ---
 
+## A route
+
+A route with the key `parameters` or `regex` is a dynamic route, also when the list is empty or the text is empty. A route with neither key is a static route. The test processes each route before it adds the route to the collection.
+
+---
+
 ## The request that a stage receives
 
 The operation `http.server.handler.request-handler.run` runs one request through every step of the server handler. Its cases check which request each stage after `RequestReceived` receives, as [`LIFECYCLE.md`](https://github.com/valkyrjaio/architecture/blob/master/convention/LIFECYCLE.md#what-each-stage-guarantees) defines it.

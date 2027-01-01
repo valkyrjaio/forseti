@@ -374,6 +374,26 @@
         "status": 404,
         "route": null
       }
+    },
+    {
+      "id": "a-dynamic-route-without-a-placeholder-runs-its-handler",
+      "input": {
+        "routes": [
+          {
+            "path": "/reports",
+            "name": "reports",
+            "methods": ["GET"],
+            "parameters": [],
+            "regex": ""
+          }
+        ],
+        "method": "GET",
+        "path": "/reports"
+      },
+      "expect": {
+        "status": 200,
+        "route": "reports"
+      }
     }
   ]
 }
