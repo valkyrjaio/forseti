@@ -51,7 +51,7 @@ The operation `http.message.request.factory.request-factory.from-raw-request` gi
 }
 ```
 
-The result gives `protocol` as the version alone, so `HTTP/1.1` gives `1.1`.
+The result gives `protocol` as the version alone, so `HTTP/1.1` gives `1.1`, and `HTTP/2.0` gives `2`.
 
 A port whose factory reads server variables sets these, and no other:
 

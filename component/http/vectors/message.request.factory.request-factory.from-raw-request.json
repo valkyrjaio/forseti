@@ -284,6 +284,58 @@
       }
     },
     {
+      "id": "the-protocol-http-2-0-is-read-as-http-2",
+      "input": {
+        "method": "GET",
+        "target": "/",
+        "protocol": "HTTP/2.0",
+        "secure": false,
+        "headers": [
+          [
+            "Host",
+            "example.com"
+          ]
+        ]
+      },
+      "expect": {
+        "protocol": "2"
+      }
+    },
+    {
+      "id": "the-protocol-http-3-0-is-read-as-http-3",
+      "input": {
+        "method": "GET",
+        "target": "/",
+        "protocol": "HTTP/3.0",
+        "secure": false,
+        "headers": [
+          [
+            "Host",
+            "example.com"
+          ]
+        ]
+      },
+      "expect": {
+        "protocol": "3"
+      }
+    },
+    {
+      "id": "a-protocol-version-that-does-not-exist-fails",
+      "input": {
+        "method": "GET",
+        "target": "/",
+        "protocol": "HTTP/2.1",
+        "secure": false,
+        "headers": [
+          [
+            "Host",
+            "example.com"
+          ]
+        ]
+      },
+      "fails": true
+    },
+    {
       "id": "a-path-is-the-request-target",
       "input": {
         "method": "GET",
