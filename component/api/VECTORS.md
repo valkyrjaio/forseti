@@ -72,7 +72,7 @@ response, it is the response body.
 
 ## Setters
 
-A setter vector runs `input.steps` on a new envelope or on new data, as `TEST_VECTORS.md` describes.
+A setter vector runs `input.steps` on a new envelope or on new data, as [`TEST_VECTORS.md`](https://github.com/valkyrjaio/architecture/blob/master/convention/TEST_VECTORS.md) describes.
 The result holds the fields after the last step. `returnsTheEnvelope` or `returnsTheData` is `true`
 when the last step returned the object that the step was called on.
 

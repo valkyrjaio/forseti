@@ -29,7 +29,7 @@ same values as before the call.
 
 ## Class names in a config
 
-A config value that names an adapter or a binding is the short name that the README uses, such as
+A config value that names an adapter or a binding is the short name that [`README.md`](https://github.com/valkyrjaio/architecture/blob/master/component/sms/README.md) uses, such as
 `LogMessenger` or `LoggerContract`. The test maps the short name to the port's own class or binding key, in the input and in
 the result.
 

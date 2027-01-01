@@ -184,6 +184,6 @@ since the Unix epoch. The result is then one of three names:
 A config constructor case names each argument by its property. An absent
 argument takes the default of the config.
 
-The README states some defaults as "nothing". A string property with the
+[`README.md`](https://github.com/valkyrjaio/architecture/blob/master/component/filesystem/README.md) states some defaults as "nothing". A string property with the
 default "nothing" is the empty string `""`. A map property with the default
 "nothing" is the empty map `{}`.
