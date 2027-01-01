@@ -134,9 +134,9 @@ the last step. A test never compares a new identifier with a fixed value, becaus
 is random.
 
 For `setStoredUnderNewId`, the test records the identifier of the session each time that
-the authenticator writes the session item. It does so for every session, such as with a
-subclass or a wrapper. The field is true when every recorded identifier differs from the one
-before the first step. It is false when the session recorded none.
+the authenticator writes the session item. It does so for every session. The field is true
+when every recorded identifier differs from the one before the first step. It is false
+when the test recorded none.
 
 ### The adapter scope
 
