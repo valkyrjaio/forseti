@@ -116,6 +116,17 @@
         "status": 302,
         "location": "/%5Cevil.example"
       }
+    },
+    {
+      "id": "an-escape-in-the-path-is-not-encoded-again",
+      "input": {
+        "path": "/a%20b/"
+      },
+      "expect": {
+        "redirected": true,
+        "status": 302,
+        "location": "/a%20b"
+      }
     }
   ]
 }
