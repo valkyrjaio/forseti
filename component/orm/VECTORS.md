@@ -235,9 +235,10 @@ to the call. A write passes the record that `read` and `set` build. `read` can b
 older than the row in `rows`, because another process changed the row after the
 read. After a `create`, the call uses the same object.
 
-`replace` maps a table to rows. After the `create`, the test writes each row over the row
-with the same `id`, with a statement of its own on the same connection. The object of the
-case does not change, so a value that the call writes again shows in `rows`.
+`replace` maps a table to rows. After the `create`, and before `writes` and `set`, the test
+writes each row over the row with the same `id`. It uses a statement of its own on the same
+connection. The object of the case does not change, so a value that the call writes again
+shows in `rows`.
 
 A read can hold `create` and `set` too. The test then writes the record that `create`
 gives, assigns `set` to the same object, and writes that object with `update`. The

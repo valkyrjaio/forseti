@@ -1210,6 +1210,33 @@
         }
       },
       "fails": true
+    },
+    {
+      "id": "an-unset-identifier-with-no-default-to-write-fails",
+      "input": {
+        "entity": {
+          "fixture": "entity/article.json"
+        },
+        "registry": {
+          "article": {
+            "table": "articles",
+            "idField": "id",
+            "repository": "repository"
+          }
+        },
+        "rows": {
+          "articles": [
+            {
+              "id": "2",
+              "title": "Other"
+            }
+          ]
+        },
+        "set": {
+          "title": "Intro"
+        }
+      },
+      "fails": true
     }
   ]
 }
