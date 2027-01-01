@@ -153,7 +153,7 @@ class CheckVectorsTest(unittest.TestCase):
 
     def test_a_broken_case_fails(self) -> None:
         def steps(value: Any, expect: Any = None) -> dict[str, Any]:
-            return {"input": {"steps": value}, "expect": expect}
+            return {"input": {"steps": value}, "expect": [None] * len(value) if expect is None else expect}
 
         cases: dict[str, dict[str, Any]] = {
             "unknown keys: throw": {"expect": 1, "throw": "E"},
@@ -196,6 +196,7 @@ class CheckVectorsTest(unittest.TestCase):
                 [{"call": "register", "args": [{"publishers": {"a": [{"cal": "get"}]}}]}]
             ),
             "step 0 of callbacks has no call": {"input": {"callbacks": {"a": [{"cal": "get"}]}}, "expect": 1},
+            "the input has steps, and expect is not a list of results or a map": steps([{"call": "read"}], 5),
             "expect has 1 results for 2 steps": steps([{"call": "read"}, {"call": "read"}], [1]),
             "expect has 2 results for 1 steps": steps([{"call": "read"}], [1, 2]),
         }

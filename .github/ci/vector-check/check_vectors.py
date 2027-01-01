@@ -117,6 +117,8 @@ def expect_errors(case: dict[str, Any], returns: Any, subset: bool) -> Iterator[
         missing = sorted(set(returns) - set(expect))
         if missing and not subset:
             yield f"expect has no {', '.join(missing)}, and the file does not compare a subset"
+    elif isinstance(steps, list) and not isinstance(expect, (list, dict)):
+        yield "the input has steps, and expect is not a list of results or a map"
     elif isinstance(steps, list) and isinstance(expect, list) and len(steps) != len(expect):
         yield f"expect has {len(expect)} results for {len(steps)} steps"
 
