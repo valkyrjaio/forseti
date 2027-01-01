@@ -102,6 +102,17 @@
         "uri": "https://example.com/page",
         "location": "https://example.com/page"
       }
+    },
+    {
+      "id": "back-from-a-host-named-zero-goes-to-root",
+      "input": {
+        "requestUri": "https://example.com/",
+        "referer": "https://0/example.com"
+      },
+      "expect": {
+        "uri": "/",
+        "location": "/"
+      }
     }
   ]
 }
