@@ -1,0 +1,74 @@
+{
+  "operation": "cli.server.handler.input-handler.run",
+  "returns": "map<string, string>: the name of each stage after InputReceived that ran, and arrived or replaced (see VECTORS.md, \"The input that a stage receives\")",
+  "cases": [
+    {
+      "id": "the-input-that-arrived-reaches-every-later-stage",
+      "input": {
+        "arrival": "passes",
+        "route": "answers"
+      },
+      "expect": {
+        "RouteMatched": "arrived",
+        "RouteDispatched": "arrived",
+        "ProcessExiting": "arrived"
+      }
+    },
+    {
+      "id": "a-replaced-input-reaches-every-later-stage",
+      "input": {
+        "arrival": "replaces",
+        "route": "answers"
+      },
+      "expect": {
+        "RouteMatched": "replaced",
+        "RouteDispatched": "replaced",
+        "ProcessExiting": "replaced"
+      }
+    },
+    {
+      "id": "a-replaced-input-with-no-route-reaches-every-later-stage",
+      "input": {
+        "arrival": "replaces",
+        "route": "missing"
+      },
+      "expect": {
+        "RouteNotMatched": "replaced",
+        "ProcessExiting": "replaced"
+      }
+    },
+    {
+      "id": "a-replaced-input-reaches-the-stages-after-a-throwable",
+      "input": {
+        "arrival": "replaces",
+        "route": "throws"
+      },
+      "expect": {
+        "RouteMatched": "replaced",
+        "ThrowableCaught": "replaced",
+        "ProcessExiting": "replaced"
+      }
+    },
+    {
+      "id": "the-input-that-arrived-reaches-the-stages-after-an-output-from-the-first-stage",
+      "input": {
+        "arrival": "answers",
+        "route": "answers"
+      },
+      "expect": {
+        "ProcessExiting": "arrived"
+      }
+    },
+    {
+      "id": "the-input-that-arrived-reaches-the-stages-after-a-throwable-from-the-first-stage",
+      "input": {
+        "arrival": "throws",
+        "route": "answers"
+      },
+      "expect": {
+        "ThrowableCaught": "arrived",
+        "ProcessExiting": "arrived"
+      }
+    }
+  ]
+}
