@@ -14,7 +14,7 @@ The `grpc.application.*` vectors use the inputs, the fixture and the test double
 
 The operation `grpc.server.handler.service-handler.run` runs one call through every step of the server handler. Its cases check which call each stage after `CallReceived` receives, as [`LIFECYCLE.md`](https://github.com/valkyrjaio/architecture/blob/master/convention/LIFECYCLE.md#what-each-stage-guarantees) defines it.
 
-The call that arrives is a buffered call of `/test.Service/Run`. It holds no message, no metadata and no deadline. The application has debug mode off. The test adds one middleware to each stage, and no other middleware. The outbound stream accepts every write and keeps nothing.
+The call that arrives is a buffered call of `/test.Service/Run`. It holds no message, no metadata and no deadline. The application has debug mode off. Its config schedules one middleware of the test at each stage, and no other middleware. The route schedules none, because a case with no route still runs later stages. The outbound stream accepts every write and keeps nothing.
 
 `arrival` says what the middleware at `CallReceived` does:
 
