@@ -65,7 +65,7 @@
       }
     },
     {
-      "id": "a-server-error-response-is-never-cached",
+      "id": "a-stored-server-error-response-is-not-served-and-is-deleted",
       "input": {
         "request": {
           "method": "GET",
@@ -81,11 +81,12 @@
       },
       "expect": {
         "served": false,
-        "status": null
+        "status": null,
+        "entryExists": false
       }
     },
     {
-      "id": "a-service-unavailable-response-is-never-cached",
+      "id": "a-stored-service-unavailable-response-is-not-served-and-is-deleted",
       "input": {
         "request": {
           "method": "GET",
@@ -101,7 +102,8 @@
       },
       "expect": {
         "served": false,
-        "status": null
+        "status": null,
+        "entryExists": false
       }
     },
     {

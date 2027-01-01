@@ -141,13 +141,13 @@ The test stores the entry with both halves of a middleware whose `isCacheableRes
 
 The input of `response-sent` also has these keys:
 
-| Key                         | Is                                                                                                        |
-| --------------------------- | --------------------------------------------------------------------------------------------------------- |
-| `request`                   | the request that the read half receives. The write half receives the request that the read half passes on |
-| `readHalf`                  | `false` when the read half does not run. The write half then receives `request` itself                    |
-| `changes`                   | the keys of the request that a middleware between the two halves replaces                                 |
-| `cached`                    | an entry that another request stores after the read half ran and before the write half runs               |
-| `status`, `headers`, `body` | the response that the write half receives                                                                 |
+| Key                         | Is                                                                                                                   |
+| --------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `request`                   | the request that the read half receives. The write half receives the request that the read half passes on            |
+| `readHalf`                  | `false` when the read half does not run. The write half then receives `request` itself                               |
+| `changes`                   | the keys of the request that a middleware between the two halves replaces                                            |
+| `cached`                    | an entry that another request stores after the read half ran and before the write half runs                          |
+| `status`, `headers`, `body` | the response that the write half receives. An absent key gives a response with no such header, or with an empty body |
 
 ```json
 {
