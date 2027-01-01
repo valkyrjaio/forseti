@@ -5,7 +5,8 @@
     "collected": "list<string> | null: the cookies that getAll returns to that middleware, each one as its header line, or null when the container holds no collection",
     "sent": "list<string>: the Set-Cookie headers of the response that the sender receives, in order",
     "returned": "list<string>: the Set-Cookie headers of the response that send returns, in order",
-    "container": "list<string>: the Set-Cookie headers of the response on the container after send, in order"
+    "container": "list<string>: the Set-Cookie headers of the response on the container after send, in order",
+    "shared": "bool: whether the parent container can resolve a collection after the call"
   },
   "cases": [
     {
@@ -23,7 +24,8 @@
         "collected": [],
         "sent": ["r=1; path=/; httponly; samesite=lax"],
         "returned": ["r=1; path=/; httponly; samesite=lax"],
-        "container": ["r=1; path=/; httponly; samesite=lax"]
+        "container": ["r=1; path=/; httponly; samesite=lax"],
+        "shared": false
       }
     },
     {
@@ -43,7 +45,8 @@
         "collected": ["a=1; path=/; httponly; samesite=lax"],
         "sent": ["a=1; path=/; httponly; samesite=lax"],
         "returned": ["a=1; path=/; httponly; samesite=lax"],
-        "container": ["a=1; path=/; httponly; samesite=lax"]
+        "container": ["a=1; path=/; httponly; samesite=lax"],
+        "shared": false
       }
     },
     {
@@ -63,7 +66,8 @@
         "collected": ["a=1; path=/; httponly; samesite=lax"],
         "sent": ["a=1; path=/; httponly; samesite=lax"],
         "returned": ["a=1; path=/; httponly; samesite=lax"],
-        "container": ["a=1; path=/; httponly; samesite=lax"]
+        "container": ["a=1; path=/; httponly; samesite=lax"],
+        "shared": false
       }
     },
     {
@@ -83,7 +87,8 @@
         "collected": [],
         "sent": ["a=1; path=/; httponly; samesite=lax"],
         "returned": ["a=1; path=/; httponly; samesite=lax"],
-        "container": ["a=1; path=/; httponly; samesite=lax"]
+        "container": ["a=1; path=/; httponly; samesite=lax"],
+        "shared": false
       }
     },
     {
@@ -104,7 +109,8 @@
         "collected": ["a=1; path=/; httponly; samesite=lax"],
         "sent": ["a=1; path=/; httponly; samesite=lax"],
         "returned": ["a=1; path=/; httponly; samesite=lax"],
-        "container": ["a=1; path=/; httponly; samesite=lax"]
+        "container": ["a=1; path=/; httponly; samesite=lax"],
+        "shared": false
       }
     },
     {
@@ -125,7 +131,8 @@
         "collected": ["a=1; path=/; httponly; samesite=lax"],
         "sent": ["a=1; path=/; httponly; samesite=lax"],
         "returned": ["a=1; path=/; httponly; samesite=lax"],
-        "container": ["a=1; path=/; httponly; samesite=lax"]
+        "container": ["a=1; path=/; httponly; samesite=lax"],
+        "shared": false
       }
     },
     {
@@ -146,7 +153,8 @@
         "collected": ["a=1; path=/; httponly; samesite=lax"],
         "sent": ["a=1; path=/; httponly; samesite=lax"],
         "returned": ["a=1; path=/; httponly; samesite=lax"],
-        "container": ["a=1; path=/; httponly; samesite=lax"]
+        "container": ["a=1; path=/; httponly; samesite=lax"],
+        "shared": false
       }
     },
     {
@@ -167,7 +175,8 @@
         "collected": ["a=1; path=/; httponly; samesite=lax"],
         "sent": ["a=1; path=/; httponly; samesite=lax"],
         "returned": ["a=1; path=/; httponly; samesite=lax"],
-        "container": ["a=1; path=/; httponly; samesite=lax"]
+        "container": ["a=1; path=/; httponly; samesite=lax"],
+        "shared": false
       }
     },
     {
@@ -194,7 +203,8 @@
         "collected": ["a=1; path=/; httponly; samesite=lax"],
         "sent": ["a=1; path=/; httponly; samesite=lax"],
         "returned": ["a=1; path=/; httponly; samesite=lax"],
-        "container": ["a=1; path=/; httponly; samesite=lax"]
+        "container": ["a=1; path=/; httponly; samesite=lax"],
+        "shared": false
       }
     },
     {
@@ -229,7 +239,8 @@
         "container": [
           "r=1; path=/; httponly; samesite=lax",
           "a=1; path=/; httponly; samesite=lax"
-        ]
+        ],
+        "shared": false
       }
     },
     {
@@ -264,7 +275,8 @@
         "container": [
           "a=1; path=/; httponly; samesite=lax",
           "a=2; path=/; httponly; samesite=lax"
-        ]
+        ],
+        "shared": false
       }
     },
     {
@@ -290,7 +302,8 @@
         "collected": ["a=2; path=/; httponly; samesite=lax"],
         "sent": ["a=2; path=/; httponly; samesite=lax"],
         "returned": ["a=2; path=/; httponly; samesite=lax"],
-        "container": ["a=2; path=/; httponly; samesite=lax"]
+        "container": ["a=2; path=/; httponly; samesite=lax"],
+        "shared": false
       }
     },
     {
@@ -321,7 +334,8 @@
         ],
         "container": [
           "a=1; path=/shop; domain=example.com; httponly; samesite=strict"
-        ]
+        ],
+        "shared": false
       }
     },
     {
@@ -339,7 +353,8 @@
         "collected": [],
         "sent": [],
         "returned": [],
-        "container": []
+        "container": [],
+        "shared": false
       }
     },
     {
@@ -357,7 +372,8 @@
         "collected": [],
         "sent": [],
         "returned": [],
-        "container": []
+        "container": [],
+        "shared": false
       }
     },
     {
@@ -376,7 +392,8 @@
         "collected": null,
         "sent": ["r=1; path=/; httponly; samesite=lax"],
         "returned": ["r=1; path=/; httponly; samesite=lax"],
-        "container": ["r=1; path=/; httponly; samesite=lax"]
+        "container": ["r=1; path=/; httponly; samesite=lax"],
+        "shared": false
       }
     }
   ]

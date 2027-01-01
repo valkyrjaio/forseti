@@ -231,12 +231,12 @@ Each key of the input can be absent:
 | `sending`  | what the middleware at `SendingResponse` does after it added its cookies: `passes`, `throws`, or `replaces` for a new 200 response with the body `replaced` and with no cookie | `passes`           |
 | `sender`   | what the object that sends the response does: `sends`, or `throws`                                                                                                             | `sends`            |
 | `before`   | the cookies of a collection that the child container holds before the call                                                                                                     | no collection      |
-| `earlier`  | the cookies that the route handler adds in an earlier request. That request has another child of the same parent container                                                     | no earlier request |
+| `earlier`  | the cookies that the route handler adds in an earlier request. The test calls `run` for that request, with another child of the same parent container                          | no earlier request |
 | `handle`   | `false` when the test calls `send` and not `handle`. The test then passes a response with the cookies of `response`                                                            | `true`             |
 
 The config for `terminate` also schedules `CacheResponseMiddleware`, with no override, at `RequestReceived` after the middleware of the test, and at `ResponseSent`. The cache starts empty. When `cached` is `true`, it holds a 200 response for the same request instead, with the body `entry` and with no cookie. The test stores that entry as the section [The response cache](#the-response-cache) says.
 
-The response that the middleware at `RequestReceived` returns for `answers` has no cookie.
+The response that the middleware at `RequestReceived` returns for `answers` has no cookie. The middleware at `SendingResponse` reads `getAll` before it adds its cookies.
 
 ```json
 {
