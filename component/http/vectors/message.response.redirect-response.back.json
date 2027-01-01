@@ -60,6 +60,28 @@
       }
     },
     {
+      "id": "back-with-a-referer-that-has-a-scheme-and-no-host-goes-to-root",
+      "input": {
+        "requestUri": "https://example.com/",
+        "referer": "https:/other.com/elsewhere"
+      },
+      "expect": {
+        "uri": "/",
+        "location": "/"
+      }
+    },
+    {
+      "id": "back-from-an-app-goes-to-root",
+      "input": {
+        "requestUri": "https://example.com/",
+        "referer": "android-app://com.google.android.gm/"
+      },
+      "expect": {
+        "uri": "/",
+        "location": "/"
+      }
+    },
+    {
       "id": "back-uses-a-referer-on-the-same-host",
       "input": {
         "requestUri": "//www.example.com",
