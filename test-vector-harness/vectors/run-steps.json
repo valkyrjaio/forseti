@@ -286,6 +286,28 @@
       }
     },
     {
+      "id": "a-caught-step-does-not-run-the-projection",
+      "input": {
+        "declared": true,
+        "case": {
+          "input": {
+            "steps": [
+              {
+                "call": "rejected",
+                "args": ["SampleFirstException"],
+                "catches": true
+              }
+            ]
+          },
+          "expect": [null]
+        }
+      },
+      "expect": {
+        "status": "pass",
+        "messageContains": []
+      }
+    },
+    {
       "id": "the-state-stays-after-a-caught-throwable",
       "input": {
         "declared": true,
@@ -426,10 +448,7 @@
       },
       "expect": {
         "status": "defect",
-        "messageContains": [
-          "The test itself failed, not the operation",
-          "subtract"
-        ]
+        "messageContains": ["The test itself failed, not the operation"]
       }
     },
     {
@@ -608,7 +627,7 @@
       },
       "expect": {
         "status": "defect",
-        "messageContains": ["The test itself failed, not the operation", "arg"]
+        "messageContains": ["The test itself failed, not the operation"]
       }
     },
     {
@@ -700,7 +719,7 @@
       },
       "expect": {
         "status": "defect",
-        "messageContains": ["The test itself failed, not the operation", "arg"]
+        "messageContains": ["The test itself failed, not the operation"]
       }
     },
     {

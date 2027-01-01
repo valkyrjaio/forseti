@@ -583,15 +583,17 @@
         "consumer": {
           "returns": {
             "a": {
-              "b": 2
-            }
+              "b": 2,
+              "c": 3
+            },
+            "d": 4
           }
         },
         "compare": "subset"
       },
       "expect": {
         "status": "failure",
-        "messageContains": []
+        "messageContains": ["Expected: {\"a\":{\"b\":1}}", "Actual: {\"a\":{\"b\":2}}"]
       }
     },
     {

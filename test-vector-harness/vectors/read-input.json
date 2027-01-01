@@ -160,6 +160,18 @@
       }
     },
     {
+      "id": "an-empty-text-is-an-optional-string",
+      "input": {
+        "read": "optional",
+        "value": "",
+        "of": "string"
+      },
+      "expect": {
+        "status": "pass",
+        "result": ""
+      }
+    },
+    {
       "id": "a-number-is-not-an-optional-string",
       "input": {
         "read": "optional",
