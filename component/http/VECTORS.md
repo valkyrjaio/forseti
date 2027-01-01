@@ -101,6 +101,8 @@ An absent `mode` leaves the stream at the default mode of the port. That mode re
 operation. Build the object, move its stream there with `seek`, and then run the
 operation. An absent key leaves the stream at its start.
 
+---
+
 ## The application
 
 The `http.application.*` vectors use the inputs, the fixture and the test doubles that the Application component defines ([`VECTORS.md`](../application/VECTORS.md)).
