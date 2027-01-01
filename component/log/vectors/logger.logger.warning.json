@@ -1,0 +1,52 @@
+{
+  "operation": "log.logger.logger.warning",
+  "returns": {
+    "content": "string|null — see \"The projection of a record\" in VECTORS.md"
+  },
+  "cases": [
+    {
+      "id": "warning-writes-one-record-at-the-warning-severity",
+      "input": {
+        "adapter": "file",
+        "time": "2026-10-12T03:15:22.644+00:00",
+        "message": "orders: Payment declined"
+      },
+      "expect": {
+        "content": "[2026-10-12T03:15:22.644+00:00] WARNING orders: Payment declined\n"
+      }
+    },
+    {
+      "id": "warning-writes-the-context-as-json-after-the-message",
+      "input": {
+        "adapter": "file",
+        "time": "2026-10-12T03:15:22.644+00:00",
+        "message": "orders: Payment declined",
+        "context": { "orderId": 4821 }
+      },
+      "expect": {
+        "content": "[2026-10-12T03:15:22.644+00:00] WARNING orders: Payment declined {\"orderId\":4821}\n"
+      }
+    },
+    {
+      "id": "warning-on-the-null-adapter-writes-nothing",
+      "input": {
+        "adapter": "null",
+        "message": "Payment declined",
+        "context": { "orderId": 4821 }
+      },
+      "expect": { "content": null }
+    },
+    {
+      "id": "a-record-at-the-lowest-severity-is-written",
+      "input": {
+        "adapter": "file",
+        "time": "2026-10-12T03:15:22.644+00:00",
+        "lowestSeverity": "WARNING",
+        "message": "orders: Gateway slow"
+      },
+      "expect": {
+        "content": "[2026-10-12T03:15:22.644+00:00] WARNING orders: Gateway slow\n"
+      }
+    }
+  ]
+}

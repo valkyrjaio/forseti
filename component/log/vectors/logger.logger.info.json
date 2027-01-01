@@ -1,0 +1,196 @@
+{
+  "operation": "log.logger.logger.info",
+  "returns": {
+    "content": "string|null — see \"The projection of a record\" in VECTORS.md"
+  },
+  "cases": [
+    {
+      "id": "info-writes-one-record-at-the-info-severity",
+      "input": {
+        "adapter": "file",
+        "time": "2026-10-12T03:15:22.644+00:00",
+        "message": "orders: Payment declined"
+      },
+      "expect": {
+        "content": "[2026-10-12T03:15:22.644+00:00] INFO orders: Payment declined\n"
+      }
+    },
+    {
+      "id": "info-writes-the-context-as-json-after-the-message",
+      "input": {
+        "adapter": "file",
+        "time": "2026-10-12T03:15:22.644+00:00",
+        "message": "orders: Payment declined",
+        "context": { "orderId": 4821 }
+      },
+      "expect": {
+        "content": "[2026-10-12T03:15:22.644+00:00] INFO orders: Payment declined {\"orderId\":4821}\n"
+      }
+    },
+    {
+      "id": "info-on-the-null-adapter-writes-nothing",
+      "input": {
+        "adapter": "null",
+        "message": "Payment declined",
+        "context": { "orderId": 4821 }
+      },
+      "expect": { "content": null }
+    },
+    {
+      "id": "an-empty-context-adds-nothing-after-the-message",
+      "input": {
+        "adapter": "file",
+        "time": "2026-10-12T03:15:22.644+00:00",
+        "message": "orders: Order placed",
+        "context": {}
+      },
+      "expect": {
+        "content": "[2026-10-12T03:15:22.644+00:00] INFO orders: Order placed\n"
+      }
+    },
+    {
+      "id": "the-context-writes-each-json-value-type",
+      "input": {
+        "adapter": "file",
+        "time": "2026-10-12T03:15:22.644+00:00",
+        "message": "orders: Order placed",
+        "context": {
+          "buyer": { "tier": "gold" },
+          "id": 7,
+          "note": null,
+          "paid": true,
+          "rate": 1.5,
+          "tags": ["a", "b"]
+        }
+      },
+      "expect": {
+        "content": "[2026-10-12T03:15:22.644+00:00] INFO orders: Order placed {\"buyer\":{\"tier\":\"gold\"},\"id\":7,\"note\":null,\"paid\":true,\"rate\":1.5,\"tags\":[\"a\",\"b\"]}\n"
+      }
+    },
+    {
+      "id": "an-empty-list-in-the-context-is-written-as-an-empty-json-array",
+      "input": {
+        "adapter": "file",
+        "time": "2026-10-12T03:15:22.644+00:00",
+        "message": "orders: Order placed",
+        "context": { "tags": [] }
+      },
+      "expect": {
+        "content": "[2026-10-12T03:15:22.644+00:00] INFO orders: Order placed {\"tags\":[]}\n"
+      }
+    },
+    {
+      "id": "a-message-with-a-line-break-still-ends-with-a-line-ending",
+      "input": {
+        "adapter": "file",
+        "time": "2026-10-12T03:15:22.644+00:00",
+        "message": "orders: Order placed\nsecond line"
+      },
+      "expect": {
+        "content": "[2026-10-12T03:15:22.644+00:00] INFO orders: Order placed\nsecond line\n"
+      }
+    },
+    {
+      "id": "a-record-is-appended-after-the-records-already-in-the-file",
+      "input": {
+        "adapter": "file",
+        "file": { "fixture": "file/existing-record.log" },
+        "time": "2026-10-12T03:15:22.644+00:00",
+        "message": "orders: Payment declined"
+      },
+      "expect": {
+        "content": "[2026-10-12T03:15:21.644+00:00] INFO orders: Order placed\n[2026-10-12T03:15:22.644+00:00] INFO orders: Payment declined\n"
+      }
+    },
+    {
+      "id": "a-record-below-the-lowest-severity-is-dropped",
+      "input": {
+        "adapter": "file",
+        "time": "2026-10-12T03:15:22.644+00:00",
+        "lowestSeverity": "WARNING",
+        "message": "orders: Order placed"
+      },
+      "expect": { "content": "" }
+    },
+    {
+      "id": "a-list-in-the-context-keeps-its-order",
+      "input": {
+        "adapter": "file",
+        "time": "2026-10-12T03:15:22.644+00:00",
+        "message": "orders: Order placed",
+        "context": { "tags": ["b", "a"] }
+      },
+      "expect": {
+        "content": "[2026-10-12T03:15:22.644+00:00] INFO orders: Order placed {\"tags\":[\"b\",\"a\"]}\n"
+      }
+    },
+    {
+      "id": "the-time-is-written-in-the-default-time-zone",
+      "input": {
+        "adapter": "file",
+        "time": "2026-10-12T03:15:22.644+00:00",
+        "timezone": "America/Phoenix",
+        "message": "orders: Order placed"
+      },
+      "expect": {
+        "content": "[2026-10-11T20:15:22.644-07:00] INFO orders: Order placed\n"
+      }
+    },
+    {
+      "id": "the-offset-holds-the-minutes-of-the-time-zone",
+      "input": {
+        "adapter": "file",
+        "time": "2026-10-12T03:15:22.644+00:00",
+        "timezone": "Asia/Kolkata",
+        "message": "orders: Order placed"
+      },
+      "expect": {
+        "content": "[2026-10-12T08:45:22.644+05:30] INFO orders: Order placed\n"
+      }
+    },
+    {
+      "id": "the-milliseconds-always-have-three-digits",
+      "input": {
+        "adapter": "file",
+        "time": "2026-10-12T03:15:22.007+00:00",
+        "message": "orders: Order placed"
+      },
+      "expect": {
+        "content": "[2026-10-12T03:15:22.007+00:00] INFO orders: Order placed\n"
+      }
+    },
+    {
+      "id": "a-whole-second-is-written-with-three-zeros",
+      "input": {
+        "adapter": "file",
+        "time": "2026-10-12T03:15:22+00:00",
+        "message": "orders: Order placed"
+      },
+      "expect": {
+        "content": "[2026-10-12T03:15:22.000+00:00] INFO orders: Order placed\n"
+      }
+    },
+    {
+      "id": "the-in-memory-adapter-keeps-the-same-text",
+      "input": {
+        "adapter": "in-memory",
+        "time": "2026-10-12T03:15:22.644+00:00",
+        "message": "orders: Payment declined",
+        "context": { "orderId": 4821 }
+      },
+      "expect": {
+        "content": "[2026-10-12T03:15:22.644+00:00] INFO orders: Payment declined {\"orderId\":4821}\n"
+      }
+    },
+    {
+      "id": "the-in-memory-adapter-drops-a-record-below-the-lowest-severity",
+      "input": {
+        "adapter": "in-memory",
+        "time": "2026-10-12T03:15:22.644+00:00",
+        "lowestSeverity": "WARNING",
+        "message": "orders: Order placed"
+      },
+      "expect": { "content": "" }
+    }
+  ]
+}
