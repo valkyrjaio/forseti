@@ -80,6 +80,48 @@
       ]
     },
     {
+      "id": "write-bytes-in-append-mode-always-writes-at-the-end",
+      "input": {
+        "mode": "WRITE_READ_END",
+        "steps": [
+          {
+            "call": "writeBytes",
+            "args": [
+              {
+                "hex": "8950ff000a"
+              }
+            ]
+          },
+          {
+            "call": "rewind"
+          },
+          {
+            "call": "writeBytes",
+            "args": [
+              {
+                "hex": "fe"
+              }
+            ]
+          },
+          {
+            "call": "rewind"
+          },
+          {
+            "call": "getBytes"
+          }
+        ]
+      },
+      "expect": [
+        5,
+        null,
+        1,
+        null,
+        {
+          "hex": "8950ff000afe"
+        }
+      ]
+    },
+    {
       "id": "write-bytes-that-are-utf-8-read-as-text",
       "input": {
         "steps": [
