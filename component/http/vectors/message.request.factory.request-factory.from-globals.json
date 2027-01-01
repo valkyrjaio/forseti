@@ -118,17 +118,6 @@
       }
     },
     {
-      "id": "request-method-any-maps-from-the-server",
-      "input": {
-        "server": {
-          "REQUEST_METHOD": "ANY"
-        }
-      },
-      "expect": {
-        "method": "ANY"
-      }
-    },
-    {
       "id": "missing-request-method-defaults-to-get",
       "input": {
         "server": {}
@@ -151,6 +140,15 @@
       "input": {
         "server": {
           "REQUEST_METHOD": "FOO"
+        }
+      },
+      "throws": "HttpRequestInvalidMethodException"
+    },
+    {
+      "id": "request-method-any-is-rejected",
+      "input": {
+        "server": {
+          "REQUEST_METHOD": "ANY"
         }
       },
       "throws": "HttpRequestInvalidMethodException"

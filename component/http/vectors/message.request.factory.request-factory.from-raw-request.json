@@ -212,6 +212,22 @@
       "throws": "HttpRequestInvalidMethodException"
     },
     {
+      "id": "the-method-any-is-rejected",
+      "input": {
+        "method": "ANY",
+        "target": "/",
+        "protocol": "HTTP/1.1",
+        "secure": false,
+        "headers": [
+          [
+            "Host",
+            "example.com"
+          ]
+        ]
+      },
+      "throws": "HttpRequestInvalidMethodException"
+    },
+    {
       "id": "the-protocol-http-1-0-is-read",
       "input": {
         "method": "GET",
