@@ -63,6 +63,39 @@
       "expect": [null, "given", "given", true]
     },
     {
+      "id": "the-returned-object-is-the-one-that-was-set",
+      "input": {
+        "steps": [
+          {
+            "call": "setSingleton",
+            "args": ["singleton-a", "given"]
+          },
+          {
+            "call": "bind",
+            "args": [
+              "service-a",
+              {
+                "returns": "given"
+              }
+            ]
+          },
+          {
+            "call": "getSingleton",
+            "args": ["singleton-a"]
+          },
+          {
+            "call": "getService",
+            "args": ["service-a"]
+          },
+          {
+            "call": "same",
+            "args": [2, 3]
+          }
+        ]
+      },
+      "expect": [null, null, "given", "given", true]
+    },
+    {
       "id": "a-set-instance-wins-over-a-service-of-the-same-id-in-get",
       "input": {
         "steps": [
