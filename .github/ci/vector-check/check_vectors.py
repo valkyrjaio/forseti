@@ -71,22 +71,33 @@ def fixture_errors(value: Any, fixtures: Path) -> Iterator[str]:
             yield f"the fixture {name!r} does not exist"
 
 
-def step_errors(steps: Any) -> Iterator[str]:
+def nested_steps(value: Any) -> Iterator[tuple[str, Any]]:
+    """Give the steps that a factory or a publisher runs, with the key that holds them."""
+    for item in values_in(value):
+        if not isinstance(item, dict):
+            continue
+        if "runs" in item:
+            yield "runs", item["runs"]
+        if isinstance(item.get("publishers"), dict):
+            yield from (("publishers", steps) for steps in item["publishers"].values() if steps is not None)
+
+
+def step_errors(steps: Any, key: str) -> Iterator[str]:
     if not isinstance(steps, list):
-        yield "steps is not a list"
+        yield f"{key} is not a list"
         return
     for index, step in enumerate(steps):
         if not isinstance(step, dict) or not isinstance(step.get("call"), str):
-            yield f"step {index} has no call"
+            yield f"step {index} of {key} has no call"
             continue
         if unknown := sorted(set(step) - STEP_KEYS):
-            yield f"step {index} has unknown keys: {', '.join(unknown)}"
+            yield f"step {index} of {key} has unknown keys: {', '.join(unknown)}"
         if not isinstance(step.get("args", []), list):
-            yield f"args of step {index} is not a list"
+            yield f"args of step {index} of {key} is not a list"
         if not isinstance(step.get("on", ""), str):
-            yield f"on of step {index} is not a string"
+            yield f"on of step {index} of {key} is not a string"
         if step.get("catches", True) is not True:
-            yield f"catches of step {index} is not true"
+            yield f"catches of step {index} of {key} is not true"
 
 
 def expect_errors(case: dict[str, Any], returns: Any, subset: bool) -> Iterator[str]:
@@ -103,7 +114,7 @@ def expect_errors(case: dict[str, Any], returns: Any, subset: bool) -> Iterator[
         if unknown := sorted(set(expect) - set(returns)):
             yield f"expect has fields that returns does not state: {', '.join(unknown)}"
         missing = sorted(set(returns) - set(expect))
-        if missing and not subset and steps is None:
+        if missing and not subset:
             yield f"expect has no {', '.join(missing)}, and the file does not compare a subset"
     elif isinstance(steps, list) and isinstance(expect, list) and len(steps) != len(expect):
         yield f"expect has {len(expect)} results for {len(steps)} steps"
@@ -128,7 +139,9 @@ def case_errors(case: dict[str, Any], returns: Any, subset: bool, fixtures: Path
         yield from expect_errors(case, returns, subset)
 
     if isinstance(case.get("input"), dict) and "steps" in case["input"]:
-        yield from step_errors(case["input"]["steps"])
+        yield from step_errors(case["input"]["steps"], "steps")
+    for key, steps in nested_steps(case.get("input")):
+        yield from step_errors(steps, key)
     yield from fixture_errors(case, fixtures)
     yield from value_errors(case)
 
@@ -190,7 +203,8 @@ def file_errors(path: Path, component: str) -> Iterator[str]:
 
 
 def main(root: Path) -> int:
-    files = sorted(root.glob("component/*/vectors/*"))
+    # Finder writes .DS_Store into a directory, and Git ignores it.
+    files = sorted(path for path in root.glob("component/*/vectors/*") if path.name != ".DS_Store")
     failures = 0
     for path in files:
         for message in file_errors(path, path.parent.parent.name):

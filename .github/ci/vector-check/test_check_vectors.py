@@ -69,10 +69,22 @@ class CheckVectorsTest(unittest.TestCase):
             "a fixture": self.file({"id": "a-case", "input": {"fixture": "letters/greeting.txt"}, "expect": 1}),
             "one result for each step": self.file({"id": "a-case", "input": {"steps": steps}, "expect": [1, 2]}),
             "the state after the steps": self.file(
-                {"id": "a-case", "input": {"steps": steps}, "expect": {"size": 1}}, returns=FIELDS
+                {"id": "a-case", "input": {"steps": steps}, "expect": {"name": "a", "size": 1}}, returns=FIELDS
             ),
             "the state of a new object": self.file(
-                {"id": "a-case", "input": {"steps": []}, "expect": {"size": 0}}, returns=FIELDS
+                {"id": "a-case", "input": {"steps": []}, "expect": {"name": "", "size": 0}}, returns=FIELDS
+            ),
+            "steps inside a step": self.file(
+                {
+                    "id": "a-case",
+                    "input": {
+                        "steps": [
+                            {"call": "bind", "args": ["a", {"runs": [{"call": "get", "args": ["b"]}]}]},
+                            {"call": "register", "args": [{"publishers": {"a": [{"call": "get"}], "b": None}}]},
+                        ]
+                    },
+                    "expect": [None, None],
+                }
             ),
             "the largest integers": self.file({"id": "a-case", "input": -(2**53 - 1), "expect": 2**53 - 1}),
             "a map with the keys of no list": self.file({"id": "a-case", "input": {"1": "a"}, "expect": {}}),
@@ -106,15 +118,25 @@ class CheckVectorsTest(unittest.TestCase):
             with self.subTest(message):
                 self.assert_error(message, text)
 
-    def test_an_adapter_that_is_not_a_string_fails(self) -> None:
-        self.assert_error("adapter is not a name in kebab case", self.file(adapter=1))
+    def test_a_file_with_no_returns_fails(self) -> None:
+        self.assert_error(
+            "returns is not a type or a map of fields",
+            json.dumps({"operation": "sample.greeter.greet", "cases": [{"id": "a-case", "expect": 1}]}),
+        )
+
+    def test_a_name_outside_kebab_case_fails(self) -> None:
+        for name in ("A-case", "a-case X", "a--case", "-a", "", 1):
+            with self.subTest(name):
+                self.assert_error("case 0: the id is not in kebab case", self.file({"id": name, "expect": 1}))
+                self.assert_error("adapter is not a name in kebab case", self.file(adapter=name))
 
     def test_a_file_name_outside_kebab_case_fails(self) -> None:
-        self.assert_error(
-            "the operation 'sample.Greeter.greet' is not in kebab case",
-            self.file(operation="sample.Greeter.greet"),
-            "Greeter.greet.json",
-        )
+        for name in ("Greeter.greet", "greeter.greet X", "greeter..greet"):
+            with self.subTest(name):
+                operation = f"sample.{name}"
+                message = f"the operation {operation!r} is not in kebab case"
+                self.assert_error(message, self.file(operation=operation), f"{name}.json")
+                (self.vectors / f"{name}.json").unlink()
 
     def test_a_file_of_another_type_fails(self) -> None:
         self.assert_error("vectors holds only .json files", "hello", "notes.txt")
@@ -148,19 +170,55 @@ class CheckVectorsTest(unittest.TestCase):
                 "expect": 1,
             },
             "the integer 9007199254740992 is outside the range that every port can hold": {"expect": 2**53},
+            "the integer -9007199254740992 is outside the range that every port can hold": {
+                "input": [-(2**53)],
+                "expect": 1,
+            },
             "a map has exactly the keys of a list, so PHP reads it as a list": {"expect": {"0": "a", "1": "b"}},
             "steps is not a list": steps({}),
-            "step 0 has no call": steps([{"args": []}]),
-            "step 1 has no call": steps([{"call": "read"}, "read"]),
-            "step 0 has unknown keys: arg": steps([{"call": "read", "arg": []}]),
-            "args of step 0 is not a list": steps([{"call": "read", "args": "a"}]),
-            "on of step 0 is not a string": steps([{"call": "read", "on": 1}]),
-            "catches of step 0 is not true": steps([{"call": "read", "catches": False}]),
+            "step 0 of steps has no call": steps([{"args": []}]),
+            "step 1 of steps has no call": steps([{"call": "read"}, "read"]),
+            "step 0 of steps has unknown keys: arg": steps([{"call": "read", "arg": []}]),
+            "args of step 0 of steps is not a list": steps([{"call": "read", "args": "a"}]),
+            "on of step 0 of steps is not a string": steps([{"call": "read", "on": 1}]),
+            "catches of step 0 of steps is not true": steps([{"call": "read", "catches": False}]),
+            "runs is not a list": steps([{"call": "bind", "args": [{"runs": "get"}]}]),
+            "step 0 of runs has no call": steps([{"call": "bind", "args": [{"runs": [{"cal": "get"}]}]}]),
+            "step 0 of publishers has no call": steps(
+                [{"call": "register", "args": [{"publishers": {"a": [{"cal": "get"}]}}]}]
+            ),
+            "expect has 1 results for 2 steps": steps([{"call": "read"}, {"call": "read"}], [1]),
             "expect has 2 results for 1 steps": steps([{"call": "read"}], [1, 2]),
         }
         for message, case in cases.items():
             with self.subTest(message):
                 self.assert_error(f"case a-case: {message}", self.file({"id": "a-case"} | case))
+
+    def test_a_map_with_the_keys_of_a_list_fails_in_the_input(self) -> None:
+        self.assert_error(
+            "case a-case: a map has exactly the keys of a list, so PHP reads it as a list",
+            self.file({"id": "a-case", "input": {"0": "a"}, "expect": 1}),
+        )
+
+    def test_the_state_after_the_steps_has_every_field(self) -> None:
+        self.assert_error(
+            "case a-case: expect has no size, and the file does not compare a subset",
+            self.file({"id": "a-case", "input": {"steps": []}, "expect": {"name": "a"}}, returns=FIELDS),
+        )
+
+    def test_an_empty_result_fails(self) -> None:
+        self.assert_error(
+            "case a-case: returns is a map of fields, and expect is not a map",
+            self.file({"id": "a-case", "expect": []}, returns=FIELDS),
+        )
+        self.assert_error(
+            "case a-case: expect has no name, size, and the file does not compare a subset",
+            self.file({"id": "a-case", "expect": {}}, returns=FIELDS),
+        )
+
+    def test_a_file_that_finder_writes_is_no_vector(self) -> None:
+        (self.vectors / ".DS_Store").write_text("")
+        self.assert_valid(self.file())
 
     def test_a_result_that_differs_from_returns_fails(self) -> None:
         cases = {
