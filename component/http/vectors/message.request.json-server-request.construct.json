@@ -52,6 +52,17 @@
       }
     },
     {
+      "id": "non-json-content-type-with-a-body-that-is-not-json-leaves-parsed-json-empty",
+      "input": {
+        "contentType": "text/plain",
+        "body": "not json"
+      },
+      "expect": {
+        "parsedJson": {},
+        "parsedBody": {}
+      }
+    },
+    {
       "id": "parsed-body-stays-beside-parsed-json",
       "input": {
         "contentType": "application/json",
@@ -94,6 +105,69 @@
         },
         "parsedBody": {}
       }
+    },
+    {
+      "id": "a-body-that-is-not-json-is-rejected",
+      "input": {
+        "contentType": "application/json",
+        "body": "not json"
+      },
+      "throws": "HttpRequestInvalidJsonBodyException",
+      "message": "The body is not valid JSON"
+    },
+    {
+      "id": "a-body-with-text-after-the-json-is-rejected",
+      "input": {
+        "contentType": "application/json",
+        "body": "{\"a\":1} x"
+      },
+      "throws": "HttpRequestInvalidJsonBodyException",
+      "message": "The body is not valid JSON"
+    },
+    {
+      "id": "a-body-that-is-a-json-string-is-rejected",
+      "input": {
+        "contentType": "application/json",
+        "body": "\"text\""
+      },
+      "throws": "HttpRequestInvalidJsonBodyException",
+      "message": "The JSON body must be an object or an array"
+    },
+    {
+      "id": "a-body-that-is-a-json-number-is-rejected",
+      "input": {
+        "contentType": "application/json",
+        "body": "5"
+      },
+      "throws": "HttpRequestInvalidJsonBodyException",
+      "message": "The JSON body must be an object or an array"
+    },
+    {
+      "id": "a-body-that-is-the-json-number-zero-is-rejected",
+      "input": {
+        "contentType": "application/json",
+        "body": "0"
+      },
+      "throws": "HttpRequestInvalidJsonBodyException",
+      "message": "The JSON body must be an object or an array"
+    },
+    {
+      "id": "a-body-that-is-a-json-boolean-is-rejected",
+      "input": {
+        "contentType": "application/json",
+        "body": "true"
+      },
+      "throws": "HttpRequestInvalidJsonBodyException",
+      "message": "The JSON body must be an object or an array"
+    },
+    {
+      "id": "a-body-that-is-a-json-null-is-rejected",
+      "input": {
+        "contentType": "application/json",
+        "body": "null"
+      },
+      "throws": "HttpRequestInvalidJsonBodyException",
+      "message": "The JSON body must be an object or an array"
     }
   ]
 }
