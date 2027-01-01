@@ -65,7 +65,7 @@
       }
     },
     {
-      "id": "a-stored-server-error-response-is-not-served-and-is-deleted",
+      "id": "a-server-error-response-is-never-cached",
       "input": {
         "request": {
           "method": "GET",
@@ -86,7 +86,7 @@
       }
     },
     {
-      "id": "a-stored-service-unavailable-response-is-not-served-and-is-deleted",
+      "id": "a-service-unavailable-response-is-never-cached",
       "input": {
         "request": {
           "method": "GET",
