@@ -293,28 +293,24 @@
       "input": {
         "declared": true,
         "case": {
-          "expect": {
-            "a": [
-              {
-                "b": 1
-              },
-              {
-                "b": 2
-              }
-            ]
-          }
+          "expect": [
+            {
+              "b": 1
+            },
+            {
+              "b": 2
+            }
+          ]
         },
         "consumer": {
-          "returnsAnyOrder": {
-            "a": [
-              {
-                "b": 2
-              },
-              {
-                "b": 1
-              }
-            ]
-          }
+          "returnsAnyOrder": [
+            {
+              "b": 2
+            },
+            {
+              "b": 1
+            }
+          ]
         }
       },
       "expect": {
@@ -327,19 +323,15 @@
       "input": {
         "declared": true,
         "case": {
-          "expect": {
-            "a": [1]
-          }
+          "expect": [1]
         },
         "consumer": {
-          "returnsAnyOrder": {
-            "a": null
-          }
+          "returnsAnyOrder": null
         }
       },
       "expect": {
         "status": "failure",
-        "messageContains": ["Actual: {\"a\":null}"]
+        "messageContains": ["Actual: null"]
       }
     },
     {
@@ -347,14 +339,10 @@
       "input": {
         "declared": false,
         "case": {
-          "expect": {
-            "a": [1]
-          }
+          "expect": [1]
         },
         "consumer": {
-          "returnsAnyOrder": {
-            "a": null
-          }
+          "returnsAnyOrder": null
         }
       },
       "expect": {
@@ -369,14 +357,10 @@
       "input": {
         "declared": true,
         "case": {
-          "expect": {
-            "a": [1, 1, 2]
-          }
+          "expect": [1, 1, 2]
         },
         "consumer": {
-          "returnsAnyOrder": {
-            "a": [1, 2, 2]
-          }
+          "returnsAnyOrder": [1, 2, 2]
         }
       },
       "expect": {
@@ -389,14 +373,10 @@
       "input": {
         "declared": true,
         "case": {
-          "expect": {
-            "a": [1]
-          }
+          "expect": [1]
         },
         "consumer": {
-          "returnsAnyOrder": {
-            "a": [1, 1]
-          }
+          "returnsAnyOrder": [1, 1]
         }
       },
       "expect": {
@@ -593,7 +573,10 @@
       },
       "expect": {
         "status": "failure",
-        "messageContains": ["Expected: {\"a\":{\"b\":1}}", "Actual: {\"a\":{\"b\":2}}"]
+        "messageContains": [
+          "Expected: {\"a\":{\"b\":1}}",
+          "Actual: {\"a\":{\"b\":2}}"
+        ]
       }
     },
     {
