@@ -125,7 +125,6 @@ and the projection use the new authenticator.
 - `id` is the identifier that the test gives the session. Without it, the session
   starts with an identifier of its own.
 - `values` holds the values that the test sets before the first step.
-  Without `session`, `sessionValues` is an empty map.
 - `headersSent` is true when the response headers count as sent from the first step on.
   The test sets the values before that. Without it, the headers are not sent.
 
@@ -141,9 +140,10 @@ when the test recorded none.
 ### The adapter scope
 
 A file with the top-level key `adapter` applies only to a port that lists that adapter
-for Auth in its manifest. The name is `runtime-session`, which stands for the adapter
-that [`README.md`](https://github.com/valkyrjaio/architecture/blob/master/component/session/README.md)
-of Session calls `<Runtime>Session`. Its operation id starts with `auth.runtime-session`.
+for Auth in its manifest. Each name is the `adapter` of the session in the table above,
+and it is the first segment of the operation id after `auth`. `runtime-session` stands
+for the adapter that [`README.md`](https://github.com/valkyrjaio/architecture/blob/master/component/session/README.md)
+of Session calls `<Runtime>Session`.
 
 ### The projection
 
