@@ -3,8 +3,8 @@
   "returns": {
     "table": "string",
     "idField": "string",
-    "dated": "map|null: format, dateCreatedField, dateModifiedField",
-    "softDelete": "map|null: format, dateDeletedField"
+    "dated": "map|null: format, createdAtField, updatedAtField",
+    "softDelete": "map|null: format, deletedAtField"
   },
   "compare": "subset",
   "cases": [
@@ -18,7 +18,7 @@
             "repository": "repository",
             "softDelete": {
               "format": "DEFAULT",
-              "dateDeletedField": "deleted_at"
+              "deletedAtField": "deleted_at"
             }
           }
         },
@@ -27,7 +27,7 @@
       "expect": {
         "softDelete": {
           "format": "DEFAULT",
-          "dateDeletedField": "deleted_at"
+          "deletedAtField": "deleted_at"
         }
       }
     },
@@ -41,7 +41,7 @@
             "repository": "repository",
             "softDelete": {
               "format": "DEFAULT",
-              "dateDeletedField": "deleted_at"
+              "deletedAtField": "deleted_at"
             }
           },
           "dated-post": {
@@ -50,8 +50,8 @@
             "repository": "repository",
             "dated": {
               "format": "DEFAULT",
-              "dateCreatedField": "created_at",
-              "dateModifiedField": "updated_at"
+              "createdAtField": "created_at",
+              "updatedAtField": "updated_at"
             }
           }
         },
@@ -60,8 +60,8 @@
       "expect": {
         "dated": {
           "format": "DEFAULT",
-          "dateCreatedField": "created_at",
-          "dateModifiedField": "updated_at"
+          "createdAtField": "created_at",
+          "updatedAtField": "updated_at"
         }
       }
     },

@@ -6,8 +6,8 @@
     "repository": "string",
     "relationships": "list<string>",
     "unstored": "list<string>",
-    "dated": "map|null: format, dateCreatedField, dateModifiedField",
-    "softDelete": "map|null: format, dateDeletedField"
+    "dated": "map|null: format, createdAtField, updatedAtField",
+    "softDelete": "map|null: format, deletedAtField"
   },
   "cases": [
     {
@@ -20,12 +20,12 @@
         "unstored": ["editorNote"],
         "dated": {
           "format": "DEFAULT",
-          "dateCreatedField": "created_at",
-          "dateModifiedField": "updated_at"
+          "createdAtField": "created_at",
+          "updatedAtField": "updated_at"
         },
         "softDelete": {
           "format": "DEFAULT",
-          "dateDeletedField": "deleted_at"
+          "deletedAtField": "deleted_at"
         }
       },
       "expect": {
@@ -36,12 +36,12 @@
         "unstored": ["editorNote"],
         "dated": {
           "format": "DEFAULT",
-          "dateCreatedField": "created_at",
-          "dateModifiedField": "updated_at"
+          "createdAtField": "created_at",
+          "updatedAtField": "updated_at"
         },
         "softDelete": {
           "format": "DEFAULT",
-          "dateDeletedField": "deleted_at"
+          "deletedAtField": "deleted_at"
         }
       }
     }
