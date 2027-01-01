@@ -22,6 +22,22 @@
       }
     },
     {
+      "id": "callback-wraps-the-whole-body-from-any-position",
+      "input": {
+        "data": {
+          "a": 1
+        },
+        "position": 7,
+        "callback": "cb"
+      },
+      "expect": {
+        "headers": {
+          "content-type": ["text/javascript"]
+        },
+        "body": "/**/cb({\"a\":1});"
+      }
+    },
+    {
       "id": "callback-accepts-a-dotted-path",
       "input": {
         "data": {
