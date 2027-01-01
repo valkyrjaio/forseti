@@ -111,7 +111,7 @@ A map whose only key is `hex` is bytes, as an argument, as a result and as the c
 { "steps": [{ "call": "writeBytes", "args": [{ "hex": "8950ff000a" }] }] }
 ```
 
-`writeBytes` and `getBytes` are the byte methods of the stream. A port whose `write` and `getContents` keep every byte has neither method, so its test calls `write` and `getContents` for them, and it compares the result as bytes. Where `write` takes bytes and `getContents` returns them, the test passes the UTF-8 bytes of a text, and compares a text with the bytes that it reads as UTF-8.
+`writeBytes` and `getBytes` are the byte methods of the stream. A port whose `read`, `getContents` and `write` keep every byte has neither method, so its test calls `write` and `getContents` for them, and it compares the result as bytes. Where these three methods take and return bytes, the test passes a text as its UTF-8 bytes, and reads returned bytes as UTF-8 when the case expects a text.
 
 ---
 
