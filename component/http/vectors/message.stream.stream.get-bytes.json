@@ -1,0 +1,165 @@
+{
+  "operation": "http.message.stream.stream.get-bytes",
+  "returns": "list<step result>, one per step: int, string, null for a void call, or the bytes of getBytes as a map with the key hex",
+  "cases": [
+    {
+      "id": "get-bytes-returns-every-byte-that-was-written",
+      "input": {
+        "steps": [
+          {
+            "call": "writeBytes",
+            "args": [
+              {
+                "hex": "8950ff000a"
+              }
+            ]
+          },
+          {
+            "call": "rewind"
+          },
+          {
+            "call": "getBytes"
+          }
+        ]
+      },
+      "expect": [
+        5,
+        null,
+        {
+          "hex": "8950ff000a"
+        }
+      ]
+    },
+    {
+      "id": "get-bytes-returns-the-rest-from-the-position",
+      "input": {
+        "steps": [
+          {
+            "call": "writeBytes",
+            "args": [
+              {
+                "hex": "8950ff000a"
+              }
+            ]
+          },
+          {
+            "call": "seek",
+            "args": [2]
+          },
+          {
+            "call": "getBytes"
+          }
+        ]
+      },
+      "expect": [
+        5,
+        null,
+        {
+          "hex": "ff000a"
+        }
+      ]
+    },
+    {
+      "id": "get-bytes-moves-the-position-to-the-end",
+      "input": {
+        "steps": [
+          {
+            "call": "writeBytes",
+            "args": [
+              {
+                "hex": "8950ff000a"
+              }
+            ]
+          },
+          {
+            "call": "rewind"
+          },
+          {
+            "call": "getBytes"
+          },
+          {
+            "call": "tell"
+          },
+          {
+            "call": "getBytes"
+          }
+        ]
+      },
+      "expect": [
+        5,
+        null,
+        {
+          "hex": "8950ff000a"
+        },
+        5,
+        {
+          "hex": ""
+        }
+      ]
+    },
+    {
+      "id": "get-bytes-returns-the-utf-8-bytes-of-a-text",
+      "input": {
+        "steps": [
+          {
+            "call": "write",
+            "args": ["é"]
+          },
+          {
+            "call": "rewind"
+          },
+          {
+            "call": "getBytes"
+          }
+        ]
+      },
+      "expect": [
+        2,
+        null,
+        {
+          "hex": "c3a9"
+        }
+      ]
+    },
+    {
+      "id": "get-bytes-after-close-is-rejected",
+      "input": {
+        "steps": [
+          {
+            "call": "close"
+          },
+          {
+            "call": "getBytes"
+          }
+        ]
+      },
+      "throws": "HttpStreamUnreadableStreamException"
+    },
+    {
+      "id": "get-bytes-after-detach-is-rejected",
+      "input": {
+        "steps": [
+          {
+            "call": "detach"
+          },
+          {
+            "call": "getBytes"
+          }
+        ]
+      },
+      "throws": "HttpStreamUnreadableStreamException"
+    },
+    {
+      "id": "get-bytes-on-a-write-only-stream-is-rejected",
+      "input": {
+        "mode": "WRITE",
+        "steps": [
+          {
+            "call": "getBytes"
+          }
+        ]
+      },
+      "throws": "HttpStreamUnreadableStreamException"
+    }
+  ]
+}

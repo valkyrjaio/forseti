@@ -1,7 +1,7 @@
 {
   "operation": "http.message.file.uploaded-file.move-to",
   "returns": {
-    "target": "string (content of the target file after the last step)",
+    "target": "string, or bytes as a map with the key hex (content of the target file after the last step)",
     "sourceExists": "bool|null (whether the source file still exists; null when stream-backed)",
     "streamReadable": "bool|null (isReadable of the original stream; null when file-backed)"
   },
@@ -56,6 +56,48 @@
       },
       "expect": {
         "target": "data\n",
+        "sourceExists": false,
+        "streamReadable": null
+      }
+    },
+    {
+      "id": "a-stream-backed-file-writes-every-byte-to-the-target",
+      "input": {
+        "stream": {
+          "hex": "8950ff000a"
+        },
+        "steps": [
+          {
+            "call": "moveTo",
+            "args": ["moved.bin"]
+          }
+        ]
+      },
+      "expect": {
+        "target": {
+          "hex": "8950ff000a"
+        },
+        "sourceExists": null,
+        "streamReadable": false
+      }
+    },
+    {
+      "id": "a-file-backed-file-moves-every-byte-to-the-target",
+      "input": {
+        "file": {
+          "fixture": "uploaded-file/bytes.bin"
+        },
+        "steps": [
+          {
+            "call": "moveTo",
+            "args": ["moved.bin"]
+          }
+        ]
+      },
+      "expect": {
+        "target": {
+          "hex": "8950ff000a"
+        },
         "sourceExists": false,
         "streamReadable": null
       }

@@ -103,6 +103,18 @@ operation. An absent key leaves the stream at its start.
 
 ---
 
+## Bytes
+
+A map whose only key is `hex` is bytes, as an argument, as a result and as the content of a stream. The value holds two lowercase hexadecimal characters for each byte, and empty text is no bytes. Plain text stays text.
+
+```json
+{ "steps": [{ "call": "writeBytes", "args": [{ "hex": "8950ff000a" }] }] }
+```
+
+`writeBytes` and `getBytes` are the byte methods of the stream. A port whose text holds any byte has neither method, so its test calls `write` and `getContents` for them, and it compares the result as bytes.
+
+---
+
 ## The application
 
 The `http.application.*` vectors use the inputs, the fixture and the test doubles that the Application component defines ([`VECTORS.md`](../application/VECTORS.md)).

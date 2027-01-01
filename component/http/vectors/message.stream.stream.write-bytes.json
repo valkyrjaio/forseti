@@ -1,0 +1,122 @@
+{
+  "operation": "http.message.stream.stream.write-bytes",
+  "returns": "list<step result>, one per step: int, string, null for a void call, or the bytes of getBytes as a map with the key hex",
+  "cases": [
+    {
+      "id": "write-bytes-returns-the-number-of-bytes-written",
+      "input": {
+        "steps": [
+          {
+            "call": "writeBytes",
+            "args": [
+              {
+                "hex": "8950ff000a"
+              }
+            ]
+          },
+          {
+            "call": "getSize"
+          }
+        ]
+      },
+      "expect": [5, 5]
+    },
+    {
+      "id": "write-bytes-of-no-bytes-returns-zero",
+      "input": {
+        "steps": [
+          {
+            "call": "writeBytes",
+            "args": [
+              {
+                "hex": ""
+              }
+            ]
+          }
+        ]
+      },
+      "expect": [0]
+    },
+    {
+      "id": "write-bytes-replaces-the-bytes-at-the-position",
+      "input": {
+        "steps": [
+          {
+            "call": "writeBytes",
+            "args": [
+              {
+                "hex": "8950ff000a"
+              }
+            ]
+          },
+          {
+            "call": "seek",
+            "args": [1]
+          },
+          {
+            "call": "writeBytes",
+            "args": [
+              {
+                "hex": "fe"
+              }
+            ]
+          },
+          {
+            "call": "rewind"
+          },
+          {
+            "call": "getBytes"
+          }
+        ]
+      },
+      "expect": [
+        5,
+        null,
+        1,
+        null,
+        {
+          "hex": "89feff000a"
+        }
+      ]
+    },
+    {
+      "id": "write-bytes-that-are-utf-8-read-as-text",
+      "input": {
+        "steps": [
+          {
+            "call": "writeBytes",
+            "args": [
+              {
+                "hex": "c3a9"
+              }
+            ]
+          },
+          {
+            "call": "rewind"
+          },
+          {
+            "call": "getContents"
+          }
+        ]
+      },
+      "expect": [2, null, "é"]
+    },
+    {
+      "id": "write-bytes-on-a-read-only-stream-is-rejected",
+      "input": {
+        "mode": "READ",
+        "steps": [
+          {
+            "call": "writeBytes",
+            "args": [
+              {
+                "hex": "78"
+              }
+            ]
+          }
+        ]
+      },
+      "throws": "HttpStreamUnwritableStreamException"
+    }
+  ]
+}
