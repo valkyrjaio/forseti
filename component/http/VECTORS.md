@@ -139,7 +139,7 @@ The test stores the entry with both halves of a middleware whose `isCacheableRes
 
 `debug` is `true` when the middleware of the case runs in debug mode.
 
-A `body` is a text, or a map with the key `hex` for bytes. The value of `hex` holds two lowercase hexadecimal characters for each byte, so `{"hex": "8950"}` is the bytes `89` and `50`. No case gives a header value as bytes, because the text of some languages is always valid UTF-8. A port whose text holds any byte tests such a header in its own suite.
+A `body` is a text, or a map with the key `hex` for bytes. The value of `hex` holds two lowercase hexadecimal characters for each byte, so `{"hex": "8950"}` is the bytes `89` and `50`. No case gives a header value as bytes, because the text of some languages holds characters and not bytes. A port whose text holds any byte tests such a header in its own suite.
 
 The input of `response-sent` also has these keys:
 
