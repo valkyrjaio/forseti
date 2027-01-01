@@ -265,6 +265,28 @@
       }
     },
     {
+      "id": "a-caught-throwable-of-the-last-step-gives-its-shared-name",
+      "input": {
+        "declared": true,
+        "case": {
+          "input": {
+            "steps": [
+              {
+                "call": "throw",
+                "args": ["SampleFirstException"],
+                "catches": true
+              }
+            ]
+          },
+          "expect": ["SampleFirstException"]
+        }
+      },
+      "expect": {
+        "status": "pass",
+        "messageContains": []
+      }
+    },
+    {
       "id": "a-caught-step-that-does-not-throw-gives-null",
       "input": {
         "declared": true,
