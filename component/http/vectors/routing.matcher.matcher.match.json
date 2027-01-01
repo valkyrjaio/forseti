@@ -1635,6 +1635,24 @@
         "name": "reports",
         "parameters": {}
       }
+    },
+    {
+      "id": "a-static-route-with-a-brace-matches-its-path",
+      "input": {
+        "routes": [
+          {
+            "path": "/{static}",
+            "name": "brace",
+            "methods": ["GET"]
+          }
+        ],
+        "path": "/{static}",
+        "method": "GET"
+      },
+      "expect": {
+        "name": "brace",
+        "parameters": {}
+      }
     }
   ]
 }
