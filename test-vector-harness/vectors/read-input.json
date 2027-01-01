@@ -92,6 +92,17 @@
       }
     },
     {
+      "id": "null-is-not-a-list",
+      "input": {
+        "read": "list",
+        "value": null
+      },
+      "expect": {
+        "status": "defect",
+        "messageContains": ["The test reads a list, and the vector holds null"]
+      }
+    },
+    {
       "id": "a-text-reads-as-a-string",
       "input": {
         "read": "string",
