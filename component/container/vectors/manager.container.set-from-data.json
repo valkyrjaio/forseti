@@ -82,6 +82,410 @@
       "expect": [null, null, true, true]
     },
     {
+      "id": "set-from-data-keeps-the-aliases-that-the-container-holds",
+      "input": {
+        "steps": [
+          {
+            "call": "bindAlias",
+            "args": ["alias-a", "service-a"]
+          },
+          {
+            "call": "setFromData",
+            "args": [
+              {
+                "aliases": {
+                  "alias-b": "service-b"
+                }
+              }
+            ]
+          },
+          {
+            "call": "getAliasedId",
+            "args": ["alias-a"]
+          },
+          {
+            "call": "getAliasedId",
+            "args": ["alias-b"]
+          }
+        ]
+      },
+      "expect": [null, null, "service-a", "service-b"]
+    },
+    {
+      "id": "set-from-data-keeps-the-singletons-that-the-container-holds",
+      "input": {
+        "steps": [
+          {
+            "call": "bindSingleton",
+            "args": ["singleton-a"]
+          },
+          {
+            "call": "setFromData",
+            "args": [
+              {
+                "services": {
+                  "singleton-b": {}
+                },
+                "singletons": ["singleton-b"]
+              }
+            ]
+          },
+          {
+            "call": "isSingletonBinding",
+            "args": ["singleton-a"]
+          },
+          {
+            "call": "isSingletonBinding",
+            "args": ["singleton-b"]
+          }
+        ]
+      },
+      "expect": [null, null, true, true]
+    },
+    {
+      "id": "set-from-data-keeps-the-publishers-that-the-container-holds",
+      "input": {
+        "steps": [
+          {
+            "call": "register",
+            "args": [
+              {
+                "publishers": {
+                  "provided-a": [
+                    {
+                      "call": "setSingleton",
+                      "args": ["provided-a"]
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "call": "setFromData",
+            "args": [
+              {
+                "callbacks": {
+                  "provided-b": [
+                    {
+                      "call": "setSingleton",
+                      "args": ["provided-b"]
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "call": "get",
+            "args": ["provided-a"]
+          },
+          {
+            "call": "get",
+            "args": ["provided-b"]
+          }
+        ]
+      },
+      "expect": [null, null, "provided-a", "provided-b"]
+    },
+    {
+      "id": "set-from-data-replaces-an-alias-of-the-same-id",
+      "input": {
+        "steps": [
+          {
+            "call": "bindAlias",
+            "args": ["alias-a", "service-a"]
+          },
+          {
+            "call": "setFromData",
+            "args": [
+              {
+                "aliases": {
+                  "alias-a": "service-b"
+                }
+              }
+            ]
+          },
+          {
+            "call": "getAliasedId",
+            "args": ["alias-a"]
+          }
+        ]
+      },
+      "expect": [null, null, "service-b"]
+    },
+    {
+      "id": "set-from-data-replaces-a-service-of-the-same-id",
+      "input": {
+        "steps": [
+          {
+            "call": "bind",
+            "args": [
+              "service-a",
+              {
+                "builds": "held"
+              }
+            ]
+          },
+          {
+            "call": "setFromData",
+            "args": [
+              {
+                "services": {
+                  "service-a": {
+                    "builds": "imported"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "call": "getService",
+            "args": ["service-a"]
+          }
+        ]
+      },
+      "expect": [null, null, "imported"]
+    },
+    {
+      "id": "set-from-data-replaces-a-publisher-of-the-same-id",
+      "input": {
+        "steps": [
+          {
+            "call": "register",
+            "args": [
+              {
+                "publishers": {
+                  "provided-a": [
+                    {
+                      "call": "setSingleton",
+                      "args": ["provided-a", "held"]
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "call": "setFromData",
+            "args": [
+              {
+                "callbacks": {
+                  "provided-a": [
+                    {
+                      "call": "setSingleton",
+                      "args": ["provided-a", "imported"]
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "call": "get",
+            "args": ["provided-a"]
+          }
+        ]
+      },
+      "expect": [null, null, "imported"]
+    },
+    {
+      "id": "set-from-data-replaces-the-factory-of-a-singleton-that-is-not-built",
+      "input": {
+        "steps": [
+          {
+            "call": "bindSingleton",
+            "args": [
+              "singleton-a",
+              {
+                "builds": "held"
+              }
+            ]
+          },
+          {
+            "call": "setFromData",
+            "args": [
+              {
+                "services": {
+                  "singleton-a": {
+                    "builds": "imported"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "call": "isSingletonBinding",
+            "args": ["singleton-a"]
+          },
+          {
+            "call": "getSingleton",
+            "args": ["singleton-a"]
+          },
+          {
+            "call": "getSingleton",
+            "args": ["singleton-a"]
+          },
+          {
+            "call": "same",
+            "args": [3, 4]
+          }
+        ]
+      },
+      "expect": [null, null, true, "imported", "imported", true]
+    },
+    {
+      "id": "set-from-data-makes-a-service-a-singleton",
+      "input": {
+        "steps": [
+          {
+            "call": "bind",
+            "args": [
+              "service-a",
+              {
+                "builds": "held"
+              }
+            ]
+          },
+          {
+            "call": "setFromData",
+            "args": [
+              {
+                "services": {
+                  "service-a": {
+                    "builds": "imported"
+                  }
+                },
+                "singletons": ["service-a"]
+              }
+            ]
+          },
+          {
+            "call": "get",
+            "args": ["service-a"]
+          },
+          {
+            "call": "get",
+            "args": ["service-a"]
+          },
+          {
+            "call": "same",
+            "args": [2, 3]
+          }
+        ]
+      },
+      "expect": [null, null, "imported", "imported", true]
+    },
+    {
+      "id": "set-from-data-keeps-a-service-when-it-imports-an-alias-of-the-same-id",
+      "input": {
+        "steps": [
+          {
+            "call": "bind",
+            "args": ["service-a"]
+          },
+          {
+            "call": "setFromData",
+            "args": [
+              {
+                "aliases": {
+                  "service-a": "service-b"
+                },
+                "services": {
+                  "service-b": {}
+                }
+              }
+            ]
+          },
+          {
+            "call": "isService",
+            "args": ["service-a"]
+          },
+          {
+            "call": "isAlias",
+            "args": ["service-a"]
+          },
+          {
+            "call": "get",
+            "args": ["service-a"]
+          },
+          {
+            "call": "getAliased",
+            "args": ["service-a"]
+          }
+        ]
+      },
+      "expect": [null, null, true, true, "service-a", "service-b"]
+    },
+    {
+      "id": "set-from-data-keeps-an-object-that-is-already-built",
+      "input": {
+        "steps": [
+          {
+            "call": "setSingleton",
+            "args": ["singleton-a", "given"]
+          },
+          {
+            "call": "setFromData",
+            "args": [
+              {
+                "services": {
+                  "singleton-a": {
+                    "builds": "imported"
+                  }
+                },
+                "singletons": ["singleton-a"]
+              }
+            ]
+          },
+          {
+            "call": "get",
+            "args": ["singleton-a"]
+          },
+          {
+            "call": "getSingleton",
+            "args": ["singleton-a"]
+          }
+        ]
+      },
+      "expect": [null, null, "given", "given"]
+    },
+    {
+      "id": "set-from-data-never-runs-a-publisher-for-a-published-id",
+      "input": {
+        "steps": [
+          {
+            "call": "setSingleton",
+            "args": ["provided-a", "given"]
+          },
+          {
+            "call": "setFromData",
+            "args": [
+              {
+                "callbacks": {
+                  "provided-a": [
+                    {
+                      "call": "setSingleton",
+                      "args": ["provided-a", "imported"]
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "call": "isDeferred",
+            "args": ["provided-a"]
+          },
+          {
+            "call": "get",
+            "args": ["provided-a"]
+          }
+        ]
+      },
+      "expect": [null, null, false, "given"]
+    },
+    {
       "id": "set-from-data-imports-singleton-markers",
       "input": {
         "steps": [
