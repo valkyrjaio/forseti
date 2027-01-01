@@ -73,6 +73,60 @@
         "status": null,
         "location": null
       }
+    },
+    {
+      "id": "the-scheme-the-user-the-host-and-the-port-are-left-out",
+      "input": {
+        "scheme": "https",
+        "username": "user",
+        "password": "pass",
+        "host": "example.com",
+        "port": 8443,
+        "path": "/foo/",
+        "query": "a=1"
+      },
+      "expect": {
+        "redirected": true,
+        "status": 302,
+        "location": "/foo?a=1"
+      }
+    },
+    {
+      "id": "two-slashes-at-the-start-become-one",
+      "input": {
+        "scheme": "https",
+        "host": "example.com",
+        "path": "//evil.example/foo/"
+      },
+      "expect": {
+        "redirected": true,
+        "status": 302,
+        "location": "/evil.example/foo"
+      }
+    },
+    {
+      "id": "a-backslash-after-the-first-slash-is-encoded",
+      "input": {
+        "scheme": "https",
+        "host": "example.com",
+        "path": "/\\evil.example/"
+      },
+      "expect": {
+        "redirected": true,
+        "status": 302,
+        "location": "/%5Cevil.example"
+      }
+    },
+    {
+      "id": "an-escape-in-the-path-is-not-encoded-again",
+      "input": {
+        "path": "/a%20b/"
+      },
+      "expect": {
+        "redirected": true,
+        "status": 302,
+        "location": "/a%20b"
+      }
     }
   ]
 }

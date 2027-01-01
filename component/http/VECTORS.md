@@ -107,6 +107,12 @@ A route with the key `parameters` or `regex` is a dynamic route, also when the l
 
 ---
 
+## The redirect of a trailing slash
+
+The input of `http.server.middleware.request-received.redirect-trailing-slash-middleware.request-received` holds the parts of the uri of the request. Each key names an argument of the `Uri` constructor, and the test passes every key that the case gives. An absent key leaves the argument at its default.
+
+---
+
 ## The request that a stage receives
 
 The operation `http.server.handler.request-handler.run` runs one request through every step of the server handler. Its cases check which request each stage after `RequestReceived` receives, as [`LIFECYCLE.md`](https://github.com/valkyrjaio/architecture/blob/master/convention/LIFECYCLE.md#what-each-stage-guarantees) defines it.
