@@ -18,6 +18,18 @@
         ]
       },
       "fails": true
+    },
+    {
+      "id": "a-missing-path-fails",
+      "input": {
+        "steps": [
+          {
+            "call": "visibility",
+            "args": ["missing.txt"]
+          }
+        ]
+      },
+      "fails": true
     }
   ]
 }
