@@ -14,6 +14,17 @@ not a framework code repository, so only part of the canonical guide applies.
 The structure taxonomy, the coverage rule and the per-language gates do not
 apply, because this repository holds data and no program code of a port.
 
+## The vectors of the harness
+
+`test-vector-harness/` holds the vectors that prove a harness package, and the
+sample checkouts and manifests that they use.
+[`TEST_VECTOR_HARNESS.md`](https://github.com/valkyrjaio/architecture/blob/master/convention/TEST_VECTOR_HARNESS.md)
+defines them.
+
+Warning: many of the samples are broken on purpose. Never repair a file in
+`checkouts/broken/` or in `manifests/`, because a vector expects its defect. The
+check below does not read this directory.
+
 ## Check the vectors
 
 Run the check before you push. It reads the form of each vector file, and it
