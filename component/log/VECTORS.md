@@ -13,8 +13,9 @@ The key `adapter` of a case names the logger:
   `lowestSeverity`, or with `DEBUG` when the key is absent.
 - **`in-memory`** is the logger that keeps the records in a list. It takes the input of a `file` case
   without `file`.
-- **`null`** is the null logger. A case for it has no file and no time. It checks only
-  that the call succeeds, because the logger has no output to read.
+- **`null`** is the null logger. A case for it has no file and no time, because the logger has no
+  output to read. The case checks that the call succeeds. Where the case holds `throws`, it checks
+  the exception instead.
 
 ## The input of a file case
 
