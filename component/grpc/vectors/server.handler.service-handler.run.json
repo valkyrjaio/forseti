@@ -3,7 +3,7 @@
   "returns": "map<string, string>: the name of each stage after CallReceived that ran, and arrived or replaced (see VECTORS.md, \"The call that a stage receives\")",
   "cases": [
     {
-      "id": "the-call-that-arrived-reaches-every-later-stage",
+      "id": "the-call-that-arrived-reaches-the-later-stages",
       "input": {
         "arrival": "passes",
         "route": "answers"
@@ -16,7 +16,7 @@
       }
     },
     {
-      "id": "a-replaced-call-reaches-every-later-stage",
+      "id": "a-replaced-call-reaches-the-later-stages",
       "input": {
         "arrival": "replaces",
         "route": "answers"
@@ -29,7 +29,7 @@
       }
     },
     {
-      "id": "a-replaced-call-with-no-route-reaches-every-later-stage",
+      "id": "a-replaced-call-with-no-route-reaches-the-later-stages",
       "input": {
         "arrival": "replaces",
         "route": "missing"
