@@ -110,6 +110,7 @@ An entity case builds its entity from these keys:
 | `read`     | the record as the store returned it. It holds no relationship and no unstored property                        |
 | `create`   | the properties of a new record that the test writes with the `create` operation. It takes the place of `read` |
 | `writes`   | the writes that the test runs on the object before it assigns `set`                                           |
+| `replace`  | the rows that another process writes after the create                                                         |
 | `set`      | the properties that the application assigns after the read, the create or the writes                          |
 | `args`     | the arguments of the call                                                                                     |
 
@@ -233,6 +234,10 @@ entity class, and a registry that holds the `registry` input. A read passes `arg
 to the call. A write passes the record that `read` and `set` build. `read` can be
 older than the row in `rows`, because another process changed the row after the
 read. After a `create`, the call uses the same object.
+
+`replace` maps a table to rows. After the `create`, the test writes each row over the row
+with the same `id`, with a statement of its own on the same connection. The object of the
+case does not change, so a value that the call writes again shows in `rows`.
 
 A read can hold `create` and `set` too. The test then writes the record that `create`
 gives, assigns `set` to the same object, and writes that object with `update`. The
