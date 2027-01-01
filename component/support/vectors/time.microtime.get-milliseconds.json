@@ -1,0 +1,28 @@
+{
+  "operation": "support.time.microtime.get-milliseconds",
+  "returns": "int",
+  "cases": [
+    {
+      "id": "a-frozen-clock-answers-in-whole-milliseconds",
+      "input": {
+        "steps": [
+          { "call": "freeze", "args": [1760000000250] },
+          { "call": "getMilliseconds" },
+          { "call": "unfreeze" }
+        ]
+      },
+      "expect": [null, 1760000000250, null]
+    },
+    {
+      "id": "a-fraction-of-a-millisecond-is-cut-off-and-not-rounded",
+      "input": {
+        "steps": [
+          { "call": "freeze", "args": [1760000000250.75] },
+          { "call": "getMilliseconds" },
+          { "call": "unfreeze" }
+        ]
+      },
+      "expect": [null, 1760000000250, null]
+    }
+  ]
+}

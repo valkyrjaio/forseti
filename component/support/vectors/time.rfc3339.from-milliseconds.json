@@ -1,0 +1,26 @@
+{
+  "operation": "support.time.rfc3339.from-milliseconds",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "an-instant-on-a-whole-second-renders-zero-milliseconds",
+      "input": 1768569598000,
+      "expect": "2026-01-16T13:19:58.000Z"
+    },
+    {
+      "id": "a-millisecond-value-below-ten-is-padded-to-three-digits",
+      "input": 1768569598007,
+      "expect": "2026-01-16T13:19:58.007Z"
+    },
+    {
+      "id": "the-last-millisecond-of-a-second-stays-in-that-second",
+      "input": 1768569598999,
+      "expect": "2026-01-16T13:19:58.999Z"
+    },
+    {
+      "id": "a-leap-day-renders",
+      "input": 951782400000,
+      "expect": "2000-02-29T00:00:00.000Z"
+    }
+  ]
+}
