@@ -614,7 +614,7 @@
                 "args": [
                   [
                     {
-                      "call": "add",
+                      "call": "total",
                       "arg": [1]
                     }
                   ]
