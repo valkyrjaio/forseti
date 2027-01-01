@@ -11,7 +11,7 @@ the result that every port must produce.
 The name comes from Norse mythology. Forseti is the god of justice, and every
 dispute that comes before him ends in agreement. This repository does the same
 for the ports: when two ports give different results, the vector decides which
-one is right.
+result is right.
 
 This repository holds the vectors and what explains them. The
 [architecture repository][architecture url] holds the rules, the behavior and
