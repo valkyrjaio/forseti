@@ -78,14 +78,14 @@ values as before the call.
 
 ## Class names in a config
 
-A config value that names an adapter is the short name that [`README.md`](https://github.com/valkyrjaio/architecture/blob/master/component/mail/README.md) uses, such as
+A config value that names an adapter is the short name that [`README.md`](https://github.com/valkyrjaio/architecture/blob/master/projects/valkyrja/mail/README.md) uses, such as
 `LogMailer`. A value that names the default logger is `LoggerContract`, the short name that
-[`LOG.md`](https://github.com/valkyrjaio/architecture/blob/master/component/log/LOG.md) uses. The test maps the short name to the port's own class or binding key, in
+[`LOG.md`](https://github.com/valkyrjaio/architecture/blob/master/projects/valkyrja/log/LOG.md) uses. The test maps the short name to the port's own class or binding key, in
 the input and in the result.
 
 ## Probes
 
-A log adapter case writes to the in-memory logger that [`LOG.md`](https://github.com/valkyrjaio/architecture/blob/master/component/log/LOG.md) defines. The
+A log adapter case writes to the in-memory logger that [`LOG.md`](https://github.com/valkyrjaio/architecture/blob/master/projects/valkyrja/log/LOG.md) defines. The
 input holds the message and a list of probe strings:
 
 ```json

@@ -35,7 +35,7 @@ that it held before the call.
 
 ## Log probes
 
-The log adapter writes to an in-memory logger, as [`LOG.md`](https://github.com/valkyrjaio/architecture/blob/master/component/log/LOG.md) describes. The case
+The log adapter writes to an in-memory logger, as [`LOG.md`](https://github.com/valkyrjaio/architecture/blob/master/projects/valkyrja/log/LOG.md) describes. The case
 lists strings in `input.probes`. The result maps each probe to `true` when a record holds the
 probe, and to `false` when no record holds it.
 
@@ -80,10 +80,10 @@ A payload that is not a string is read as its JSON text.
 
 The encrypting adapter takes a crypt as well. The input names the crypt in `crypt`:
 
-| `crypt`   | The crypt                                                                                                                                              |
-| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `working` | the port's own crypt from [`CRYPT.md`](https://github.com/valkyrjaio/architecture/blob/master/component/crypt/CRYPT.md), with a key the test generates |
-| `failing` | a crypt that throws on every encrypt operation: a string, a list or map, and an object                                                                 |
+| `crypt`   | The crypt                                                                                                                                                      |
+| --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `working` | the port's own crypt from [`CRYPT.md`](https://github.com/valkyrjaio/architecture/blob/master/projects/valkyrja/crypt/CRYPT.md), with a key the test generates |
+| `failing` | a crypt that throws on every encrypt operation: a string, a list or map, and an object                                                                         |
 
 ```json
 {
@@ -95,9 +95,9 @@ The encrypting adapter takes a crypt as well. The input names the crypt in `cryp
 
 ## Class names in a config
 
-A config value that names an adapter is the short name that [`README.md`](https://github.com/valkyrjaio/architecture/blob/master/component/broadcast/README.md) uses, such as
+A config value that names an adapter is the short name that [`README.md`](https://github.com/valkyrjaio/architecture/blob/master/projects/valkyrja/broadcast/README.md) uses, such as
 `NullBroadcaster`. A value that names the default logger is `LoggerContract`, the short name that
-[Log](https://github.com/valkyrjaio/architecture/blob/master/component/log/README.md) uses. The test maps the short name to the port's own class or binding key, in
+[Log](https://github.com/valkyrjaio/architecture/blob/master/projects/valkyrja/log/README.md) uses. The test maps the short name to the port's own class or binding key, in
 the input and in the result.
 
 ## The publishers

@@ -18,7 +18,7 @@ apply, because this repository holds data and no program code of a port.
 
 `test-vector-harness/` holds the vectors that prove a harness package, and the
 sample checkouts and manifests that they use.
-[`TEST_VECTOR_HARNESS.md`](https://github.com/valkyrjaio/architecture/blob/master/convention/TEST_VECTOR_HARNESS.md)
+[`projects/forseti`](https://github.com/valkyrjaio/architecture/blob/master/projects/forseti/README.md)
 defines them.
 
 Warning: many of the samples are broken on purpose. Never repair a file in

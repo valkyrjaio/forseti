@@ -142,7 +142,7 @@ when the test recorded none.
 A file with the top-level key `adapter` applies only to a port that lists that adapter
 for Auth in its manifest. Each name is the `adapter` of the session in the table above,
 and it is the first segment of the operation id after `auth`. `runtime-session` stands
-for the adapter that [`README.md`](https://github.com/valkyrjaio/architecture/blob/master/component/session/README.md)
+for the adapter that [`README.md`](https://github.com/valkyrjaio/architecture/blob/master/projects/valkyrja/session/README.md)
 of Session calls `<Runtime>Session`.
 
 ### The projection
