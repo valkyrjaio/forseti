@@ -1,0 +1,5 @@
+{
+  "description": "A request struct with three fields. Each field reads the request parameter of the same name. The fields in listFields hold a list.",
+  "fields": ["term", "id", "tags[]"],
+  "listFields": ["id", "tags[]"]
+}

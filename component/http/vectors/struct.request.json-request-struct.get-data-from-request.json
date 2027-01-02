@@ -58,6 +58,86 @@
         }
       },
       "throws": "HttpStructJsonServerRequestExpectedException"
+    },
+    {
+      "id": "a-list-field-gives-the-elements-of-an-array",
+      "input": {
+        "struct": {
+          "fixture": "struct/list-request-struct.json"
+        },
+        "parsedJson": {
+          "id": [
+            "42",
+            "43"
+          ]
+        }
+      },
+      "expect": {
+        "id": [
+          "42",
+          "43"
+        ]
+      }
+    },
+    {
+      "id": "a-list-field-gives-a-list-for-one-value",
+      "input": {
+        "struct": {
+          "fixture": "struct/list-request-struct.json"
+        },
+        "parsedJson": {
+          "id": "42"
+        }
+      },
+      "expect": {
+        "id": [
+          "42"
+        ]
+      }
+    },
+    {
+      "id": "an-empty-array-stays-an-empty-list",
+      "input": {
+        "struct": {
+          "fixture": "struct/list-request-struct.json"
+        },
+        "parsedJson": {
+          "id": []
+        }
+      },
+      "expect": {
+        "id": []
+      }
+    },
+    {
+      "id": "a-null-gives-a-list-of-one-null",
+      "input": {
+        "struct": {
+          "fixture": "struct/list-request-struct.json"
+        },
+        "parsedJson": {
+          "id": null
+        }
+      },
+      "expect": {
+        "id": [
+          null
+        ]
+      }
+    },
+    {
+      "id": "a-missing-list-field-is-left-out",
+      "input": {
+        "struct": {
+          "fixture": "struct/list-request-struct.json"
+        },
+        "parsedJson": {
+          "term": "a"
+        }
+      },
+      "expect": {
+        "term": "a"
+      }
     }
   ]
 }

@@ -121,6 +121,16 @@ The `http.application.*` vectors use the inputs, the fixture and the test double
 
 ---
 
+## A request struct
+
+`struct` in an input names a fixture. The test builds a request struct with a field for each name in `fields`. `listFields` holds the names that `getListFields` returns, and `rules` holds the validation rules of each field. Without `listFields`, the struct does not override `getListFields`. Without `rules`, the struct has no validation rule.
+
+```json
+{ "fields": ["term", "tags[]"], "listFields": ["tags[]"] }
+```
+
+---
+
 ## A route
 
 A route with the key `parameters` or `regex` is a dynamic route, also when the list is empty or the text is empty. A route with neither key is a static route. The test processes each route before it adds the route to the collection.

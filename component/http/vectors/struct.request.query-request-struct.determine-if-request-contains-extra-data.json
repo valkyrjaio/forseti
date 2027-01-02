@@ -45,6 +45,21 @@
         "query": {}
       },
       "expect": false
+    },
+    {
+      "id": "a-repeated-declared-name-is-not-extra-data",
+      "input": {
+        "struct": {
+          "fixture": "struct/request-struct.json"
+        },
+        "query": {
+          "first": [
+            "a",
+            "b"
+          ]
+        }
+      },
+      "expect": false
     }
   ]
 }

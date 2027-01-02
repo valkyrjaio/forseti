@@ -45,6 +45,21 @@
         "parsedBody": {}
       },
       "expect": false
+    },
+    {
+      "id": "a-repeated-declared-name-is-not-extra-data",
+      "input": {
+        "struct": {
+          "fixture": "struct/request-struct.json"
+        },
+        "parsedBody": {
+          "first": [
+            "a",
+            "b"
+          ]
+        }
+      },
+      "expect": false
     }
   ]
 }

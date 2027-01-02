@@ -65,6 +65,51 @@
         "passed": false,
         "status": 400
       }
+    },
+    {
+      "id": "a-repeated-field-of-one-value-is-a-bad-request",
+      "input": {
+        "struct": {
+          "fixture": "struct/request-struct.json"
+        },
+        "query": {
+          "first": [
+            "a",
+            "b"
+          ],
+          "second": [
+            "2"
+          ],
+          "third": [
+            "c"
+          ]
+        }
+      },
+      "expect": {
+        "passed": false,
+        "status": 400
+      }
+    },
+    {
+      "id": "extra-data-is-checked-before-a-repeated-field",
+      "input": {
+        "struct": {
+          "fixture": "struct/request-struct.json"
+        },
+        "query": {
+          "first": [
+            "a",
+            "b"
+          ],
+          "fourth": [
+            "d"
+          ]
+        }
+      },
+      "expect": {
+        "passed": false,
+        "status": 413
+      }
     }
   ]
 }
