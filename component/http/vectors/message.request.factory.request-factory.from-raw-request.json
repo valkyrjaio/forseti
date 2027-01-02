@@ -431,6 +431,247 @@
       }
     },
     {
+      "id": "a-full-uri-target-replaces-the-host-header",
+      "input": {
+        "method": "GET",
+        "target": "http://shop.example/cart",
+        "protocol": "HTTP/1.1",
+        "secure": false,
+        "headers": [
+          [
+            "Host",
+            "evil.example"
+          ]
+        ]
+      },
+      "expect": {
+        "host": "shop.example",
+        "port": 0,
+        "path": "/cart",
+        "headers": {
+          "host": [
+            "shop.example"
+          ]
+        }
+      }
+    },
+    {
+      "id": "a-full-uri-target-gives-a-host-header-to-a-request-without-one",
+      "input": {
+        "method": "GET",
+        "target": "http://shop.example/cart",
+        "protocol": "HTTP/1.1",
+        "secure": false,
+        "headers": []
+      },
+      "expect": {
+        "host": "shop.example",
+        "port": 0,
+        "headers": {
+          "host": [
+            "shop.example"
+          ]
+        }
+      }
+    },
+    {
+      "id": "a-port-of-a-full-uri-target-is-in-the-host-header",
+      "input": {
+        "method": "GET",
+        "target": "http://shop.example:8080/cart",
+        "protocol": "HTTP/1.1",
+        "secure": false,
+        "headers": [
+          [
+            "Host",
+            "evil.example"
+          ]
+        ]
+      },
+      "expect": {
+        "host": "shop.example",
+        "port": 8080,
+        "headers": {
+          "host": [
+            "shop.example:8080"
+          ]
+        }
+      }
+    },
+    {
+      "id": "a-full-uri-target-without-a-port-drops-the-port-of-the-host-header",
+      "input": {
+        "method": "GET",
+        "target": "http://shop.example/cart",
+        "protocol": "HTTP/1.1",
+        "secure": false,
+        "headers": [
+          [
+            "Host",
+            "evil.example:9000"
+          ]
+        ]
+      },
+      "expect": {
+        "host": "shop.example",
+        "port": 0,
+        "headers": {
+          "host": [
+            "shop.example"
+          ]
+        }
+      }
+    },
+    {
+      "id": "the-user-information-of-a-full-uri-target-is-in-neither-host",
+      "input": {
+        "method": "GET",
+        "target": "http://user:pass@shop.example:8080/cart",
+        "protocol": "HTTP/1.1",
+        "secure": false,
+        "headers": [
+          [
+            "Host",
+            "evil.example"
+          ]
+        ]
+      },
+      "expect": {
+        "uri": "http://shop.example:8080/cart",
+        "host": "shop.example",
+        "port": 8080,
+        "headers": {
+          "host": [
+            "shop.example:8080"
+          ]
+        }
+      }
+    },
+    {
+      "id": "the-scheme-of-a-full-uri-target-does-not-count",
+      "input": {
+        "method": "GET",
+        "target": "https://shop.example/cart",
+        "protocol": "HTTP/1.1",
+        "secure": false,
+        "headers": [
+          [
+            "Host",
+            "evil.example"
+          ]
+        ]
+      },
+      "expect": {
+        "scheme": "http",
+        "host": "shop.example",
+        "port": 0,
+        "headers": {
+          "host": [
+            "shop.example"
+          ]
+        }
+      }
+    },
+    {
+      "id": "a-query-after-the-host-of-a-full-uri-target-is-not-the-path",
+      "input": {
+        "method": "GET",
+        "target": "http://example.com?next=/admin",
+        "protocol": "HTTP/1.1",
+        "secure": false,
+        "headers": [
+          [
+            "Host",
+            "evil.example"
+          ]
+        ]
+      },
+      "expect": {
+        "host": "example.com",
+        "port": 0,
+        "path": "/",
+        "query": "next=/admin",
+        "headers": {
+          "host": [
+            "example.com"
+          ]
+        }
+      }
+    },
+    {
+      "id": "a-full-uri-target-with-only-a-host-has-the-root-path",
+      "input": {
+        "method": "GET",
+        "target": "http://shop.example",
+        "protocol": "HTTP/1.1",
+        "secure": false,
+        "headers": [
+          [
+            "Host",
+            "evil.example"
+          ]
+        ]
+      },
+      "expect": {
+        "host": "shop.example",
+        "path": "/",
+        "headers": {
+          "host": [
+            "shop.example"
+          ]
+        }
+      }
+    },
+    {
+      "id": "a-path-target-keeps-the-host-header",
+      "input": {
+        "method": "GET",
+        "target": "/cart",
+        "protocol": "HTTP/1.1",
+        "secure": false,
+        "headers": [
+          [
+            "Host",
+            "shop.example"
+          ]
+        ]
+      },
+      "expect": {
+        "host": "shop.example",
+        "port": 0,
+        "path": "/cart",
+        "headers": {
+          "host": [
+            "shop.example"
+          ]
+        }
+      }
+    },
+    {
+      "id": "an-asterisk-target-keeps-the-host-header",
+      "input": {
+        "method": "OPTIONS",
+        "target": "*",
+        "protocol": "HTTP/1.1",
+        "secure": false,
+        "headers": [
+          [
+            "Host",
+            "shop.example"
+          ]
+        ]
+      },
+      "expect": {
+        "host": "shop.example",
+        "port": 0,
+        "headers": {
+          "host": [
+            "shop.example"
+          ]
+        }
+      }
+    },
+    {
       "id": "the-host-header-gives-the-host-and-no-port",
       "input": {
         "method": "GET",
