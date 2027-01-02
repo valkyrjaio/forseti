@@ -154,8 +154,11 @@ A request has these keys. Each key except `method` can be absent, and the reques
 | `request`                   | the request that the entry belongs to                                                                        |
 | `status`, `headers`, `body` | the stored response. An absent key gives a response with no such header, or with an empty body               |
 | `text`                      | the whole content of the entry, in place of a response. The test stores a 200 response and replaces the file |
+| `age`                       | how many seconds ago the cache stored the entry. An absent key gives an entry that the cache stored just now |
 
 The test stores the entry with both halves of a middleware whose `isCacheableResponse` accepts every response. An entry can therefore hold a response that the default rules refuse.
+
+For `age`, the test moves the time of the stored entry back by that many seconds, and leaves the clock alone. The clock can go on while a test runs, so the `Age` header can be some seconds larger than `age`. The result therefore gives `age` and `entryAge` rounded down to a whole minute: 60 to 119 seconds give 60. `entryAge` shows that a replay does not renew the entry.
 
 `debug` is `true` when the middleware of the case runs in debug mode.
 
