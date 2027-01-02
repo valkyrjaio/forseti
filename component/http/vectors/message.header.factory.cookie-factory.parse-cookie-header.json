@@ -25,6 +25,27 @@
       }
     },
     {
+      "id": "an-escaped-space-is-decoded",
+      "input": "test=Jane%20Doe",
+      "expect": {
+        "test": ["Jane Doe"]
+      }
+    },
+    {
+      "id": "an-escaped-plus-sign-is-decoded",
+      "input": "test=a%2Bb",
+      "expect": {
+        "test": ["a+b"]
+      }
+    },
+    {
+      "id": "a-bare-plus-sign-is-read-as-a-space",
+      "input": "test=Jane+Doe",
+      "expect": {
+        "test": ["Jane Doe"]
+      }
+    },
+    {
       "id": "double-quoted-value-loses-its-quotes",
       "input": "a=\"b\"",
       "expect": {
