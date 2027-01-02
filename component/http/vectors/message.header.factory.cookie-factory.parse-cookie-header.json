@@ -39,6 +39,13 @@
       }
     },
     {
+      "id": "a-bare-plus-sign-is-read-as-a-space",
+      "input": "test=Jane+Doe",
+      "expect": {
+        "test": ["Jane Doe"]
+      }
+    },
+    {
       "id": "double-quoted-value-loses-its-quotes",
       "input": "a=\"b\"",
       "expect": {
