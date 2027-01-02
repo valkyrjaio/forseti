@@ -168,6 +168,28 @@
       "expect": "t=a%3Db; path=/; httponly; samesite=lax"
     },
     {
+      "id": "value-space-is-percent-encoded",
+      "input": {
+        "now": 1734553175,
+        "cookie": {
+          "name": "test",
+          "value": "Jane Doe"
+        }
+      },
+      "expect": "test=Jane%20Doe; path=/; httponly; samesite=lax"
+    },
+    {
+      "id": "value-plus-sign-is-percent-encoded",
+      "input": {
+        "now": 1734553175,
+        "cookie": {
+          "name": "test",
+          "value": "a+b"
+        }
+      },
+      "expect": "test=a%2Bb; path=/; httponly; samesite=lax"
+    },
+    {
       "id": "control-character-in-the-path-is-removed",
       "input": {
         "now": 1734553175,
