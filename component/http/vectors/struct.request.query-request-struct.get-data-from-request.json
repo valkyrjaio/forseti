@@ -160,6 +160,22 @@
       },
       "throws": "HttpStructRepeatedFieldException",
       "message": "The field first takes one value."
+    },
+    {
+      "id": "brackets-in-a-name-do-not-declare-a-list",
+      "input": {
+        "struct": {
+          "fixture": "struct/bracket-request-struct.json"
+        },
+        "query": {
+          "tags[]": [
+            "a",
+            "b"
+          ]
+        }
+      },
+      "throws": "HttpStructRepeatedFieldException",
+      "message": "The field tags[] takes one value."
     }
   ]
 }

@@ -123,7 +123,13 @@ The `http.application.*` vectors use the inputs, the fixture and the test double
 
 ## A request struct
 
-`struct` in an input names a fixture. The test builds a request struct with a field for each name in `fields`. `listFields` holds the names that `getListFields` returns, and `rules` holds the validation rules of each field. Without `listFields`, the struct does not override `getListFields`. Without `rules`, the struct has no validation rule.
+The vectors of a request struct and of the request struct middleware name their struct in `struct`, as a fixture. `null` stands for a route with no request struct. The fixture holds these keys:
+
+| Key          | Is                                                                                                                                                           |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `fields`     | the name of each field, in order                                                                                                                             |
+| `listFields` | the names that `getListFields` returns. Without this key, the struct does not override the method                                                            |
+| `rules`      | a map from a field to its validation rules. Each one is the class name of a rule in kebab case, such as `not-empty` for `NotEmpty`. An absent key is no rule |
 
 ```json
 { "fields": ["term", "tags[]"], "listFields": ["tags[]"] }
