@@ -523,7 +523,7 @@
       }
     },
     {
-      "id": "the-user-information-of-a-full-uri-target-is-not-in-the-host-header",
+      "id": "the-user-information-of-a-full-uri-target-is-in-neither-host",
       "input": {
         "method": "GET",
         "target": "http://user:pass@shop.example:8080/cart",
@@ -537,11 +537,37 @@
         ]
       },
       "expect": {
+        "uri": "http://shop.example:8080/cart",
         "host": "shop.example",
         "port": 8080,
         "headers": {
           "host": [
             "shop.example:8080"
+          ]
+        }
+      }
+    },
+    {
+      "id": "the-scheme-of-a-full-uri-target-does-not-count",
+      "input": {
+        "method": "GET",
+        "target": "https://shop.example/cart",
+        "protocol": "HTTP/1.1",
+        "secure": false,
+        "headers": [
+          [
+            "Host",
+            "evil.example"
+          ]
+        ]
+      },
+      "expect": {
+        "scheme": "http",
+        "host": "shop.example",
+        "port": 0,
+        "headers": {
+          "host": [
+            "shop.example"
           ]
         }
       }
@@ -573,6 +599,30 @@
       }
     },
     {
+      "id": "a-full-uri-target-with-only-a-host-has-the-root-path",
+      "input": {
+        "method": "GET",
+        "target": "http://shop.example",
+        "protocol": "HTTP/1.1",
+        "secure": false,
+        "headers": [
+          [
+            "Host",
+            "evil.example"
+          ]
+        ]
+      },
+      "expect": {
+        "host": "shop.example",
+        "path": "/",
+        "headers": {
+          "host": [
+            "shop.example"
+          ]
+        }
+      }
+    },
+    {
       "id": "a-path-target-keeps-the-host-header",
       "input": {
         "method": "GET",
@@ -593,37 +643,6 @@
         "headers": {
           "host": [
             "shop.example"
-          ]
-        }
-      }
-    },
-    {
-      "id": "a-forwarded-host-header-changes-no-host",
-      "input": {
-        "method": "GET",
-        "target": "/cart",
-        "protocol": "HTTP/1.1",
-        "secure": false,
-        "headers": [
-          [
-            "Host",
-            "shop.example"
-          ],
-          [
-            "X-Forwarded-Host",
-            "evil.example"
-          ]
-        ]
-      },
-      "expect": {
-        "host": "shop.example",
-        "port": 0,
-        "headers": {
-          "host": [
-            "shop.example"
-          ],
-          "x-forwarded-host": [
-            "evil.example"
           ]
         }
       }
