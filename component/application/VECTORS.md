@@ -6,7 +6,7 @@ This document defines the inputs that the Application vectors use in addition to
 
 ## The class that a vector tests
 
-The `<Framework>` classes of [`APPLICATION.md`](https://github.com/valkyrjaio/architecture/blob/master/component/application/APPLICATION.md#structure) have a neutral name in an operation id. The id writes `valkyrja` for `<Framework>` and `config` for `<Framework>Config`.
+The `<Framework>` classes of [`APPLICATION.md`](https://github.com/valkyrjaio/architecture/blob/master/projects/valkyrja/application/APPLICATION.md#structure) have a neutral name in an operation id. The id writes `valkyrja` for `<Framework>` and `config` for `<Framework>Config`.
 
 **An `abstract` segment names an abstract class.** The test extends that class with a test double that adds nothing. A port that composes tests the shared value itself. A port that writes the forwarding out in each child runs the `kernel.abstract.child-application` cases on each child that it has.
 

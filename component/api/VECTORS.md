@@ -13,16 +13,16 @@ and sets each entry of `fields` as a public field of the same name.
 ```
 
 Warning: the mapping keys the data by the name of the object's type, so the name of the fixture class
-is part of the expected value. [`README.md`](https://github.com/valkyrjaio/architecture/blob/master/component/api/README.md) gives the rule: the short type name in
+is part of the expected value. [`README.md`](https://github.com/valkyrjaio/architecture/blob/master/projects/valkyrja/api/README.md) gives the rule: the short type name in
 lowercase, with an `s` appended for many objects. So one `OrderFixture` sits under `orderfixture`,
 and many sit under `orderfixtures`. Each port names its fixture classes exactly as the vectors name
 them:
 
-| `type`               | The fixture                                                                                                             |
-| -------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| `OrderFixture`       | a plain object with public fields                                                                                       |
-| `OrderLineFixture`   | a plain object with public fields                                                                                       |
-| `EntityOrderFixture` | an entity of [`ORM.md`](https://github.com/valkyrjaio/architecture/blob/master/component/orm/ORM.md) with public fields |
+| `type`               | The fixture                                                                                                                  |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `OrderFixture`       | a plain object with public fields                                                                                            |
+| `OrderLineFixture`   | a plain object with public fields                                                                                            |
+| `EntityOrderFixture` | an entity of [`ORM.md`](https://github.com/valkyrjaio/architecture/blob/master/projects/mimir/orm/ORM.md) with public fields |
 
 A list of objects in an input is a list of these maps. A setter step that takes an object takes
 `{"object": {type, fields}}` as its argument.
@@ -80,7 +80,7 @@ A step that sets a status code takes the int status. The test maps it to the por
 type.
 
 A step that sets a status takes the text of the status. The test maps `success` to `Status.SUCCESS` and
-`error` to `Status.ERROR`, as the examples in [`README.md`](https://github.com/valkyrjaio/architecture/blob/master/component/api/README.md) show them. Any other text is a
+`error` to `Status.ERROR`, as the examples in [`README.md`](https://github.com/valkyrjaio/architecture/blob/master/projects/valkyrja/api/README.md) show them. Any other text is a
 status that the application adds. A status in a result is its text.
 
 ## Status codes
@@ -120,7 +120,7 @@ The result reads the returned response and its body, which the test parses as
 
 `traceCodeIsTheThrowableTraceCode` is `true` when the body data holds a `traceCode` equal to the
 trace code that the port's Throwable component derives from the same throwable
-([`THROWABLE.md`](https://github.com/valkyrjaio/architecture/blob/master/component/throwable/THROWABLE.md)).
+([`THROWABLE.md`](https://github.com/valkyrjaio/architecture/blob/master/projects/valkyrja/throwable/THROWABLE.md)).
 
 ## The publishers
 

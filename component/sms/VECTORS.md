@@ -29,13 +29,13 @@ same values as before the call.
 
 ## Class names in a config
 
-A config value that names an adapter or a binding is the short name that [`README.md`](https://github.com/valkyrjaio/architecture/blob/master/component/sms/README.md) uses, such as
+A config value that names an adapter or a binding is the short name that [`README.md`](https://github.com/valkyrjaio/architecture/blob/master/projects/valkyrja/sms/README.md) uses, such as
 `LogMessenger` or `LoggerContract`. The test maps the short name to the port's own class or binding key, in the input and in
 the result.
 
 ## Probes
 
-A log adapter case writes to the in-memory logger that [`LOG.md`](https://github.com/valkyrjaio/architecture/blob/master/component/log/LOG.md) defines. The
+A log adapter case writes to the in-memory logger that [`LOG.md`](https://github.com/valkyrjaio/architecture/blob/master/projects/valkyrja/log/LOG.md) defines. The
 input holds the message and a list of probe strings:
 
 ```json

@@ -6,7 +6,7 @@ This document defines the inputs and the projections that the Session vectors us
 
 ## The cookie of a session
 
-The operations of `session.manager.cookie.cookie-session` test that a cookie adapter adds its cookie to the response cookie collection, as [`SESSION.md`](https://github.com/valkyrjaio/architecture/blob/master/component/session/SESSION.md#the-cookie-of-a-cookie-adapter) defines it. They have the adapter `cookie`. The name leaves out the role, as `pusher` does for `PusherBroadcaster`. The Auth vectors name the same class `cookie-session`, because an Auth adapter names the session that Auth uses. A port that ships `CookieSession` lists it in its manifest:
+The operations of `session.manager.cookie.cookie-session` test that a cookie adapter adds its cookie to the response cookie collection, as [`SESSION.md`](https://github.com/valkyrjaio/architecture/blob/master/projects/valkyrja/session/SESSION.md#the-cookie-of-a-cookie-adapter) defines it. They have the adapter `cookie`. The name leaves out the role, as `pusher` does for `PusherBroadcaster`. The Auth vectors name the same class `cookie-session`, because an Auth adapter names the session that Auth uses. A port that ships `CookieSession` lists it in its manifest:
 
 ```json
 { "adapters": { "session": ["cookie"] } }

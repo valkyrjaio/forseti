@@ -151,7 +151,7 @@ The input of `http.server.middleware.request-received.redirect-trailing-slash-mi
 
 ## The response cache
 
-The two operations of `http.server.middleware.cache-response-middleware` test the two halves of the response cache. [`HTTP.md`](https://github.com/valkyrjaio/architecture/blob/master/component/http/HTTP.md) defines its rules, and the Http [`README.md`](https://github.com/valkyrjaio/architecture/blob/master/component/http/README.md#cache-a-whole-response) adds the rules for debug mode and for an entry that exists already. `request-received` is the read half, and `response-sent` is the write half. Each case starts with an empty cache and uses the middleware with no override. Only the middleware that stores `cached` has one.
+The two operations of `http.server.middleware.cache-response-middleware` test the two halves of the response cache. [`HTTP.md`](https://github.com/valkyrjaio/architecture/blob/master/projects/valkyrja/http/HTTP.md) defines its rules, and the Http [`README.md`](https://github.com/valkyrjaio/architecture/blob/master/projects/valkyrja/http/README.md#cache-a-whole-response) adds the rules for debug mode and for an entry that exists already. `request-received` is the read half, and `response-sent` is the write half. Each case starts with an empty cache and uses the middleware with no override. Only the middleware that stores `cached` has one.
 
 A request has these keys. Each key except `method` can be absent, and the request then has the default of the port:
 
@@ -231,7 +231,7 @@ The middleware of every later stage records the request that it receives, and pa
 
 ## The collected cookies
 
-Three operations test the response cookie collection, as [`HTTP.md`](https://github.com/valkyrjaio/architecture/blob/master/component/http/HTTP.md#the-response-cookie-collection) defines it. A cookie in an input is a map of the arguments of the `Cookie` constructor. An absent key leaves the argument at its default.
+Three operations test the response cookie collection, as [`HTTP.md`](https://github.com/valkyrjaio/architecture/blob/master/projects/valkyrja/http/HTTP.md#the-response-cookie-collection) defines it. A cookie in an input is a map of the arguments of the `Cookie` constructor. An absent key leaves the argument at its default.
 
 `http.server.collection.response-cookie-collection.add` adds `cookies` to a new collection, in order.
 
