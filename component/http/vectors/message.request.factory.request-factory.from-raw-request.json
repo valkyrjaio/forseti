@@ -648,6 +648,54 @@
       }
     },
     {
+      "id": "an-asterisk-target-keeps-the-host-header",
+      "input": {
+        "method": "OPTIONS",
+        "target": "*",
+        "protocol": "HTTP/1.1",
+        "secure": false,
+        "headers": [
+          [
+            "Host",
+            "shop.example"
+          ]
+        ]
+      },
+      "expect": {
+        "host": "shop.example",
+        "port": 0,
+        "headers": {
+          "host": [
+            "shop.example"
+          ]
+        }
+      }
+    },
+    {
+      "id": "a-target-that-is-not-a-uri-does-not-name-the-host",
+      "input": {
+        "method": "GET",
+        "target": "*@evil.example/admin",
+        "protocol": "HTTP/1.1",
+        "secure": false,
+        "headers": [
+          [
+            "Host",
+            "shop.example"
+          ]
+        ]
+      },
+      "expect": {
+        "host": "shop.example",
+        "port": 0,
+        "headers": {
+          "host": [
+            "shop.example"
+          ]
+        }
+      }
+    },
+    {
       "id": "the-host-header-gives-the-host-and-no-port",
       "input": {
         "method": "GET",
