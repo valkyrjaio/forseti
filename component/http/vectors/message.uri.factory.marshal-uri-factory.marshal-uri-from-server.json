@@ -219,6 +219,130 @@
         "query": "",
         "fragment": "b%23c"
       }
+    },
+    {
+      "id": "a-full-request-uri-gives-the-host-and-the-port",
+      "input": {
+        "server": {
+          "REQUEST_URI": "http://shop.example:8080/cart"
+        },
+        "headers": {
+          "Host": "other.example:9090"
+        }
+      },
+      "expect": {
+        "scheme": "http",
+        "host": "shop.example",
+        "port": 8080,
+        "path": "/cart",
+        "query": "",
+        "fragment": ""
+      }
+    },
+    {
+      "id": "a-full-request-uri-without-a-port-drops-the-port-of-the-host-header",
+      "input": {
+        "server": {
+          "REQUEST_URI": "http://shop.example/cart"
+        },
+        "headers": {
+          "Host": "other.example:9090"
+        }
+      },
+      "expect": {
+        "scheme": "http",
+        "host": "shop.example",
+        "port": 0,
+        "path": "/cart",
+        "query": "",
+        "fragment": ""
+      }
+    },
+    {
+      "id": "a-full-request-uri-gives-the-host-with-no-host-header",
+      "input": {
+        "server": {
+          "REQUEST_URI": "http://shop.example/cart"
+        },
+        "headers": {}
+      },
+      "expect": {
+        "scheme": "http",
+        "host": "shop.example",
+        "port": 0,
+        "path": "/cart",
+        "query": "",
+        "fragment": ""
+      }
+    },
+    {
+      "id": "user-information-in-a-full-request-uri-is-not-in-the-host",
+      "input": {
+        "server": {
+          "REQUEST_URI": "http://user@shop.example/cart"
+        },
+        "headers": {}
+      },
+      "expect": {
+        "scheme": "http",
+        "host": "shop.example",
+        "port": 0,
+        "path": "/cart",
+        "query": "",
+        "fragment": ""
+      }
+    },
+    {
+      "id": "the-scheme-of-a-full-request-uri-does-not-count",
+      "input": {
+        "server": {
+          "REQUEST_URI": "https://shop.example/cart"
+        },
+        "headers": {}
+      },
+      "expect": {
+        "scheme": "http",
+        "host": "shop.example",
+        "port": 0,
+        "path": "/cart",
+        "query": "",
+        "fragment": ""
+      }
+    },
+    {
+      "id": "a-query-after-the-host-of-a-full-request-uri-is-not-the-path",
+      "input": {
+        "server": {
+          "REQUEST_URI": "http://example.com?next=/admin",
+          "QUERY_STRING": "next=/admin"
+        },
+        "headers": {}
+      },
+      "expect": {
+        "scheme": "http",
+        "host": "example.com",
+        "port": 0,
+        "path": "/",
+        "query": "next=/admin",
+        "fragment": ""
+      }
+    },
+    {
+      "id": "a-full-request-uri-with-only-a-host-gives-the-root-path",
+      "input": {
+        "server": {
+          "REQUEST_URI": "http://example.com"
+        },
+        "headers": {}
+      },
+      "expect": {
+        "scheme": "http",
+        "host": "example.com",
+        "port": 0,
+        "path": "/",
+        "query": "",
+        "fragment": ""
+      }
     }
   ]
 }

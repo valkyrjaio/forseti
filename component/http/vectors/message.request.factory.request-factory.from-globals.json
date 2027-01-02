@@ -403,6 +403,109 @@
       }
     },
     {
+      "id": "a-full-request-uri-replaces-the-host-header",
+      "input": {
+        "server": {
+          "REQUEST_URI": "http://shop.example/cart",
+          "HTTP_HOST": "other.example:9090"
+        }
+      },
+      "expect": {
+        "host": "shop.example",
+        "port": 0,
+        "headers": {
+          "host": [
+            "shop.example"
+          ]
+        }
+      }
+    },
+    {
+      "id": "a-port-of-a-full-request-uri-is-in-the-host-header",
+      "input": {
+        "server": {
+          "REQUEST_URI": "http://shop.example:8080/cart",
+          "HTTP_HOST": "other.example:9090"
+        }
+      },
+      "expect": {
+        "host": "shop.example",
+        "port": 8080,
+        "headers": {
+          "host": [
+            "shop.example:8080"
+          ]
+        }
+      }
+    },
+    {
+      "id": "a-full-request-uri-gives-a-host-header-to-a-request-without-one",
+      "input": {
+        "server": {
+          "REQUEST_URI": "http://shop.example/cart"
+        }
+      },
+      "expect": {
+        "host": "shop.example",
+        "port": 0,
+        "headers": {
+          "host": [
+            "shop.example"
+          ]
+        }
+      }
+    },
+    {
+      "id": "a-standard-port-of-a-full-request-uri-stays-in-the-host-header",
+      "input": {
+        "server": {
+          "REQUEST_URI": "http://shop.example:80/cart",
+          "HTTP_HOST": "other.example"
+        }
+      },
+      "expect": {
+        "host": "shop.example",
+        "headers": {
+          "host": [
+            "shop.example:80"
+          ]
+        }
+      }
+    },
+    {
+      "id": "a-standard-port-of-a-full-request-uri-is-in-an-added-host-header",
+      "input": {
+        "server": {
+          "REQUEST_URI": "http://shop.example:80/cart"
+        }
+      },
+      "expect": {
+        "host": "shop.example",
+        "headers": {
+          "host": [
+            "shop.example:80"
+          ]
+        }
+      }
+    },
+    {
+      "id": "user-information-in-a-full-request-uri-is-in-neither-host",
+      "input": {
+        "server": {
+          "REQUEST_URI": "http://user@shop.example/cart"
+        }
+      },
+      "expect": {
+        "host": "shop.example",
+        "uri": "http://shop.example/cart",
+        "headers": {
+          "host": [
+            "shop.example"
+          ]
+        }
+      }
+    },
+    {
       "id": "full-server-maps-onto-every-uri-component",
       "input": {
         "server": {
