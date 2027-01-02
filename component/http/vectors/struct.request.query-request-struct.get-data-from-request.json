@@ -54,6 +54,128 @@
         "query": {}
       },
       "expect": {}
+    },
+    {
+      "id": "a-list-field-gives-every-value-in-order",
+      "input": {
+        "struct": {
+          "fixture": "struct/list-request-struct.json"
+        },
+        "query": {
+          "id": [
+            "42",
+            "43"
+          ]
+        }
+      },
+      "expect": {
+        "id": [
+          "42",
+          "43"
+        ]
+      }
+    },
+    {
+      "id": "a-list-field-gives-a-list-for-one-value",
+      "input": {
+        "struct": {
+          "fixture": "struct/list-request-struct.json"
+        },
+        "query": {
+          "id": [
+            "42"
+          ]
+        }
+      },
+      "expect": {
+        "id": [
+          "42"
+        ]
+      }
+    },
+    {
+      "id": "a-missing-list-field-is-left-out",
+      "input": {
+        "struct": {
+          "fixture": "struct/list-request-struct.json"
+        },
+        "query": {
+          "term": [
+            "a"
+          ]
+        }
+      },
+      "expect": {
+        "term": "a"
+      }
+    },
+    {
+      "id": "a-list-field-keeps-its-brackets",
+      "input": {
+        "struct": {
+          "fixture": "struct/list-request-struct.json"
+        },
+        "query": {
+          "tags[]": [
+            "a",
+            "b"
+          ]
+        }
+      },
+      "expect": {
+        "tags[]": [
+          "a",
+          "b"
+        ]
+      }
+    },
+    {
+      "id": "a-repeated-field-of-one-value-throws",
+      "input": {
+        "struct": {
+          "fixture": "struct/list-request-struct.json"
+        },
+        "query": {
+          "term": [
+            "a",
+            "b"
+          ]
+        }
+      },
+      "throws": "HttpStructRepeatedFieldException",
+      "message": "The field term takes one value."
+    },
+    {
+      "id": "a-struct-that-names-no-list-field-takes-one-value",
+      "input": {
+        "struct": {
+          "fixture": "struct/request-struct.json"
+        },
+        "query": {
+          "first": [
+            "a",
+            "b"
+          ]
+        }
+      },
+      "throws": "HttpStructRepeatedFieldException",
+      "message": "The field first takes one value."
+    },
+    {
+      "id": "brackets-in-a-name-do-not-declare-a-list",
+      "input": {
+        "struct": {
+          "fixture": "struct/bracket-request-struct.json"
+        },
+        "query": {
+          "tags[]": [
+            "a",
+            "b"
+          ]
+        }
+      },
+      "throws": "HttpStructRepeatedFieldException",
+      "message": "The field tags[] takes one value."
     }
   ]
 }

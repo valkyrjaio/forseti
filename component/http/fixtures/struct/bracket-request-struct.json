@@ -1,0 +1,4 @@
+{
+  "description": "A request struct with one field. Its name ends in brackets, and the struct names no list field.",
+  "fields": ["tags[]"]
+}
